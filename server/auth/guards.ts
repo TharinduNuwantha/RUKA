@@ -1,6 +1,6 @@
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseAdminClient } from "@/server/supabase/admin";
-import type { UserRole, Database } from "@/types/database";
+import type { UserRole } from "@/types/database";
 import { hasRequiredRole } from "@/lib/auth/roles";
 
 export { hasRequiredRole };
@@ -33,7 +33,11 @@ export async function getAuthenticatedUser(): Promise<AuthSessionUser | null> {
       .eq("id", user.id)
       .single();
 
-    const profile = data as { display_name?: string; preferred_locale?: "en" | "si"; role?: UserRole } | null;
+    const profile = data as {
+      display_name?: string;
+      preferred_locale?: "en" | "si";
+      role?: UserRole;
+    } | null;
     const role: UserRole = profile?.role ?? "customer";
 
     return {
@@ -45,38 +49,6 @@ export async function getAuthenticatedUser(): Promise<AuthSessionUser | null> {
     };
   } catch {
     return null;
-  }
-}
-
-/**
- * Permission checks:
- * - isOwner: 'owner'
- * - isAdmin: 'owner' | 'admin'
- * - isManager: 'owner' | 'admin' | 'manager'
- * - isStaff: 'owner' | 'admin' | 'manager' | 'receptionist' | 'barber' | 'staff'
- */
-export function hasRequiredRole(
-  userRole: UserRole,
-  requiredLevel: "owner" | "admin" | "manager" | "staff"
-): boolean {
-  switch (requiredLevel) {
-    case "owner":
-      return userRole === "owner";
-    case "admin":
-      return userRole === "owner" || userRole === "admin";
-    case "manager":
-      return userRole === "owner" || userRole === "admin" || userRole === "manager";
-    case "staff":
-      return (
-        userRole === "owner" ||
-        userRole === "admin" ||
-        userRole === "manager" ||
-        userRole === "receptionist" ||
-        userRole === "barber" ||
-        userRole === "staff"
-      );
-    default:
-      return false;
   }
 }
 
@@ -100,21 +72,22 @@ export async function requireAuthUser(
  * Admin bootstrap procedure for initial owner provisioning.
  * Can only be executed with server-side service role key, prevents self-escalation via client.
  */
-export async function bootstrapOwnerAccount(userId: string, displayName: string, phone?: string) {
+export async function bootstrapOwnerAccount(
+  userId: string,
+  displayName: string,
+  phone?: string
+) {
   const adminClient = getSupabaseAdminClient();
-
-  type ProfileInsert = Database["public"]["Tables"]["profiles"]["Insert"];
-  const profilePayload: ProfileInsert = {
-    id: userId,
-    display_name: displayName,
-    phone: phone ?? null,
-    role: "owner",
-    preferred_locale: "en",
-  };
 
   const { data, error } = await adminClient
     .from("profiles")
-    .upsert(profilePayload)
+    .upsert({
+      id: userId,
+      display_name: displayName,
+      phone: phone ?? null,
+      role: "owner" as UserRole,
+      preferred_locale: "en" as const,
+    })
     .select()
     .single();
 
