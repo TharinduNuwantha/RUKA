@@ -26,6 +26,9 @@ describe("Bilingual Formatters & Dictionary (Task 05)", () => {
 
     const timeEn = formatTime(testDate, "en");
     expect(timeEn).toBe("3:30 PM");
+
+    const dateEn = formatDate(testDate, "en");
+    expect(dateEn).toContain("2026");
   });
 
   it("formats durations accurately in minutes and hours", () => {

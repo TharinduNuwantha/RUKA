@@ -1,4 +1,4 @@
-import { APP_CURRENCY, APP_TIMEZONE, type SupportedLocale } from "./constants";
+import { APP_TIMEZONE, type SupportedLocale } from "./constants";
 
 /**
  * Format a number as whole Sri Lankan Rupees (LKR).

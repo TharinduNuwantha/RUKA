@@ -58,9 +58,12 @@ export function getDictionary(locale: SupportedLocale) {
       section: S,
       key: K
     ): string => {
-      const entry = dictionary[section]?.[key];
+      const sectionObj = dictionary[section];
+      if (!sectionObj) return `${String(section)}.${String(key)}`;
+      const entry = sectionObj[key] as Record<string, string> | undefined;
       if (!entry) return `${String(section)}.${String(key)}`;
-      return (entry as Record<string, string>)[locale] || (entry as Record<string, string>).en;
+      const val = entry[locale] || entry.en;
+      return val ?? `${String(section)}.${String(key)}`;
     },
   };
 }
