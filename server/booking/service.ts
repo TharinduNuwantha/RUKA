@@ -8,15 +8,10 @@ import {
 } from "@/server/staff/service";
 import {
   getAvailableSlots,
-  BASELINE_STAFF_SCHEDULES,
-  BASELINE_STAFF_BREAKS,
   MOCK_BOOKINGS_STORE,
 } from "./availability";
 import {
   getColomboParts,
-  getColomboTodayDateString,
-  getDayOfWeekForDateString,
-  timeStringToMinutes,
   intervalsOverlap,
 } from "@/lib/datetime";
 import { formatPhone } from "@/lib/formatters";
@@ -97,6 +92,17 @@ export const MOCK_CUSTOMERS_STORE: Customer[] = [
 export { MOCK_BOOKINGS_STORE } from "./availability";
 export const MOCK_BOOKING_ITEMS_STORE: BookingItem[] = [];
 export const MOCK_BOOKING_EVENTS_STORE: BookingEvent[] = [];
+
+import {
+  parseBookingNotes,
+  encodeBookingNotes,
+  type ParsedBookingNotes,
+} from "@/lib/notes";
+export {
+  parseBookingNotes,
+  encodeBookingNotes,
+  type ParsedBookingNotes,
+};
 
 /**
  * Valid state transitions for bookings.
@@ -195,7 +201,6 @@ export async function createBookingTransaction(
 
   const totalDurationMinutes = services.reduce((acc, s) => acc + s.duration_minutes, 0);
   const totalPriceLkr = services.reduce((acc, s) => acc + s.price_lkr, 0);
-  const bufferMinutes = Math.max(...services.map((s) => s.buffer_minutes || 0), 0);
 
   // 3. Resolve and validate staff
   const staff = await fetchStaffById(staffId);
@@ -824,7 +829,13 @@ export async function lookupGuestBooking(params: {
     throw new Error("Phone number verification failed for this booking.");
   }
 
-  return booking;
+  // Sanitize notes so internal staff notes are never exposed to guest
+  const { customerNotes } = parseBookingNotes(booking.notes);
+
+  return {
+    ...booking,
+    notes: customerNotes,
+  };
 }
 
 async function fetchBookingItems(bookingId: string): Promise<BookingItem[]> {

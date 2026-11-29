@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import {
-  Calendar,
   Clock,
   CheckCircle2,
   ChevronRight,
@@ -113,8 +112,12 @@ export function GuestBookingFlow({
     if (step !== "datetime" || selectedServiceIds.length === 0) return;
 
     let isMounted = true;
-    setLoadingSlots(true);
-    setSlotsError(null);
+    queueMicrotask(() => {
+      if (isMounted) {
+        setLoadingSlots(true);
+        setSlotsError(null);
+      }
+    });
 
     const params = new URLSearchParams({
       date: selectedDate,
@@ -603,7 +606,7 @@ export function GuestBookingFlow({
             </Card>
 
             {/* Resident Craftsmen */}
-            {barbers.map((barber) => {
+            {eligibleBarbers.map((barber) => {
               const isEligible = selectedServiceIds.every((sId) =>
                 barber.serviceIds.includes(sId)
               );

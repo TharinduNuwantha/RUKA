@@ -177,3 +177,27 @@
     - Allows direct online cancellation if > 2 hours prior to slot, transitioning status to `cancelled` and appending event history.
   - Added unit test suite `tests/guest-booking.test.ts` (7 passing tests). Total test suite now runs 57/57 passing tests across 11 suites.
 - **Consequences:** Guest booking and self-service appointment management are fully functional, satisfying all Task 12 acceptance criteria and unblocking Task 13 (Admin Booking Calendar).
+
+## ADR 014 — Admin Booking Calendar, Staff Reassignment, Notes Separation, and Conflict Detection (Task 13)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 13 requires a comprehensive operational view for salon staff and managers to monitor daily chair schedules, create walk-in appointments with the same conflict-prevention guarantees as online booking, execute state transitions with reason capture, separate public customer notes from internal staff notes, validate barber reassignment, and detect conflicts when schedules are adjusted.
+- **Decision:**
+  - Implemented admin booking calendar domain services in `server/booking/admin.ts`:
+    - `fetchAdminCalendarBookings`: multi-criteria filtering by date, date range, barber, status, and search string.
+    - `createAdminWalkInBooking`: leverages transactional creation engine with channel `'walkin'` or `'phone_admin'`, executing same-slot exclusion guards.
+    - `reassignBookingStaff`: strictly checks target barber's active status, service skill coverage, working hours in `Asia/Colombo`, absence of scheduled breaks, and zero active appointment overlap before reassigning. Logs `staff_reassigned` audit event.
+    - `detectScheduleConflicts`: flags active bookings that would be orphaned by day-off toggles, shortened shifts, or newly scheduled breaks.
+  - Implemented note category separation in `lib/notes.ts` (`parseBookingNotes`, `encodeBookingNotes`):
+    - Encodes customer notes and staff-only notes (`[INTERNAL]`).
+    - `lookupGuestBooking` sanitizes notes before returning to public lookup, ensuring staff notes are never disclosed to clients.
+    - `lib/notes.ts` has zero server/database imports, preserving strict client-server boundaries and preventing Turbopack build errors.
+  - Built responsive, accessible UI in `components/admin/booking-calendar.tsx` and `app/[locale]/admin/calendar/page.tsx`:
+    - Chair Column Day View organized by resident barbers.
+    - Agenda List View with quick status filters.
+    - Privacy protection: masked phone numbers with explicit click-to-unmask for authorized staff.
+    - Accessible non-drag-and-drop action buttons for Check-In, Complete, Reassign, No-Show, and Cancel.
+    - Walk-in / New Appointment modal dialog.
+    - Booking details & state transition audit log drawer.
+  - Added unit test suite `tests/admin-calendar.test.ts` (13 passing tests) covering note separation, walk-in creation, calendar filtering, state transitions, staff reassignment, schedule conflict detection, and RBAC authorization. Total test suite: 70/70 passing tests across 12 suites.
+- **Consequences:** Completes all functional and security requirements for Task 13, establishing operational command over salon schedules and setting the stage for Task 14 (Notification Outbox & Customer Contact Actions).

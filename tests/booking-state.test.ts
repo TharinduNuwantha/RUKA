@@ -4,7 +4,6 @@ import {
   transitionBookingStatus,
   isValidTransition,
   InvalidStateTransitionError,
-  CancellationPolicyError,
   MOCK_BOOKINGS_STORE,
   MOCK_BOOKING_ITEMS_STORE,
   MOCK_BOOKING_EVENTS_STORE,

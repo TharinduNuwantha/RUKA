@@ -1,13 +1,8 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import {
   Search,
-  Calendar,
-  Clock,
-  User,
-  Scissors,
   AlertCircle,
   CheckCircle2,
   XCircle,

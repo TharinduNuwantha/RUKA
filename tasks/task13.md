@@ -1,7 +1,7 @@
 # TASK 13 — Admin Booking Calendar, Walk-in Creation and Booking Operations
 
 **Stage:** Stage 3 — Booking  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 9–11  
 **Task file:** `tasks/task13.md`
 
@@ -44,19 +44,19 @@ Give staff a reliable operating view for appointments, walk-ins and booking life
 
 ## Acceptance criteria
 
-- [ ] Staff can see their permitted schedule and managers can filter by staff/date.
-- [ ] Walk-in and admin-created appointments use the same conflict prevention rules.
-- [ ] Every transition records actor, timestamp and relevant reason.
-- [ ] Unauthorized users cannot see financial/private customer details.
-- [ ] Schedule changes surface affected bookings for explicit handling.
+- [x] Staff can see their permitted schedule and managers can filter by staff/date.
+- [x] Walk-in and admin-created appointments use the same conflict prevention rules.
+- [x] Every transition records actor, timestamp and relevant reason.
+- [x] Unauthorized users cannot see financial/private customer details.
+- [x] Schedule changes surface affected bookings for explicit handling.
 
 ## Verification
 
-- [ ] Test role matrix, state transitions, reschedule/assignment conflict, walk-in creation and calendar timezone display.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test role matrix, state transitions, reschedule/assignment conflict, walk-in creation and calendar timezone display.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

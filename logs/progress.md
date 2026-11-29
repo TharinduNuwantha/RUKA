@@ -150,3 +150,24 @@
   - Added unit test suite `tests/guest-booking.test.ts` (7 passing tests). Total test suite now runs 57/57 passing tests across 11 test suites.
   - Verified static site build (`next build` compiled all 37 routes cleanly).
 - **Next Task:** Task 13 (Admin Booking Calendar, Walk-in Creation and Booking Operations).
+
+## 2026-11-29 — Task 13: Admin Booking Calendar, Walk-in Creation and Booking Operations
+- **Stage:** Stage 3 — Booking
+- **Status:** DONE
+- **Summary:**
+  - Implemented admin booking calendar and operations domain service in `server/booking/admin.ts`.
+  - Added `fetchAdminCalendarBookings` filtering appointments by target date, date range, staff ID, booking status (`confirmed`, `in_service`, `completed`, `cancelled`, `no_show`), and search query (reference, customer name, phone).
+  - Added `createAdminWalkInBooking` applying the same transactional availability and exclusion constraint rules as public booking, setting channel to `'walkin'` or `'phone_admin'` and attributing the action to the authenticated staff member.
+  - Implemented note category separation in `lib/notes.ts` (`parseBookingNotes`, `encodeBookingNotes`) separating public customer notes from internal staff-only notes (`[INTERNAL]`), ensuring public guest lookup never leaks internal salon notes.
+  - Implemented staff reassignment logic (`reassignBookingStaff`) verifying that target barber is active, possesses required skills for all services booked, is scheduled on duty, not on break, and has zero overlapping appointments. Records an attributed `staff_reassigned` audit event.
+  - Built schedule conflict detection (`detectScheduleConflicts`) which inspects all active bookings when shift hours are modified, days off are set, or breaks are scheduled, surfacing affected bookings with customer details for manual reassignment or resolution.
+  - Created administrative API route handlers with role authorization (`requireAuthUser("staff")` and `requireAuthUser("manager")`):
+    - `GET /api/admin/bookings`
+    - `POST /api/admin/bookings` (Walk-In / Phone booking creation)
+    - `POST /api/admin/bookings/transition` (Check-in / In Chair, Complete, Cancel, No-Show)
+    - `POST /api/admin/bookings/reassign` (Barber reassignment)
+    - `POST /api/admin/bookings/conflicts` (Schedule conflict detection)
+  - Built responsive, accessible admin booking calendar UI (`components/admin/booking-calendar.tsx` and `app/[locale]/admin/calendar/page.tsx`) with Chair Column Day View, Agenda List View, customer contact unmasking, status transition modals, barber reassignment dialog, walk-in creation modal, and event audit log drawer.
+  - Added unit test suite `tests/admin-calendar.test.ts` (13 passing tests) covering note separation, walk-in creation, calendar filtering, state transitions, staff reassignment, schedule conflict detection, and RBAC authorization. Total test suite: 70/70 passing tests across 12 suites.
+  - Production build (`next build`) succeeded generating 43 static and dynamic routes.
+- **Next Task:** Task 14 (Notification Outbox and Customer Contact Actions).

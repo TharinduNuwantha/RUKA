@@ -4,8 +4,6 @@ import {
   colomboTimeToUtcDate,
   getDayOfWeekForDateString,
   getColomboParts,
-  timeStringToMinutes,
-  minutesToTimeString,
   intervalsOverlap,
 } from "@/lib/datetime";
 
