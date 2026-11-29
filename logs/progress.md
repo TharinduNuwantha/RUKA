@@ -48,3 +48,17 @@
   - Added unit test in `tests/design-system.test.ts` verifying phone normalization and `cn` utility logic.
   - Updated `master_task.md`, `tasks/task4.md`, and recorded ADR 005 in `logs/decisions.md`.
 - **Next Task:** Task 5 (Bilingual Routing, Locale Formatting and Navigation).
+
+## 2026-11-29 — Task 05: Bilingual Routing, Locale Formatting and Navigation
+- **Stage:** Stage 1 — Foundation (Gate A Complete)
+- **Status:** DONE
+- **Summary:**
+  - Implemented bilingual route segment `app/[locale]/layout.tsx` and `app/[locale]/page.tsx` for `en` and `si`.
+  - Implemented Next.js `middleware.ts` for locale resolution and preservation.
+  - Implemented `LanguageSwitcher` in `components/ui/language-switcher.tsx`.
+  - Created typed bilingual dictionary in `lib/i18n/dictionary.ts` with authentic Sinhala strings.
+  - Created centralized formatters in `lib/formatters.ts` (`formatLKR`, `formatDateTime`, `formatDate`, `formatTime`, `formatDuration`, `formatPhone`).
+  - Added unit test suite in `tests/i18n.test.ts` (5 tests passing).
+  - All automated checks pass (`lint`, `typecheck`, `format:check`, `vitest` with 10 tests across 4 suites, and `next build` generating static SSG for `/[locale]`).
+  - Gate A (Tasks 1–5) is now complete.
+- **Next Task:** Task 6 (Public Website Shell and Brand Landing Pages).

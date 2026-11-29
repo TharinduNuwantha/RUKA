@@ -5,7 +5,9 @@ let browserClient: ReturnType<typeof createBrowserClient<Database>> | null = nul
 
 export function getSupabaseBrowserClient() {
   if (typeof window === "undefined") {
-    throw new Error("getSupabaseBrowserClient should only be invoked in client components / browser context.");
+    throw new Error(
+      "getSupabaseBrowserClient should only be invoked in client components / browser context."
+    );
   }
 
   if (!browserClient) {

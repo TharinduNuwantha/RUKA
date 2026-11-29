@@ -11,10 +11,9 @@
   --color-ruka-card: #211e1a;
   --color-ruka-border: #38332c;
 
-  --font-sans:
-    var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-playfair), Georgia, serif;
-  --font-sinhala: var(--font-noto-sinhala), sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-sinhala: "Noto Sans Sinhala", "Iskoola Pota", -apple-system, sans-serif;
 }
 
 :root {

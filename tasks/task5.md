@@ -1,7 +1,7 @@
 # TASK 05 — Bilingual Routing, Locale Formatting and Navigation
 
 **Stage:** Stage 1 — Foundation  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 2 and 4  
 **Task file:** `tasks/task5.md`
 
@@ -44,19 +44,19 @@ Make Sinhala and English first-class throughout routing, navigation, dates, curr
 
 ## Acceptance criteria
 
-- [ ] Both locales can navigate the public site and core forms.
-- [ ] Language switch preserves the relevant route or safely redirects to its localized equivalent.
-- [ ] Prices display as LKR consistently and timestamps display in Asia/Colombo.
-- [ ] Missing translations are detectable during development/build or in a content audit.
-- [ ] No page exposes raw translation keys.
+- [x] Both locales can navigate the public site and core forms.
+- [x] Language switch preserves the relevant route or safely redirects to its localized equivalent.
+- [x] Prices display as LKR consistently and timestamps display in Asia/Colombo.
+- [x] Missing translations are detectable during development/build or in a content audit.
+- [x] No page exposes raw translation keys.
 
 ## Verification
 
-- [ ] Test all public navigation in both locales; test price/date formatting; run route and metadata checks; inspect long Sinhala labels on mobile.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test all public navigation in both locales; test price/date formatting; run route and metadata checks; inspect long Sinhala labels on mobile.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

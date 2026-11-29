@@ -1,19 +1,7 @@
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[];
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type UserRole =
-  | "owner"
-  | "admin"
-  | "manager"
-  | "receptionist"
-  | "barber"
-  | "staff"
-  | "customer";
+  "owner" | "admin" | "manager" | "receptionist" | "barber" | "staff" | "customer";
 
 export interface Database {
   public: {

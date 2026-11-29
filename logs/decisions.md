@@ -51,3 +51,16 @@
   - Built reusable, accessible primitives in `components/ui/`: `Button` (with variants & spinner), `Input` (accessible labels and validation error state), `PhoneInput` (with automatic +94 normalization for Sri Lankan numbers), `Badge` (semantic states), `Card` (`Header`, `Title`, `Description`), `Dialog` (accessible keyboard escape & backdrop dismiss), `EmptyState`, and `Skeleton`.
   - Created interactive component showcase at `/design-system` displaying both English and Sinhala layout treatments.
 - **Consequences:** All future public, booking, and administrative screens have a unified, accessible, and authentic design language.
+
+## ADR 006 — Bilingual Routing, Localized Dictionary, and Formatting Layer (Task 05)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 5 establishes first-class bilingual routing (`/en`, `/si`), Next.js middleware for locale detection and redirection, currency formatting in whole LKR, and timestamps in `Asia/Colombo`.
+- **Decision:**
+  - Configured Next.js App Router dynamic segment `app/[locale]/` with `generateStaticParams` for supported locales (`en`, `si`).
+  - Added Next.js edge-compatible `middleware.ts` detecting preferred locale via cookie (`ruka_locale`) or browser `Accept-Language`, redirecting unlocalized requests.
+  - Implemented client component `LanguageSwitcher` preserving current subpath while setting `ruka_locale` cookie for 1 year.
+  - Implemented typed dictionary layer (`lib/i18n/dictionary.ts`) with English and authentic Sinhala strings.
+  - Centralized Sri Lankan formatters in `lib/formatters.ts`: `formatLKR` (whole rupees, e.g. `LKR 1,500` / `රු. 1,500`), `formatDateTime`, `formatDate`, `formatTime` (`Asia/Colombo` timezone), `formatDuration`, and `formatPhone`.
+  - Added unit test suite in `tests/i18n.test.ts` covering currency, Colombo timezone offsets, durations, phone normalization, and dictionary translations.
+- **Consequences:** Completes **Gate A — Foundation Complete (Tasks 1–5)**. The application now has a solid, tested, and localized foundation for public brand pages and operations.
