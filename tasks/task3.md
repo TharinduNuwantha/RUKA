@@ -1,7 +1,7 @@
 # TASK 03 — Supabase Connection and Core Database Foundation
 
 **Stage:** Stage 1 — Foundation  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 1–2  
 **Task file:** `tasks/task3.md`
 
@@ -44,19 +44,19 @@ Connect the application to Supabase safely and create the first migration-backed
 
 ## Acceptance criteria
 
-- [ ] Supabase connection works in local/test configuration without leaking secrets.
-- [ ] Migrations can be applied from a clean database and are committed.
-- [ ] Core entities have primary/foreign keys, basic checks and useful indexes.
-- [ ] RLS is enabled for exposed tables and tested with anon/authenticated contexts.
-- [ ] Production data/schema is untouched unless the owner explicitly authorized it.
+- [x] Supabase connection works in local/test configuration without leaking secrets.
+- [x] Migrations can be applied from a clean database and are committed.
+- [x] Core entities have primary/foreign keys, basic checks and useful indexes.
+- [x] RLS is enabled for exposed tables and tested with anon/authenticated contexts.
+- [x] Production data/schema is untouched unless the owner explicitly authorized it.
 
 ## Verification
 
-- [ ] Apply migrations to a local/test project; run schema/type generation; test anon and authenticated access; run lint/typecheck/build.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Apply migrations to a local/test project; run schema/type generation; test anon and authenticated access; run lint/typecheck/build.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

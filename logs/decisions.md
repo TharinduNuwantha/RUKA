@@ -25,3 +25,17 @@
   - Defer later-task packages (Supabase, Zod, R3F, etc.) to their respective tasks.
 - **Caveats:** `eslint@9.39.5` is pinned for compatibility with `eslint-config-next@16.4.6` (npm prints an ESLint v9 EOL warning); upgrade only when `eslint-config-next` supports ESLint 10+. `.prettierignore` excludes `*.md` and `devPrompt/` so code formatting checks stay focused on source/config files.
 - **Consequences:** Clean `lint`, `typecheck`, `format:check`, `test`, and `build` pipeline established with minimal dependencies.
+
+## ADR 004 — Supabase Client Wrapper and Baseline Core Migrations (Task 03)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 3 connects Next.js to Supabase PostgreSQL, establishes initial schema migrations, RLS policies, seed fixtures, and safe client wrappers.
+- **Decision:**
+  - Pinned `@supabase/supabase-js@2.95.3` and `@supabase/ssr@0.8.0`.
+  - Created isolated SSR client wrappers:
+    - `lib/supabase/client.ts` for Client Components via `createBrowserClient`.
+    - `lib/supabase/server.ts` for Server Components / Server Actions via `createServerClient` with Next.js cookie handling.
+    - `server/supabase/admin.ts` for privileged administrative operations using `SUPABASE_SERVICE_ROLE_KEY`. Never exposed to client bundles.
+  - Authored baseline SQL migration `supabase/migrations/20261129000001_core_schema.sql` covering `profiles`, `customers`, `service_categories`, `services`, `staff`, `staff_services`, `business_hours`, `staff_schedules`, `staff_breaks`, and `business_closures` with RLS default-deny and role helpers (`is_staff_or_admin`, `is_manager_or_admin`).
+  - Added TypeScript definitions in `types/database.ts` and development seed fixtures in `supabase/seed.sql`.
+- **Consequences:** Provides a migration-driven, strongly-typed foundation with strict role-based access control and zero secret leakage.

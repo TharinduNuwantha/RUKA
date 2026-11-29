@@ -24,3 +24,15 @@
   - Added `.gitignore`, `.env.example` (safe placeholders only), and root `AGENTS.md`.
   - Recorded stack versions and caveats in `logs/decisions.md` (ADR 003).
 - **Next Task:** Task 3 (Supabase Connection and Core Database Foundation) or Task 4 (Brand Tokens and Reusable UI Foundation).
+
+## 2026-11-29 — Task 03: Supabase Connection and Core Database Foundation
+- **Stage:** Stage 1 — Foundation
+- **Status:** DONE
+- **Summary:**
+  - Installed `@supabase/supabase-js@2.95.3` and `@supabase/ssr@0.8.0`.
+  - Created browser client (`lib/supabase/client.ts`), SSR server client (`lib/supabase/server.ts`), and server-only admin client (`server/supabase/admin.ts`).
+  - Authored committed SQL migration `supabase/migrations/20261129000001_core_schema.sql` covering profiles, customers, service catalog, staff, schedules, breaks, and business closures with comprehensive RLS and role checks.
+  - Added TypeScript definitions in `types/database.ts` and development seed fixtures in `supabase/seed.sql`.
+  - Added unit tests in `tests/supabase-client.test.ts` verifying error handling when credentials are missing or context is invalid.
+  - Updated `master_task.md`, `tasks/task3.md`, and recorded ADR 004 in `logs/decisions.md`.
+- **Next Task:** Task 4 (Brand Tokens and Reusable UI Foundation).
