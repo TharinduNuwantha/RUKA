@@ -1,12 +1,53 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ruka-obsidian: #191714;
+  --color-ruka-teak: #68442e;
+  --color-ruka-brass: #b18a58;
+  --color-ruka-sand: #c7b89c;
+  --color-ruka-forest: #343d32;
+  --color-ruka-ivory: #e7dfd0;
+  --color-ruka-gold: #d4af37;
+  --color-ruka-card: #211e1a;
+  --color-ruka-border: #38332c;
+
+  --font-sans:
+    var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-sinhala: var(--font-noto-sinhala), sans-serif;
+}
+
 :root {
-  --ruka-obsidian: #191714;
-  --ruka-warm-ivory: #e7dfd0;
-  --ruka-antique-brass: #b18a58;
+  --background: #191714;
+  --surface: #211e1a;
+  --surface-raised: #2a2622;
+  --border: #38332c;
+  --border-focus: #b18a58;
+  --text-primary: #e7dfd0;
+  --text-muted: #c7b89c;
+  --accent: #b18a58;
+  --accent-hover: #c49d6b;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
 }
 
 body {
-  background-color: var(--ruka-obsidian);
-  color: var(--ruka-warm-ivory);
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Ensure Sinhala text displays with proper line height & glyph spacing */
+[lang="si"],
+.font-sinhala {
+  font-family: var(--font-sinhala), var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Accessibility focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

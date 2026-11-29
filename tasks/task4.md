@@ -1,7 +1,7 @@
 # TASK 04 — Brand Tokens and Reusable UI Foundation
 
 **Stage:** Stage 1 — Foundation  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 1–2  
 **Task file:** `tasks/task4.md`
 
@@ -44,19 +44,19 @@ Build the RUKA BARBER reusable design system without prematurely building all pa
 
 ## Acceptance criteria
 
-- [ ] Tokens are centralized and avoid repeated hardcoded colors throughout components.
-- [ ] Core components are keyboard accessible and responsive.
-- [ ] Sinhala text renders correctly at phone widths.
-- [ ] Components use semantic labels and visible focus states.
-- [ ] The public and admin interfaces can share primitives while applying different layouts.
+- [x] Tokens are centralized and avoid repeated hardcoded colors throughout components.
+- [x] Core components are keyboard accessible and responsive.
+- [x] Sinhala text renders correctly at phone widths.
+- [x] Components use semantic labels and visible focus states.
+- [x] The public and admin interfaces can share primitives while applying different layouts.
 
 ## Verification
 
-- [ ] Run lint/typecheck/build; test keyboard focus and narrow viewport; manually inspect Sinhala glyphs and contrast.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Run lint/typecheck/build; test keyboard focus and narrow viewport; manually inspect Sinhala glyphs and contrast.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

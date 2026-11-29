@@ -39,3 +39,15 @@
   - Authored baseline SQL migration `supabase/migrations/20261129000001_core_schema.sql` covering `profiles`, `customers`, `service_categories`, `services`, `staff`, `staff_services`, `business_hours`, `staff_schedules`, `staff_breaks`, and `business_closures` with RLS default-deny and role helpers (`is_staff_or_admin`, `is_manager_or_admin`).
   - Added TypeScript definitions in `types/database.ts` and development seed fixtures in `supabase/seed.sql`.
 - **Consequences:** Provides a migration-driven, strongly-typed foundation with strict role-based access control and zero secret leakage.
+
+## ADR 005 — Brand Design System and Reusable UI Primitives (Task 04)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 4 builds the core brand tokens, font system (Manrope, Playfair Display, Noto Sans Sinhala), and shared accessible component primitives as specified in `docs/04_design_system.md`.
+- **Decision:**
+  - Configured `@theme` tokens in `app/globals.css` with exact brand palette:
+    - Obsidian (`#191714`), Ceylon Teak (`#68442E`), Antique Brass (`#B18A58`), Natural Sand (`#C7B89C`), Forest Green (`#343D32`), Warm Ivory (`#E7DFD0`).
+  - Loaded Google Fonts via `next/font/google`: `Manrope` (sans UI), `Playfair_Display` (editorial headings), and `Noto_Sans_Sinhala` (complete Sinhala glyph coverage with 1.6 line height rule).
+  - Built reusable, accessible primitives in `components/ui/`: `Button` (with variants & spinner), `Input` (accessible labels and validation error state), `PhoneInput` (with automatic +94 normalization for Sri Lankan numbers), `Badge` (semantic states), `Card` (`Header`, `Title`, `Description`), `Dialog` (accessible keyboard escape & backdrop dismiss), `EmptyState`, and `Skeleton`.
+  - Created interactive component showcase at `/design-system` displaying both English and Sinhala layout treatments.
+- **Consequences:** All future public, booking, and administrative screens have a unified, accessible, and authentic design language.

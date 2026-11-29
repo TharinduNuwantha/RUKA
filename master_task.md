@@ -4,7 +4,7 @@
 **Timezone:** `Asia/Colombo`  
 **Locales:** Sinhala (`si`) and English (`en`)  
 **Currency:** LKR  
-**Current status:** IN PROGRESS — Task 3 Complete; Task 4 is next
+**Current status:** IN PROGRESS — Task 4 Complete; Task 5 is next
 
 ## 1. Objective
 
@@ -32,7 +32,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 1 | [task1.md](tasks/task1.md) | Repository Audit and devPrompt Inventory | None | DONE |
 | 2 | [task2.md](tasks/task2.md) | Application Foundation and Developer Tooling | Task 1 | DONE |
 | 3 | [task3.md](tasks/task3.md) | Supabase Connection and Core Database Foundation | Tasks 1–2 | DONE |
-| 4 | [task4.md](tasks/task4.md) | Brand Tokens and Reusable UI Foundation | Tasks 1–2 | NOT STARTED |
+| 4 | [task4.md](tasks/task4.md) | Brand Tokens and Reusable UI Foundation | Tasks 1–2 | DONE |
 | 5 | [task5.md](tasks/task5.md) | Bilingual Routing, Locale Formatting and Navigation | Tasks 2 and 4 | NOT STARTED |
 | 6 | [task6.md](tasks/task6.md) | Public Website Shell and Brand Landing Pages | Tasks 4–5 | NOT STARTED |
 | 7 | [task7.md](tasks/task7.md) | Service Catalogue and Admin Service Management | Tasks 3, 5 and 10 | NOT STARTED |

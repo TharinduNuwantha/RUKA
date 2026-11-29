@@ -36,3 +36,15 @@
   - Added unit tests in `tests/supabase-client.test.ts` verifying error handling when credentials are missing or context is invalid.
   - Updated `master_task.md`, `tasks/task3.md`, and recorded ADR 004 in `logs/decisions.md`.
 - **Next Task:** Task 4 (Brand Tokens and Reusable UI Foundation).
+
+## 2026-11-29 — Task 04: Brand Tokens and Reusable UI Foundation
+- **Stage:** Stage 1 — Foundation
+- **Status:** DONE
+- **Summary:**
+  - Configured full brand token palette and semantic variables in `app/globals.css`.
+  - Configured font loading in `app/layout.tsx` for Manrope, Playfair Display, and Noto Sans Sinhala.
+  - Implemented core reusable primitives in `components/ui/` (`Button`, `Input`, `PhoneInput` with +94 normalization, `Badge`, `Card`, `Dialog`, `EmptyState`, `Skeleton`).
+  - Added interactive component showcase page at `app/design-system/page.tsx` verifying typography, colors, button states, and Sinhala text layout.
+  - Added unit test in `tests/design-system.test.ts` verifying phone normalization and `cn` utility logic.
+  - Updated `master_task.md`, `tasks/task4.md`, and recorded ADR 005 in `logs/decisions.md`.
+- **Next Task:** Task 5 (Bilingual Routing, Locale Formatting and Navigation).
