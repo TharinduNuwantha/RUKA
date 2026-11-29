@@ -107,3 +107,16 @@
   - Added test suite `tests/catalog.test.ts` covering discovery, authorization, validation, quote-required behavior, and snapshot immutability (8 tests passing, total 23 passing across 6 suites).
   - All automated checks pass (`lint`, `typecheck`, `vitest`, `next build` generating 26 routes).
 - **Next Task:** Task 8 (Staff Profiles, Skills and Operating Schedules).
+
+## 2026-11-29 — Task 08: Staff Profiles, Skills and Operating Schedules
+- **Stage:** Stage 2 — Operations
+- **Status:** DONE
+- **Summary:**
+  - Implemented staff domain service in `server/staff/service.ts` with public barber sanitization (strictly omitting private phone, email, or user account IDs from public APIs).
+  - Seeded authentic Sri Lankan resident craftsmen (`Kasun Perera`, `Dinuka Silva`, `Nuwan Fernando`) along with their skills mapping, weekly shift schedules (09:00 - 18:00 / 11:00 - 20:00, Monday closed), and salon business hours.
+  - Implemented public team showcase in `app/[locale]/barbers/page.tsx` with bilingual support, authentic portrait placeholders, specialty skills badges, and direct booking links (`/[locale]/book?barber=${id}`).
+  - Built protected administrative staff manager in `app/[locale]/admin/staff/page.tsx` and `components/admin/staff-manager.tsx` supporting staff profile CRUD, qualified service/skill assignment, and weekly shift schedules with non-working day toggles.
+  - Implemented Route Handlers: `app/api/admin/staff/route.ts`, `app/api/admin/staff/skills/route.ts`, `app/api/admin/staff/schedule/route.ts`.
+  - Added unit test suite `tests/staff.test.ts` (8 passing tests) covering privacy sanitization, skill assignment, shift time validations (`shift_end > shift_start`), break validations (`end_time > start_time`), holiday closure validations (`end_date >= start_date`), and unauthorized role protection. Total 31 tests passing across 7 suites.
+  - Production build (`next build`) succeeded generating 33 routes.
+- **Next Task:** Task 11 (Availability Engine and Transactional Booking Core).

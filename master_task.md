@@ -36,7 +36,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 5 | [task5.md](tasks/task5.md) | Bilingual Routing, Locale Formatting and Navigation | Tasks 2 and 4 | DONE |
 | 6 | [task6.md](tasks/task6.md) | Public Website Shell and Brand Landing Pages | Tasks 4–5 | DONE |
 | 7 | [task7.md](tasks/task7.md) | Service Catalogue and Admin Service Management | Tasks 3, 5 and 10 | DONE |
-| 8 | [task8.md](tasks/task8.md) | Staff Profiles, Skills and Operating Schedules | Tasks 3, 9 and 10 | NOT STARTED |
+| 8 | [task8.md](tasks/task8.md) | Staff Profiles, Skills and Operating Schedules | Tasks 3, 9 and 10 | DONE |
 | 9 | [task9.md](tasks/task9.md) | Authentication, Sessions and Role-Based Authorization | Tasks 2–3 | DONE |
 | 10 | [task10.md](tasks/task10.md) | Admin Shell, Navigation and Permission-Aware Dashboard Layout | Tasks 4, 5 and 9 | DONE |
 | 11 | [task11.md](tasks/task11.md) | Availability Engine and Transactional Booking Core | Tasks 3, 7, 8 and 9 | NOT STARTED |

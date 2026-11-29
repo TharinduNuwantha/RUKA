@@ -1,7 +1,7 @@
 # TASK 08 — Staff Profiles, Skills and Operating Schedules
 
 **Stage:** Stage 2 — Operations  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 3, 9 and 10  
 **Task file:** `tasks/task8.md`
 
@@ -44,19 +44,19 @@ Implement barber/staff management and the calendar rules needed to calculate tru
 
 ## Acceptance criteria
 
-- [ ] Authorized manager can maintain staff and schedules.
-- [ ] Public team page displays only approved active public fields.
-- [ ] Availability service can consume accurate schedule/skill/closure data.
-- [ ] Overlapping or invalid schedule entries are rejected with clear feedback.
-- [ ] Past schedule edits do not silently rewrite booking history.
+- [x] Authorized manager can maintain staff and schedules.
+- [x] Public team page displays only approved active public fields.
+- [x] Availability service can consume accurate schedule/skill/closure data.
+- [x] Overlapping or invalid schedule entries are rejected with clear feedback.
+- [x] Past schedule edits do not silently rewrite booking history.
 
 ## Verification
 
-- [ ] Test schedule validation, date overrides, break handling, deactivated staff and permission denial.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test schedule validation, date overrides, break handling, deactivated staff and permission denial.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

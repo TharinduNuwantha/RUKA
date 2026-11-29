@@ -119,3 +119,20 @@
   - Documented and tested the historical snapshot immutability contract: when services are updated in the catalogue, booking item snapshots captured at appointment creation remain immutable.
   - Created unit test suite `tests/catalog.test.ts` (8 passing tests).
 - **Consequences:** Configurable, secure, bilingual service catalogue in place, satisfying all Task 7 acceptance criteria and unblocking Task 8 (Staff & Skills) and Task 11 (Availability Engine).
+
+## ADR 011 — Staff Profiles, Skill Competencies, Operating Shifts, and Privacy Boundary (Task 08)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 8 manages staff records, skill competencies, weekly shift schedules, breaks, and business closures. Crucially, the specification dictates that staff personal phone and email must never leak to public APIs or customer-facing pages.
+- **Decision:**
+  - Designed `PublicBarber` interface and `getPublicBarbers()` in `server/staff/service.ts` to strictly sanitize and omit personal contact details (`phone`, `email`), user account references (`profile_id`), and compensation from public outputs.
+  - Implemented skill-service competencies in `staff_services` ensuring a barber is only eligible and offered during booking for services they are assigned to perform.
+  - Enforced strict schedule validations on the server:
+    - Working shifts require `shift_end > shift_start` and valid day-of-week indices (0 to 6).
+    - Breaks require `end_time > start_time`.
+    - Business closures require `end_date >= start_date`.
+  - Built public team page `app/[locale]/barbers/page.tsx` displaying authentic Sri Lankan master craftsmen, their specialized services, and booking CTAs.
+  - Built protected admin management console `app/[locale]/admin/staff/page.tsx` with interactive component `components/admin/staff-manager.tsx` and Route Handlers under `app/api/admin/staff/`.
+  - Configured `experimental: { cpus: 1 }` in `next.config.ts` to prevent parallel worker directory-creation race conditions on Windows filesystems during Turbopack SSG builds.
+  - Added unit test suite `tests/staff.test.ts` (8 passing tests).
+- **Consequences:** Truthful staff roster, skills mapping, and working shift constraints established, directly satisfying prerequisites for Task 11 (Availability Engine & Booking Core).
