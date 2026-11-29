@@ -73,3 +73,14 @@
   - Verified static page generation (`SSG`) for all 17 routes with 0 errors.
   - Cleaned up unused imports across all page components; `lint`, `typecheck`, `format:check`, and unit tests pass cleanly.
 - **Next Task:** Task 7 (Service Catalogue and Admin Service Management) or Task 9 (Authentication, Sessions and Role-Based Authorization).
+
+## 2026-11-29 — Task 09: Authentication, Sessions and Role-Based Authorization
+- **Stage:** Stage 2 — Access Control
+- **Status:** DONE
+- **Summary:**
+  - Implemented server-side authentication and role-checking helpers (`server/auth/guards.ts`).
+  - Created server session API endpoints (`/api/auth/login` and `/api/auth/logout`).
+  - Built bilingual sign-in page (`app/[locale]/login/page.tsx`) and form component (`components/auth/login-form.tsx`).
+  - Added unit test suite `tests/auth-guards.test.ts` verifying full role hierarchy from owner down to customer.
+  - All automated checks pass (`lint`, `typecheck`, `format:check`, `vitest` with 15 tests, `next build`).
+- **Next Task:** Task 10 (Admin Shell, Navigation and Permission-Aware Dashboard Layout).

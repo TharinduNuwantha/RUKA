@@ -80,3 +80,19 @@
     - `/[locale]/cancellation` establishing the 15-minute grace period and 2-hour cancellation notice policy.
   - Validated static site generation (`SSG`) for all 15 routes across both `/en` and `/si` with 0 build errors.
 - **Consequences:** Provides a polished, accessible, authentic Sri Lankan public brand presence ready for interactive catalog management and booking flows.
+
+## ADR 008 — Authentication, Session Handling, and Role-Based Authorization Guards (Task 09)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 9 implements cookie-based server session handling with Supabase Auth, strict role-based permission helpers (`owner`, `admin`, `manager`, `receptionist`, `barber`, `staff`, `customer`), and sign-in/sign-out API routes without exposing secret credentials to browser bundles.
+- **Decision:**
+  - Implemented `getAuthenticatedUser()`, `hasRequiredRole()`, and `requireAuthUser()` in `server/auth/guards.ts`.
+  - Defined explicit privilege hierarchy:
+    - `owner` > `admin` > `manager` > `staff` (`barber`, `receptionist`, `staff`) > `customer`.
+  - Added protected server bootstrap function `bootstrapOwnerAccount` using service-role client, preventing self-escalation via client payloads.
+  - Implemented Route Handlers:
+    - `POST /api/auth/login` (email/password sign-in).
+    - `POST /api/auth/logout` (session invalidation).
+  - Built responsive bilingual login interface (`components/auth/login-form.tsx` and `app/[locale]/login/page.tsx`).
+  - Added unit test suite `tests/auth-guards.test.ts` testing 5 authorization boundaries.
+- **Consequences:** Full backend and route-level authorization protection established, unblocking Task 10 (Admin Shell) and Task 7 (Admin Service Catalogue).

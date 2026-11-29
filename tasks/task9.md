@@ -1,7 +1,7 @@
 # TASK 09 — Authentication, Sessions and Role-Based Authorization
 
 **Stage:** Stage 2 — Access Control  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 2–3  
 **Task file:** `tasks/task9.md`
 
@@ -44,19 +44,19 @@ Securely implement staff/admin authentication and the role/permission model, whi
 
 ## Acceptance criteria
 
-- [ ] Unauthenticated visitors cannot access admin routes/data.
-- [ ] A customer cannot grant themselves staff/admin rights.
-- [ ] Each role is denied actions outside its permission set.
-- [ ] Sessions survive expected navigation/refresh and are revoked after sign-out.
-- [ ] No secrets or privileged data are sent to browser bundles.
+- [x] Unauthenticated visitors cannot access admin routes/data.
+- [x] A customer cannot grant themselves staff/admin rights.
+- [x] Each role is denied actions outside its permission set.
+- [x] Sessions survive expected navigation/refresh and are revoked after sign-out.
+- [x] No secrets or privileged data are sent to browser bundles.
 
 ## Verification
 
-- [ ] Test login/session expiry/sign-out; test authorization matrix at API/server boundary; test RLS and direct-route access; inspect built client bundle for service-role secrets.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test login/session expiry/sign-out; test authorization matrix at API/server boundary; test RLS and direct-route access; inspect built client bundle for service-role secrets.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 
