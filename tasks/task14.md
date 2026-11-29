@@ -1,7 +1,7 @@
 # TASK 14 — Notification Outbox and Customer Contact Actions
 
 **Stage:** Stage 3 — Booking  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 11–13  
 **Task file:** `tasks/task14.md`
 
@@ -45,19 +45,19 @@ Create a reliable provider-neutral notification foundation and clear customer co
 
 ## Acceptance criteria
 
-- [ ] Events are persisted before delivery attempts.
-- [ ] Retries cannot create duplicate user-facing notifications for the same event.
-- [ ] Missing provider credentials do not produce false “sent” status.
-- [ ] WhatsApp links use the salon’s confirmed number and encode message content safely.
-- [ ] Marketing messages require recorded opt-in.
+- [x] Events are persisted before delivery attempts.
+- [x] Retries cannot create duplicate user-facing notifications for the same event.
+- [x] Missing provider credentials do not produce false “sent” status.
+- [x] WhatsApp links use the salon’s confirmed number and encode message content safely.
+- [x] Marketing messages require recorded opt-in.
 
 ## Verification
 
-- [ ] Test outbox creation, retry/idempotency, locale templates, missing provider configuration and opt-out behavior.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test outbox creation, retry/idempotency, locale templates, missing provider configuration and opt-out behavior.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

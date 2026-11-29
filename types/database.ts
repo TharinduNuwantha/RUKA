@@ -17,10 +17,31 @@ export type BookingChannel =
   | "walkin"
   | "phone_admin";
 
+export type NotificationChannel = "email" | "sms" | "whatsapp_link";
+
+export type NotificationType =
+  | "booking_confirmed"
+  | "booking_rescheduled"
+  | "booking_cancelled"
+  | "booking_reminder"
+  | "membership_activated"
+  | "payment_received"
+  | "marketing_promo";
+
+export type NotificationStatus =
+  | "pending"
+  | "processing"
+  | "sent"
+  | "failed"
+  | "opted_out"
+  | "not_configured";
+
 export type Customer = Database["public"]["Tables"]["customers"]["Row"];
 export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 export type BookingItem = Database["public"]["Tables"]["booking_items"]["Row"];
 export type BookingEvent = Database["public"]["Tables"]["booking_events"]["Row"];
+export type NotificationOutbox = Database["public"]["Tables"]["notification_outbox"]["Row"];
+export type NotificationAttempt = Database["public"]["Tables"]["notification_attempts"]["Row"];
 export type Staff = Database["public"]["Tables"]["staff"]["Row"];
 export type Service = Database["public"]["Tables"]["services"]["Row"];
 export type ServiceCategory = Database["public"]["Tables"]["service_categories"]["Row"];
@@ -476,6 +497,103 @@ export interface Database {
           reason?: string | null;
           metadata?: Json;
           created_at?: string;
+        };
+      };
+      notification_outbox: {
+        Row: {
+          id: string;
+          idempotency_key: string;
+          recipient_phone: string | null;
+          recipient_email: string | null;
+          recipient_name: string;
+          channel: NotificationChannel;
+          notification_type: NotificationType;
+          locale: string;
+          is_marketing: boolean;
+          status: NotificationStatus;
+          payload: Json;
+          rendered_subject: string | null;
+          rendered_content: string;
+          booking_id: string | null;
+          retry_count: number;
+          max_retries: number;
+          last_error: string | null;
+          sent_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          idempotency_key: string;
+          recipient_phone?: string | null;
+          recipient_email?: string | null;
+          recipient_name: string;
+          channel: NotificationChannel;
+          notification_type: NotificationType;
+          locale?: string;
+          is_marketing?: boolean;
+          status?: NotificationStatus;
+          payload?: Json;
+          rendered_subject?: string | null;
+          rendered_content: string;
+          booking_id?: string | null;
+          retry_count?: number;
+          max_retries?: number;
+          last_error?: string | null;
+          sent_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          idempotency_key?: string;
+          recipient_phone?: string | null;
+          recipient_email?: string | null;
+          recipient_name?: string;
+          channel?: NotificationChannel;
+          notification_type?: NotificationType;
+          locale?: string;
+          is_marketing?: boolean;
+          status?: NotificationStatus;
+          payload?: Json;
+          rendered_subject?: string | null;
+          rendered_content?: string;
+          booking_id?: string | null;
+          retry_count?: number;
+          max_retries?: number;
+          last_error?: string | null;
+          sent_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      notification_attempts: {
+        Row: {
+          id: string;
+          outbox_id: string;
+          provider: string;
+          status: NotificationStatus;
+          response_code: string | null;
+          response_summary: string | null;
+          attempted_at: string;
+        };
+        Insert: {
+          id?: string;
+          outbox_id: string;
+          provider: string;
+          status: NotificationStatus;
+          response_code?: string | null;
+          response_summary?: string | null;
+          attempted_at?: string;
+        };
+        Update: {
+          id?: string;
+          outbox_id?: string;
+          provider?: string;
+          status?: NotificationStatus;
+          response_code?: string | null;
+          response_summary?: string | null;
+          attempted_at?: string;
         };
       };
     };

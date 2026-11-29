@@ -80,6 +80,13 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
     requiredRole: "manager",
   },
   {
+    href: "/admin/notifications",
+    labelEn: "Notification Outbox",
+    labelSi: "දැනුම්දීම් පාලනය",
+    icon: "✉️",
+    requiredRole: "manager",
+  },
+  {
     href: "/admin/reports",
     labelEn: "Reports & Analytics",
     labelSi: "වාර්තා",

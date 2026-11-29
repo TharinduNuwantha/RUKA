@@ -171,3 +171,24 @@
   - Added unit test suite `tests/admin-calendar.test.ts` (13 passing tests) covering note separation, walk-in creation, calendar filtering, state transitions, staff reassignment, schedule conflict detection, and RBAC authorization. Total test suite: 70/70 passing tests across 12 suites.
   - Production build (`next build`) succeeded generating 43 static and dynamic routes.
 - **Next Task:** Task 14 (Notification Outbox and Customer Contact Actions).
+
+## 2026-11-29 — Task 14: Notification Outbox and Customer Contact Actions
+- **Stage:** Stage 3 — Booking
+- **Status:** DONE (Gate C Complete)
+- **Summary:**
+  - Authored database migration `supabase/migrations/20261129000003_notifications_schema.sql` introducing `notification_channel`, `notification_type`, and `notification_status` enums, `notification_outbox`, and `notification_attempts` tables with strict RLS policies.
+  - Implemented provider-neutral notification service in `server/notifications/service.ts`:
+    - `enqueueNotification`: guarantees events are persisted to the outbox before delivery trials with unique `idempotency_key` deduplication.
+    - Marketing opt-in protection: blocks non-transactional marketing messages as `'opted_out'` unless the customer has recorded consent.
+    - `deliverOutboxItem`: routes to email, SMS, or WhatsApp link providers, records sanitized attempt logs in `notification_attempts`, and avoids re-sending if already marked `'sent'`.
+    - `retryNotification`: bounded retry controller respecting `max_retries = 3`.
+    - Lifecycle helpers: `triggerBookingConfirmedNotification` and `triggerBookingCancelledNotification`.
+  - Implemented provider adapters:
+    - `server/notifications/providers/email.ts`: returns `'not_configured'` when SMTP/Resend credentials are absent (never false `'sent'`).
+    - `server/notifications/providers/sms.ts`: returns `'not_configured'` pending owner SMS vendor contract and TRCSL sender ID approval.
+  - Built localized notification templates in `lib/notifications/templates.ts` supporting Sinhala (`si`) and English (`en`) for booking confirmation, rescheduling, cancellation, reminder, membership activation, payment receipt, and promotions.
+  - Implemented WhatsApp click-to-chat generator in `lib/notifications/whatsapp.ts` with confirmed salon hotline (`+94 77 123 4567`), URL-encoded parameters, and explicit disclaimer stating messages are customer-initiated inquiries rather than confirmed appointments.
+  - Built administrative outbox monitor in `components/admin/notification-outbox-viewer.tsx` and `app/[locale]/admin/notifications/page.tsx` backed by `GET/POST /api/admin/notifications` and `POST /api/admin/notifications/retry`. Added sidebar navigation link.
+  - Added unit test suite `tests/notifications.test.ts` (17 passing tests) covering persistence before delivery, idempotency, missing credentials guard, WhatsApp link formatting & disclaimer, marketing consent enforcement, bilingual templates, and API role authorization. Total test suite: 87/87 passing tests across 13 suites.
+  - Production build (`next build`) succeeded generating 47 static and dynamic routes.
+- **Next Task:** Task 15 (Membership Plans and Entitlement Administration) — Milestone Gate D begins.

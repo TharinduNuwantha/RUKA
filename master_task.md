@@ -4,7 +4,7 @@
 **Timezone:** `Asia/Colombo`  
 **Locales:** Sinhala (`si`) and English (`en`)  
 **Currency:** LKR  
-**Current status:** IN PROGRESS — Task 13 Complete; Task 14 is next
+**Current status:** IN PROGRESS — Task 14 Complete (Gate C Complete); Task 15 is next
 
 ## 1. Objective
 
@@ -42,7 +42,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 11 | [task11.md](tasks/task11.md) | Availability Engine and Transactional Booking Core | Tasks 3, 7, 8 and 9 | DONE |
 | 12 | [task12.md](tasks/task12.md) | Guest Booking Journey | Tasks 5–7, 8 and 11 | DONE |
 | 13 | [task13.md](tasks/task13.md) | Admin Booking Calendar, Walk-in Creation and Booking Operations | Tasks 9–11 | DONE |
-| 14 | [task14.md](tasks/task14.md) | Notification Outbox and Customer Contact Actions | Tasks 11–13 | NOT STARTED |
+| 14 | [task14.md](tasks/task14.md) | Notification Outbox and Customer Contact Actions | Tasks 11–13 | DONE |
 | 15 | [task15.md](tasks/task15.md) | Membership Plans and Entitlement Administration | Tasks 3, 7, 9 and 10 | NOT STARTED |
 | 16 | [task16.md](tasks/task16.md) | PayHere One-Time Checkout Adapter and Payment Intents | Tasks 2–3 and 9 | NOT STARTED |
 | 17 | [task17.md](tasks/task17.md) | PayHere Callback Verification, Idempotency and Reconciliation | Task 16 | NOT STARTED |

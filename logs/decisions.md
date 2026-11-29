@@ -201,3 +201,23 @@
     - Booking details & state transition audit log drawer.
   - Added unit test suite `tests/admin-calendar.test.ts` (13 passing tests) covering note separation, walk-in creation, calendar filtering, state transitions, staff reassignment, schedule conflict detection, and RBAC authorization. Total test suite: 70/70 passing tests across 12 suites.
 - **Consequences:** Completes all functional and security requirements for Task 13, establishing operational command over salon schedules and setting the stage for Task 14 (Notification Outbox & Customer Contact Actions).
+
+## ADR 015 — Provider-Neutral Notification Outbox, Delivery Audits, and WhatsApp Actions (Task 14)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 14 requires a dependable notification infrastructure where notifications are persisted before delivery, provider credentials absence is transparently surfaced without false 'sent' reports, marketing communications require explicit recorded opt-in, retries are idempotent and bounded, and customer-initiated WhatsApp actions are safely encoded without implying automated confirmation.
+- **Decision:**
+  - Added migration `20261129000003_notifications_schema.sql` defining `notification_outbox` and `notification_attempts` tables with RLS restricted to authorized staff/managers.
+  - Implemented outbox domain engine in `server/notifications/service.ts`:
+    - `enqueueNotification` stores items before delivery attempts, deduplicating via unique `idempotency_key`.
+    - Marketing consent enforcement: non-transactional promo messages without `marketingOptIn: true` are saved as `'opted_out'` and suppressed from delivery.
+    - `deliverOutboxItem` routes to email, SMS, or WhatsApp link adapters, records sanitized attempts in `notification_attempts` (strictly stripping secrets/auth tokens), and guards against duplicate delivery if already marked `'sent'`.
+    - `retryNotification` enforces a maximum of 3 retries.
+  - Built localized templates in `lib/notifications/templates.ts` supporting English and authentic Sinhala.
+  - Built provider adapters with explicit unconfigured fallback:
+    - `server/notifications/providers/email.ts` returns `'not_configured'` when SMTP/Resend environment variables are missing.
+    - `server/notifications/providers/sms.ts` returns `'not_configured'` pending owner SMS vendor contract and TRCSL sender registration.
+  - Built WhatsApp link generator `lib/notifications/whatsapp.ts` with confirmed salon hotline (`+94 77 123 4567`) and required inquiry disclaimer.
+  - Built admin monitoring interface `components/admin/notification-outbox-viewer.tsx` and `app/[locale]/admin/notifications/page.tsx` backed by `GET/POST /api/admin/notifications` and `POST /api/admin/notifications/retry`. Added navigation link to `AdminSidebar`.
+  - Added unit test suite `tests/notifications.test.ts` (17 passing tests) verifying persistence, idempotency, unconfigured credentials guard, WhatsApp formatting, marketing consent, and RBAC authorization. Total test suite: 87/87 passing tests across 13 suites.
+- **Consequences:** Completes **Gate C — Booking works end to end (Tasks 11–14)**. The platform now possesses concurrency-safe availability, guest booking, operational calendar management, and a durable notification outbox. Unblocks **Gate D — Membership and Payments** starting with Task 15.
