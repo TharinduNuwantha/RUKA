@@ -1,7 +1,7 @@
 # TASK 06 — Public Website Shell and Brand Landing Pages
 
 **Stage:** Stage 2 — Public Experience  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 4–5  
 **Task file:** `tasks/task6.md`
 
@@ -44,19 +44,19 @@ Build the core public-facing RUKA BARBER website shell and principal brand pages
 
 ## Acceptance criteria
 
-- [ ] Main pages render at phone/tablet/desktop breakpoints.
-- [ ] No invented operational/business facts appear.
-- [ ] Sinhala and English page shells are consistent.
-- [ ] Core navigation and booking CTA work with keyboard and touch.
-- [ ] Public site remains usable with images/animation disabled.
+- [x] Main pages render at phone/tablet/desktop breakpoints.
+- [x] No invented operational/business facts appear.
+- [x] Sinhala and English page shells are consistent.
+- [x] Core navigation and booking CTA work with keyboard and touch.
+- [x] Public site remains usable with images/animation disabled.
 
 ## Verification
 
-- [ ] Run lint/typecheck/build; test each route in both locales; inspect 360px, tablet and desktop layouts; verify all image rights/source notes.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Run lint/typecheck/build; test each route in both locales; inspect 360px, tablet and desktop layouts; verify all image rights/source notes.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

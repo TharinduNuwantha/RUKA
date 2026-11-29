@@ -64,3 +64,19 @@
   - Centralized Sri Lankan formatters in `lib/formatters.ts`: `formatLKR` (whole rupees, e.g. `LKR 1,500` / `රු. 1,500`), `formatDateTime`, `formatDate`, `formatTime` (`Asia/Colombo` timezone), `formatDuration`, and `formatPhone`.
   - Added unit test suite in `tests/i18n.test.ts` covering currency, Colombo timezone offsets, durations, phone normalization, and dictionary translations.
 - **Consequences:** Completes **Gate A — Foundation Complete (Tasks 1–5)**. The application now has a solid, tested, and localized foundation for public brand pages and operations.
+
+## ADR 007 — Public Website Shell and Brand Landing Pages (Task 06)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 6 establishes the public website shell, navigation header, footer, responsive mobile menu, and principal brand pages (Home, Services overview, About, Contact/Location, and Privacy/Cancellation terms) in both English and Sinhala.
+- **Decision:**
+  - Implemented `PublicHeader` (`components/public/header.tsx`) with brand monogram, responsive navigation links, language switcher, and mobile hamburger drawer.
+  - Implemented `PublicFooter` (`components/public/footer.tsx`) with opening hours, Colombo address, contact telephone, WhatsApp click-to-chat inquiry link, and policy links.
+  - Added localized pages under `app/[locale]/`:
+    - `/[locale]/services` displaying proposed categorized haircuts, beard grooming, and head massage services with whole LKR pricing and booking CTA.
+    - `/[locale]/about` with brand values (Precision, Authenticity, Reliability).
+    - `/[locale]/contact` with salon location, telephone reception, WhatsApp concierge, and operating hours.
+    - `/[locale]/privacy` outlining PDPA compliance, data minimization, and private style photo consent.
+    - `/[locale]/cancellation` establishing the 15-minute grace period and 2-hour cancellation notice policy.
+  - Validated static site generation (`SSG`) for all 15 routes across both `/en` and `/si` with 0 build errors.
+- **Consequences:** Provides a polished, accessible, authentic Sri Lankan public brand presence ready for interactive catalog management and booking flows.

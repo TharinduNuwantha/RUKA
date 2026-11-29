@@ -62,3 +62,14 @@
   - All automated checks pass (`lint`, `typecheck`, `format:check`, `vitest` with 10 tests across 4 suites, and `next build` generating static SSG for `/[locale]`).
   - Gate A (Tasks 1–5) is now complete.
 - **Next Task:** Task 6 (Public Website Shell and Brand Landing Pages).
+
+## 2026-11-29 — Task 06: Public Website Shell and Brand Landing Pages
+- **Stage:** Stage 2 — Public Experience
+- **Status:** DONE
+- **Summary:**
+  - Implemented responsive `PublicHeader` with brand identity, mobile drawer, and navigation.
+  - Implemented comprehensive `PublicFooter` with opening hours, Colombo address, reception phone, WhatsApp concierge link, and policy links.
+  - Built localized public routes (`services`, `about`, `contact`, `privacy`, `cancellation`) supporting English and authentic Sinhala.
+  - Verified static page generation (`SSG`) for all 17 routes with 0 errors.
+  - Cleaned up unused imports across all page components; `lint`, `typecheck`, `format:check`, and unit tests pass cleanly.
+- **Next Task:** Task 7 (Service Catalogue and Admin Service Management) or Task 9 (Authentication, Sessions and Role-Based Authorization).
