@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { SupportedLocale } from "@/lib/constants";
 import type { UserRole } from "@/types/database";
-import { hasRequiredRole } from "@/server/auth/guards";
+import { hasRequiredRole } from "@/lib/auth/roles";
 import { cn } from "@/lib/utils";
 
 interface AdminSidebarProps {

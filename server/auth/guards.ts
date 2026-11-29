@@ -1,6 +1,9 @@
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseAdminClient } from "@/server/supabase/admin";
-import type { UserRole } from "@/types/database";
+import type { UserRole, Database } from "@/types/database";
+import { hasRequiredRole } from "@/lib/auth/roles";
+
+export { hasRequiredRole };
 
 export interface AuthSessionUser {
   id: string;
@@ -100,14 +103,18 @@ export async function requireAuthUser(
 export async function bootstrapOwnerAccount(userId: string, displayName: string, phone?: string) {
   const adminClient = getSupabaseAdminClient();
 
-  const { data, error } = await (adminClient.from("profiles") as any)
-    .upsert({
-      id: userId,
-      display_name: displayName,
-      phone: phone ?? null,
-      role: "owner",
-      preferred_locale: "en",
-    })
+  type ProfileInsert = Database["public"]["Tables"]["profiles"]["Insert"];
+  const profilePayload: ProfileInsert = {
+    id: userId,
+    display_name: displayName,
+    phone: phone ?? null,
+    role: "owner",
+    preferred_locale: "en",
+  };
+
+  const { data, error } = await adminClient
+    .from("profiles")
+    .upsert(profilePayload)
     .select()
     .single();
 
