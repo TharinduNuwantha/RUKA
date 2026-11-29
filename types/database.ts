@@ -36,6 +36,10 @@ export type NotificationStatus =
   | "opted_out"
   | "not_configured";
 
+export type MembershipStatus = "pending" | "active" | "expired" | "cancelled";
+export type MembershipCycleStatus = "active" | "completed" | "expired" | "cancelled";
+export type LedgerEntryType = "grant" | "reserve" | "redeem" | "release" | "expire" | "adjustment";
+
 export type Customer = Database["public"]["Tables"]["customers"]["Row"];
 export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 export type BookingItem = Database["public"]["Tables"]["booking_items"]["Row"];
@@ -49,6 +53,11 @@ export type BusinessHour = Database["public"]["Tables"]["business_hours"]["Row"]
 export type StaffSchedule = Database["public"]["Tables"]["staff_schedules"]["Row"];
 export type StaffBreak = Database["public"]["Tables"]["staff_breaks"]["Row"];
 export type BusinessClosure = Database["public"]["Tables"]["business_closures"]["Row"];
+export type MembershipPlan = Database["public"]["Tables"]["membership_plans"]["Row"];
+export type MembershipEntitlement = Database["public"]["Tables"]["membership_entitlements"]["Row"];
+export type CustomerMembership = Database["public"]["Tables"]["customer_memberships"]["Row"];
+export type MembershipCycle = Database["public"]["Tables"]["membership_cycles"]["Row"];
+export type MembershipCreditLedger = Database["public"]["Tables"]["membership_credit_ledger"]["Row"];
 
 export interface Database {
   public: {
@@ -594,6 +603,214 @@ export interface Database {
           response_code?: string | null;
           response_summary?: string | null;
           attempted_at?: string;
+        };
+      };
+      membership_plans: {
+        Row: {
+          id: string;
+          code: string;
+          name_en: string;
+          name_si: string;
+          description_en: string | null;
+          description_si: string | null;
+          price_lkr: number;
+          currency: "LKR";
+          cycle_days: number;
+          is_active: boolean;
+          is_published: boolean;
+          display_order: number;
+          terms_en: string | null;
+          terms_si: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          code: string;
+          name_en: string;
+          name_si: string;
+          description_en?: string | null;
+          description_si?: string | null;
+          price_lkr: number;
+          currency?: "LKR";
+          cycle_days?: number;
+          is_active?: boolean;
+          is_published?: boolean;
+          display_order?: number;
+          terms_en?: string | null;
+          terms_si?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          code?: string;
+          name_en?: string;
+          name_si?: string;
+          description_en?: string | null;
+          description_si?: string | null;
+          price_lkr?: number;
+          currency?: "LKR";
+          cycle_days?: number;
+          is_active?: boolean;
+          is_published?: boolean;
+          display_order?: number;
+          terms_en?: string | null;
+          terms_si?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      membership_entitlements: {
+        Row: {
+          id: string;
+          plan_id: string;
+          service_id: string | null;
+          category_id: string | null;
+          title_en: string;
+          title_si: string;
+          credit_quantity: number;
+          discount_percentage: number;
+          is_discount_eligible: boolean;
+          preferred_barber_access: boolean;
+          early_booking_access: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          plan_id: string;
+          service_id?: string | null;
+          category_id?: string | null;
+          title_en: string;
+          title_si: string;
+          credit_quantity?: number;
+          discount_percentage?: number;
+          is_discount_eligible?: boolean;
+          preferred_barber_access?: boolean;
+          early_booking_access?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          plan_id?: string;
+          service_id?: string | null;
+          category_id?: string | null;
+          title_en?: string;
+          title_si?: string;
+          credit_quantity?: number;
+          discount_percentage?: number;
+          is_discount_eligible?: boolean;
+          preferred_barber_access?: boolean;
+          early_booking_access?: boolean;
+          created_at?: string;
+        };
+      };
+      customer_memberships: {
+        Row: {
+          id: string;
+          customer_id: string;
+          plan_id: string;
+          membership_number: string;
+          status: MembershipStatus;
+          plan_snapshot: Json;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          customer_id: string;
+          plan_id: string;
+          membership_number: string;
+          status?: MembershipStatus;
+          plan_snapshot: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          customer_id?: string;
+          plan_id?: string;
+          membership_number?: string;
+          status?: MembershipStatus;
+          plan_snapshot?: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      membership_cycles: {
+        Row: {
+          id: string;
+          membership_id: string;
+          cycle_number: number;
+          start_at: string;
+          end_at: string;
+          status: MembershipCycleStatus;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          membership_id: string;
+          cycle_number?: number;
+          start_at: string;
+          end_at: string;
+          status?: MembershipCycleStatus;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          membership_id?: string;
+          cycle_number?: number;
+          start_at?: string;
+          end_at?: string;
+          status?: MembershipCycleStatus;
+          created_at?: string;
+        };
+      };
+      membership_credit_ledger: {
+        Row: {
+          id: string;
+          membership_id: string;
+          cycle_id: string;
+          entry_type: LedgerEntryType;
+          service_id: string | null;
+          category_id: string | null;
+          quantity: number;
+          booking_id: string | null;
+          booking_item_id: string | null;
+          notes: string | null;
+          actor_id: string | null;
+          idempotency_key: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          membership_id: string;
+          cycle_id: string;
+          entry_type: LedgerEntryType;
+          service_id?: string | null;
+          category_id?: string | null;
+          quantity: number;
+          booking_id?: string | null;
+          booking_item_id?: string | null;
+          notes?: string | null;
+          actor_id?: string | null;
+          idempotency_key?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          membership_id?: string;
+          cycle_id?: string;
+          entry_type?: LedgerEntryType;
+          service_id?: string | null;
+          category_id?: string | null;
+          quantity?: number;
+          booking_id?: string | null;
+          booking_item_id?: string | null;
+          notes?: string | null;
+          actor_id?: string | null;
+          idempotency_key?: string | null;
+          created_at?: string;
         };
       };
     };

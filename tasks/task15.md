@@ -1,7 +1,7 @@
 # TASK 15 — Membership Plans and Entitlement Administration
 
 **Stage:** Stage 4 — Membership  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 3, 7, 9 and 10  
 **Task file:** `tasks/task15.md`
 
@@ -44,11 +44,11 @@ Build administrator control over membership products and the exact service benef
 
 ## Acceptance criteria
 
-- [ ] Owner/admin can define a plan without code changes.
-- [ ] Public plan information is generated from approved data.
-- [ ] Existing membership purchases keep original purchased plan terms.
-- [ ] Discounts/exclusions are calculated server-side and never stack unexpectedly.
-- [ ] Draft/unapproved prices are not publicly purchasable.
+- [x] Owner/admin can define a plan without code changes.
+- [x] Public plan information is generated from approved data.
+- [x] Existing membership purchases keep original purchased plan terms.
+- [x] Discounts/exclusions are calculated server-side and never stack unexpectedly.
+- [x] Draft/unapproved prices are not publicly purchasable.
 
 ## Verification
 

@@ -221,3 +221,28 @@
   - Built admin monitoring interface `components/admin/notification-outbox-viewer.tsx` and `app/[locale]/admin/notifications/page.tsx` backed by `GET/POST /api/admin/notifications` and `POST /api/admin/notifications/retry`. Added navigation link to `AdminSidebar`.
   - Added unit test suite `tests/notifications.test.ts` (17 passing tests) verifying persistence, idempotency, unconfigured credentials guard, WhatsApp formatting, marketing consent, and RBAC authorization. Total test suite: 87/87 passing tests across 13 suites.
 - **Consequences:** Completes **Gate C — Booking works end to end (Tasks 11–14)**. The platform now possesses concurrency-safe availability, guest booking, operational calendar management, and a durable notification outbox. Unblocks **Gate D — Membership and Payments** starting with Task 15.
+
+
+## ADR 016 — Membership Plans, Entitlement Quotas, Non-Stacking Discounts, and Snapshot Immutability (Task 15)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 15 requires administrator control over membership tiers, service quotas, discounts, and privilege rules. Proposed packages (Essential, Regular, Signature) must be seeded only as draft/unpublished proposals until owner margin and price confirmation. Unapproved prices must not be publicly purchasable. Furthermore, entitlements must prohibit unlimited promises, add-on discounts must be calculated server-side without stacking, and customer purchases must snapshot original plan terms so future edits do not alter existing members.
+- **Decision:**
+  - Added migration `20261129000004_membership_schema.sql` defining `membership_plans`, `membership_entitlements`, `customer_memberships`, `membership_cycles`, and `membership_credit_ledger` with strict RLS policies.
+  - Seeded three draft packages (`essential`, `regular`, `signature`) with `is_published: false`, protecting unapproved prices from public discovery until the owner approves and toggles them live.
+  - Implemented domain services in `server/membership/plans.ts`:
+    - `getPublicMembershipPlans()`: filters for `is_active = true AND is_published = true`. If all packages are draft, public endpoint returns an empty set.
+    - `getAdminMembershipPlans()` & `getMembershipPlanById()`: manager-guarded administration of all plans and entitlements.
+    - `upsertMembershipPlan()`: enforces whole-rupee prices (`price_lkr >= 0`), positive cycle days (`cycle_days > 0`, default 30), LKR currency, and bilingual names.
+    - `setPlanEntitlements()`: manages exact credit quantities, add-on discounts, preferred barber access, and early booking access. Strictly blocks unlimited entitlements (`credit_quantity >= 0`).
+    - `togglePlanPublished()`: enables owner/manager to publish approved packages live.
+    - `calculateEntitlementDiscount()`: computes whole-rupee discounts server-side for eligible add-ons; evaluates all applicable rules and selects the single highest percentage (non-stacking).
+    - `createPlanSnapshot()`: captures an immutable JSON snapshot of plan name, price, cycle days, terms, and entitlements upon purchase, ensuring existing member agreements are immune to subsequent catalog or plan revisions.
+  - Created REST API Route Handlers:
+    - `GET/POST /api/admin/memberships/plans`
+    - `POST /api/admin/memberships/plans/[id]/entitlements`
+    - `PATCH /api/admin/memberships/plans/[id]/publish`
+  - Built interactive management interface in `components/admin/membership-plan-manager.tsx` and `app/[locale]/admin/memberships/page.tsx` with draft/live badges, plan creator dialog, entitlement editor with service grouping by category, and public card preview modal.
+  - Built public membership showcase page at `app/[locale]/memberships/page.tsx` displaying published plans or a graceful curation notice when packages are in draft state.
+  - Added unit test suite `tests/membership-plans.test.ts` (17 passing tests) covering draft isolation, plan validation, entitlement restrictions, non-stacking discount calculations, and snapshot immutability. Total test suite: 104/104 passing tests across 14 suites.
+- **Consequences:** Completes all requirements for Task 15, establishing the foundation for Gate D and unblocking Task 16 (PayHere One-Time Checkout Adapter and Payment Intents).

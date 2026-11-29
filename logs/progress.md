@@ -192,3 +192,28 @@
   - Added unit test suite `tests/notifications.test.ts` (17 passing tests) covering persistence before delivery, idempotency, missing credentials guard, WhatsApp link formatting & disclaimer, marketing consent enforcement, bilingual templates, and API role authorization. Total test suite: 87/87 passing tests across 13 suites.
   - Production build (`next build`) succeeded generating 47 static and dynamic routes.
 - **Next Task:** Task 15 (Membership Plans and Entitlement Administration) — Milestone Gate D begins.
+
+
+## 2026-11-29 — Task 15: Membership Plans and Entitlement Administration
+- **Stage:** Stage 4 — Membership
+- **Status:** DONE
+- **Summary:**
+  - Authored database migration `supabase/migrations/20261129000004_membership_schema.sql` introducing `membership_plans`, `membership_entitlements`, `customer_memberships`, `membership_cycles`, and `membership_credit_ledger` tables with strict RLS policies.
+  - Seeded three named proposed packages (`essential`, `regular`, `signature`) as draft proposals (`is_published: false`) to ensure unconfirmed prices and margins are not publicly purchasable until explicit owner approval.
+  - Implemented domain services in `server/membership/plans.ts`:
+    - `getPublicMembershipPlans()`: filters for `is_active = true AND is_published = true`, isolating draft/unapproved packages from public visibility.
+    - `getAdminMembershipPlans()` & `getMembershipPlanById()`: manager/admin/owner role guarded administration of all plans and entitlements.
+    - `upsertMembershipPlan()`: validates whole-rupee prices (`price_lkr >= 0`), positive cycle days (`cycle_days > 0`, default 30), LKR currency, and bilingual names (`name_en`, `name_si`).
+    - `setPlanEntitlements()`: manages exact credit quotas, add-on discounts, preferred barber access, and early booking access. Strictly prohibits unlimited entitlements (`credit_quantity >= 0`).
+    - `togglePlanPublished()`: enables owner/manager to publish approved packages live.
+    - `calculateEntitlementDiscount()`: server-side discount calculation for add-on services under membership entitlements; enforces non-stacking rule by selecting the single highest eligible discount percentage.
+    - `createPlanSnapshot()`: creates an immutable snapshot of purchased plan name, price, cycle days, terms, and entitlements, guaranteeing that subsequent plan edits do not alter existing members' terms.
+  - Created REST API Route Handlers:
+    - `GET/POST /api/admin/memberships/plans`
+    - `POST /api/admin/memberships/plans/[id]/entitlements`
+    - `PATCH /api/admin/memberships/plans/[id]/publish`
+  - Built interactive management UI in `components/admin/membership-plan-manager.tsx` and `app/[locale]/admin/memberships/page.tsx` with draft/live badges, plan creator dialog, entitlement editor, and public card preview modal.
+  - Built public membership showcase page at `app/[locale]/memberships/page.tsx` displaying published plans, included quotas, and benefits; displays a graceful curation notice when packages are in draft state.
+  - Added unit test suite `tests/membership-plans.test.ts` (17 passing tests) covering draft isolation, plan validation, entitlement restrictions, non-stacking discount calculations, and snapshot immutability. Total test suite: 104/104 passing tests across 14 suites.
+  - Production build (`next build`) succeeded generating 51 static and dynamic routes.
+- **Next Task:** Task 16 (PayHere One-Time Checkout Adapter and Payment Intents).
