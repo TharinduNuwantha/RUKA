@@ -1,7 +1,7 @@
 # TASK 11 — Availability Engine and Transactional Booking Core
 
 **Stage:** Stage 3 — Booking  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 3, 7, 8 and 9  
 **Task file:** `tasks/task11.md`
 
@@ -45,19 +45,19 @@ Build the server/database domain layer that determines valid appointment slots a
 
 ## Acceptance criteria
 
-- [ ] Concurrent requests for the same barber/time cannot both succeed.
-- [ ] All availability rules are enforced on the server.
-- [ ] Booking/item snapshots preserve selected service names, duration and price.
-- [ ] No booking can be created for inactive staff/service, break, closure or out-of-shift period.
-- [ ] State transitions are validated and recorded.
+- [x] Concurrent requests for the same barber/time cannot both succeed.
+- [x] All availability rules are enforced on the server.
+- [x] Booking/item snapshots preserve selected service names, duration and price.
+- [x] No booking can be created for inactive staff/service, break, closure or out-of-shift period.
+- [x] State transitions are validated and recorded.
 
 ## Verification
 
-- [ ] Unit tests for slot generation; integration tests for overlap constraints, schedule edge cases, time zone handling and two concurrent booking requests.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Unit tests for slot generation; integration tests for overlap constraints, schedule edge cases, time zone handling and two concurrent booking requests.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

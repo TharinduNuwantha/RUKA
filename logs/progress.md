@@ -120,3 +120,17 @@
   - Added unit test suite `tests/staff.test.ts` (8 passing tests) covering privacy sanitization, skill assignment, shift time validations (`shift_end > shift_start`), break validations (`end_time > start_time`), holiday closure validations (`end_date >= start_date`), and unauthorized role protection. Total 31 tests passing across 7 suites.
   - Production build (`next build`) succeeded generating 33 routes.
 - **Next Task:** Task 11 (Availability Engine and Transactional Booking Core).
+
+## 2026-11-29 — Task 11: Availability Engine and Transactional Booking Core
+- **Stage:** Stage 3 — Booking
+- **Status:** DONE
+- **Summary:**
+  - Authored database migration `supabase/migrations/20261129000002_bookings_schema.sql` enabling `btree_gist` extension, `booking_status` and `booking_channel` enums, `bookings`, `booking_items`, and `booking_events` tables with PostgreSQL `EXCLUDE USING gist` overlap guard (`prevent_staff_booking_overlap`) preventing double-bookings per barber in time-reserving states (`pending`, `confirmed`, `in_service`).
+  - Added comprehensive time and timezone calculation utilities in `lib/datetime.ts` supporting `Asia/Colombo` (+05:30) conversions, UTC normalization, same-day cutoff calculations, and interval overlap logic.
+  - Implemented availability engine in `server/booking/availability.ts` computing valid candidate slots dynamically based on salon business hours, staff shifts, breaks, business closures, service durations, buffer times, and existing bookings.
+  - Implemented transactional booking domain core in `server/booking/service.ts` enforcing unique reference generation (`RK-YYMMDD-XXXX`), fresh availability re-verification, immutable historical snapshots in `booking_items`, audit event logging in `booking_events`, and graceful `SlotUnavailableError` conflict handling.
+  - Implemented legal state transition graph validation and cancellation policy enforcement (customer cancellation cutoff 2 hours before appointment, with staff override support).
+  - Implemented API route handlers: `GET /api/booking/availability`, `POST /api/booking/reserve`, and `POST /api/booking/cancel`.
+  - Added 19 new tests across 3 suites (`tests/availability.test.ts`, `tests/booking-concurrency.test.ts`, `tests/booking-state.test.ts`). Total test suite now runs 50/50 passing tests across 10 suites.
+  - Production build verified: `tsc --noEmit` passed with 0 errors, `next build` compiled all 33 static pages and 10 dynamic routes cleanly.
+- **Next Task:** Task 12 (Guest Booking Journey).

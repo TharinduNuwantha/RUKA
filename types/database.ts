@@ -1,7 +1,33 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type UserRole =
-  "owner" | "admin" | "manager" | "receptionist" | "barber" | "staff" | "customer";
+  | "owner" | "admin" | "manager" | "receptionist" | "barber" | "staff" | "customer";
+
+export type BookingStatus =
+  | "pending"
+  | "confirmed"
+  | "in_service"
+  | "completed"
+  | "cancelled"
+  | "no_show";
+
+export type BookingChannel =
+  | "online_guest"
+  | "online_member"
+  | "walkin"
+  | "phone_admin";
+
+export type Customer = Database["public"]["Tables"]["customers"]["Row"];
+export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
+export type BookingItem = Database["public"]["Tables"]["booking_items"]["Row"];
+export type BookingEvent = Database["public"]["Tables"]["booking_events"]["Row"];
+export type Staff = Database["public"]["Tables"]["staff"]["Row"];
+export type Service = Database["public"]["Tables"]["services"]["Row"];
+export type ServiceCategory = Database["public"]["Tables"]["service_categories"]["Row"];
+export type BusinessHour = Database["public"]["Tables"]["business_hours"]["Row"];
+export type StaffSchedule = Database["public"]["Tables"]["staff_schedules"]["Row"];
+export type StaffBreak = Database["public"]["Tables"]["staff_breaks"]["Row"];
+export type BusinessClosure = Database["public"]["Tables"]["business_closures"]["Row"];
 
 export interface Database {
   public: {
@@ -329,6 +355,129 @@ export interface Database {
           created_at?: string;
         };
       };
+      bookings: {
+        Row: {
+          id: string;
+          booking_reference: string;
+          customer_id: string;
+          staff_id: string;
+          status: BookingStatus;
+          channel: BookingChannel;
+          start_time: string;
+          end_time: string;
+          total_price_lkr: number;
+          total_duration_minutes: number;
+          notes: string | null;
+          cancellation_reason: string | null;
+          cancelled_at: string | null;
+          policy_snapshot: Json;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          booking_reference: string;
+          customer_id: string;
+          staff_id: string;
+          status?: BookingStatus;
+          channel?: BookingChannel;
+          start_time: string;
+          end_time: string;
+          total_price_lkr: number;
+          total_duration_minutes: number;
+          notes?: string | null;
+          cancellation_reason?: string | null;
+          cancelled_at?: string | null;
+          policy_snapshot?: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          booking_reference?: string;
+          customer_id?: string;
+          staff_id?: string;
+          status?: BookingStatus;
+          channel?: BookingChannel;
+          start_time?: string;
+          end_time?: string;
+          total_price_lkr?: number;
+          total_duration_minutes?: number;
+          notes?: string | null;
+          cancellation_reason?: string | null;
+          cancelled_at?: string | null;
+          policy_snapshot?: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      booking_items: {
+        Row: {
+          id: string;
+          booking_id: string;
+          service_id: string;
+          service_name_en: string;
+          service_name_si: string;
+          service_price_lkr: number;
+          service_duration_minutes: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          booking_id: string;
+          service_id: string;
+          service_name_en: string;
+          service_name_si: string;
+          service_price_lkr: number;
+          service_duration_minutes: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          booking_id?: string;
+          service_id?: string;
+          service_name_en?: string;
+          service_name_si?: string;
+          service_price_lkr?: number;
+          service_duration_minutes?: number;
+          created_at?: string;
+        };
+      };
+      booking_events: {
+        Row: {
+          id: string;
+          booking_id: string;
+          from_status: BookingStatus | null;
+          to_status: BookingStatus;
+          actor_id: string | null;
+          actor_type: "customer" | "staff" | "system" | "admin";
+          reason: string | null;
+          metadata: Json;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          booking_id: string;
+          from_status?: BookingStatus | null;
+          to_status: BookingStatus;
+          actor_id?: string | null;
+          actor_type?: "customer" | "staff" | "system" | "admin";
+          reason?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          booking_id?: string;
+          from_status?: BookingStatus | null;
+          to_status?: BookingStatus;
+          actor_id?: string | null;
+          actor_type?: "customer" | "staff" | "system" | "admin";
+          reason?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+      };
     };
     Views: {
       [_ in never]: never;
@@ -338,6 +487,8 @@ export interface Database {
     };
     Enums: {
       user_role: UserRole;
+      booking_status: BookingStatus;
+      booking_channel: BookingChannel;
     };
   };
 }

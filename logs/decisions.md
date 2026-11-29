@@ -136,3 +136,24 @@
   - Configured `experimental: { cpus: 1 }` in `next.config.ts` to prevent parallel worker directory-creation race conditions on Windows filesystems during Turbopack SSG builds.
   - Added unit test suite `tests/staff.test.ts` (8 passing tests).
 - **Consequences:** Truthful staff roster, skills mapping, and working shift constraints established, directly satisfying prerequisites for Task 11 (Availability Engine & Booking Core).
+
+## ADR 012 — Concurrency-Safe Availability Engine, PostgreSQL Overlap Constraint, and Transactional Booking Core (Task 11)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Online appointment booking systems must prevent double-booking identical barber slots under concurrent user requests. Frontend disabling of buttons is insufficient for transactional integrity. Additionally, service prices/durations must be captured immutably at creation, and state transitions must follow a strict lifecycle graph.
+- **Decision:**
+  - Created database migration `supabase/migrations/20261129000002_bookings_schema.sql` enabling `btree_gist` and applying a PostgreSQL exclusion constraint:
+    `EXCLUDE USING gist (staff_id WITH =, tstzrange(start_time, end_time, '[)') WITH &&) WHERE (status IN ('pending', 'confirmed', 'in_service'))`. This provides database-engine level guarantees that overlapping bookings for the same staff member in active time-reserving states can never commit simultaneously.
+  - Implemented comprehensive `lib/datetime.ts` utilities for strict `Asia/Colombo` (+05:30) date handling and UTC normalization. All real instants are stored in `timestamptz`.
+  - Implemented server-side availability engine `server/booking/availability.ts` taking into account salon operating hours, staff shifts, breaks, business closures, service durations, buffer times, and existing confirmed bookings.
+  - Implemented transactional booking creation `server/booking/service.ts`:
+    - Re-validates slot availability on the server immediately before insertion.
+    - Generates unique human-readable references formatted as `RK-YYMMDD-XXXX`.
+    - Records immutable historical snapshots in `booking_items` preserving service name (English and Sinhala), duration, and price at time of reservation.
+    - Appends state transitions to `booking_events` audit table.
+    - Catches race condition conflicts and returns controlled 409 `SlotUnavailableError` with alternative slot suggestions.
+  - Enforced booking state machine (`ALLOWED_TRANSITIONS`), rejecting illegal state transitions (e.g. `completed -> confirmed` or `cancelled -> in_service`).
+  - Enforced cancellation policy: customer cancellation requires at least 2 hours advance notice before appointment start in Colombo; within 2 hours, cancellation requires staff override.
+  - Exposed API route handlers: `GET /api/booking/availability`, `POST /api/booking/reserve`, and `POST /api/booking/cancel`.
+  - Added 19 comprehensive tests across `tests/availability.test.ts`, `tests/booking-concurrency.test.ts`, and `tests/booking-state.test.ts` (50/50 tests passing in full project suite).
+- **Consequences:** Concurrency-safe booking engine and availability domain layer fully established, unblocking Task 12 (Guest Booking Journey) and Task 13 (Admin Booking Calendar).
