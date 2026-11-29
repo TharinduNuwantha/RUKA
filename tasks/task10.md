@@ -1,7 +1,7 @@
 # TASK 10 — Admin Shell, Navigation and Permission-Aware Dashboard Layout
 
 **Stage:** Stage 2 — Operations  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 4, 5 and 9  
 **Task file:** `tasks/task10.md`
 
@@ -43,19 +43,19 @@ Create the reusable admin/staff application shell for daily salon operations.
 
 ## Acceptance criteria
 
-- [ ] Each role sees only authorized navigation entries.
-- [ ] Direct URL access is still protected by server authorization.
-- [ ] Admin layout works on desktop and phone.
-- [ ] No fabricated operational metrics appear.
-- [ ] Reusable table/filter patterns are consistent.
+- [x] Each role sees only authorized navigation entries.
+- [x] Direct URL access is still protected by server authorization.
+- [x] Admin layout works on desktop and phone.
+- [x] No fabricated operational metrics appear.
+- [x] Reusable table/filter patterns are consistent.
 
 ## Verification
 
-- [ ] Test owner, manager, receptionist and barber navigation; test narrow viewport, keyboard and direct URL access.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test owner, manager, receptionist and barber navigation; test narrow viewport, keyboard and direct URL access.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

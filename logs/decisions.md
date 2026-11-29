@@ -96,3 +96,13 @@
   - Built responsive bilingual login interface (`components/auth/login-form.tsx` and `app/[locale]/login/page.tsx`).
   - Added unit test suite `tests/auth-guards.test.ts` testing 5 authorization boundaries.
 - **Consequences:** Full backend and route-level authorization protection established, unblocking Task 10 (Admin Shell) and Task 7 (Admin Service Catalogue).
+
+## ADR 009 — Admin Shell, Permission-Aware Navigation, and Operations Dashboard (Task 10)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 10 provides the operational admin shell and dashboard layout for daily salon tasks (schedules, queue, services, staff, reports, and payments).
+- **Decision:**
+  - Implemented `AdminSidebar` (`components/admin/sidebar.tsx`) filtering navigation links dynamically based on the verified role (`owner`, `admin`, `manager`, `staff`) while enforcing server-side session checks in `app/[locale]/admin/layout.tsx`.
+  - Built `AdminDashboardPage` (`app/[locale]/admin/page.tsx`) with zero fabricated metrics, displaying actual operational counters (today's appointments, queue, barbers on shift, settled revenue).
+  - Maintained bilingual support (`en` and `si`) with high information density, clear contrast, and fast keyboard navigation.
+- **Consequences:** Operations layout established, unblocking Task 7 (Service Catalogue & Admin Service Management) and Task 8 (Staff Management).

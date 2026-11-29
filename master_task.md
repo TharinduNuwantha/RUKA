@@ -4,7 +4,7 @@
 **Timezone:** `Asia/Colombo`  
 **Locales:** Sinhala (`si`) and English (`en`)  
 **Currency:** LKR  
-**Current status:** IN PROGRESS — Task 9 Complete; Task 10 or 7 is next
+**Current status:** IN PROGRESS — Task 10 Complete; Task 7 is next
 
 ## 1. Objective
 
@@ -38,7 +38,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 7 | [task7.md](tasks/task7.md) | Service Catalogue and Admin Service Management | Tasks 3, 5 and 10 | NOT STARTED |
 | 8 | [task8.md](tasks/task8.md) | Staff Profiles, Skills and Operating Schedules | Tasks 3, 9 and 10 | NOT STARTED |
 | 9 | [task9.md](tasks/task9.md) | Authentication, Sessions and Role-Based Authorization | Tasks 2–3 | DONE |
-| 10 | [task10.md](tasks/task10.md) | Admin Shell, Navigation and Permission-Aware Dashboard Layout | Tasks 4, 5 and 9 | NOT STARTED |
+| 10 | [task10.md](tasks/task10.md) | Admin Shell, Navigation and Permission-Aware Dashboard Layout | Tasks 4, 5 and 9 | DONE |
 | 11 | [task11.md](tasks/task11.md) | Availability Engine and Transactional Booking Core | Tasks 3, 7, 8 and 9 | NOT STARTED |
 | 12 | [task12.md](tasks/task12.md) | Guest Booking Journey | Tasks 5–7, 8 and 11 | NOT STARTED |
 | 13 | [task13.md](tasks/task13.md) | Admin Booking Calendar, Walk-in Creation and Booking Operations | Tasks 9–11 | NOT STARTED |

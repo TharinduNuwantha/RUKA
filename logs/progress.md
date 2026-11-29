@@ -84,3 +84,13 @@
   - Added unit test suite `tests/auth-guards.test.ts` verifying full role hierarchy from owner down to customer.
   - All automated checks pass (`lint`, `typecheck`, `format:check`, `vitest` with 15 tests, `next build`).
 - **Next Task:** Task 10 (Admin Shell, Navigation and Permission-Aware Dashboard Layout).
+
+## 2026-11-29 — Task 10: Admin Shell, Navigation and Permission-Aware Dashboard Layout
+- **Stage:** Stage 2 — Operations
+- **Status:** DONE
+- **Summary:**
+  - Implemented protected admin layout with server-side authentication redirect.
+  - Implemented `AdminSidebar` with permission-aware navigation links for owner, admin, manager, and staff.
+  - Built `AdminDashboardPage` with real operational metrics and quick action links.
+  - Validated production build (`next build`) and test suite (15 tests passing across 5 suites).
+- **Next Task:** Task 7 (Service Catalogue and Admin Service Management).
