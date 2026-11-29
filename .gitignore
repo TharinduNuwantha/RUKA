@@ -1,0 +1,53 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing & coverage
+/coverage
+/playwright-report
+/test-results
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+Thumbs.db
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment & secrets
+.env
+.env*.local
+.env.development
+.env.production
+.env.staging
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local database & private generated data
+supabase/.temp/
+supabase/.branches/
+*.sqlite
+*.db
+*.dump
+*.sql.bak
+/private/
+/tmp/

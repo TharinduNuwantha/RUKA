@@ -13,3 +13,15 @@
 - **Context:** Git reported dubious ownership in the Windows environment (`BUILTIN\Administrators` vs user).
 - **Decision:** Added a global `safe.directory` entry for `D:/programming projecrs 2/RUKA` to allow normal Git operations and verified remote connectivity (`origin` at `https://github.com/TharinduNuwantha/RUKA.git`).
 - **Consequences:** All subsequent git commands, status inquiries, commits, and pushes operate smoothly without sandbox/permission failures.
+
+## ADR 003 — Application Stack, Runtime, and Package Manager (Task 02)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 2 required establishing the Next.js 16.x App Router + TypeScript foundation, package manager, lockfile, and quality tooling. `pnpm` is not installed in the environment; `npm` (`11.12.1`) and Node.js (`v26.13.1`) are installed.
+- **Decision:**
+  - Use `npm` with committed `package-lock.json` for reproducible installs.
+  - Pin core foundation packages: `next@16.4.6`, `react@19.3.1`, `react-dom@19.3.1`, `typescript@5.9.3`, `tailwindcss@4.3.5` (`@tailwindcss/postcss`), `eslint@9.39.5` (`eslint-config-next@16.4.6`), `prettier@3.10.1`, and `vitest@3.2.7`.
+  - Use root-level Next.js App Router directories (`app/`, `components/`, `features/`, `server/`, `lib/`, `tests/`) with `@/*` path alias as defined in `docs/02_architecture.md`.
+  - Defer later-task packages (Supabase, Zod, R3F, etc.) to their respective tasks.
+- **Caveats:** `eslint@9.39.5` is pinned for compatibility with `eslint-config-next@16.4.6` (npm prints an ESLint v9 EOL warning); upgrade only when `eslint-config-next` supports ESLint 10+. `.prettierignore` excludes `*.md` and `devPrompt/` so code formatting checks stay focused on source/config files.
+- **Consequences:** Clean `lint`, `typecheck`, `format:check`, `test`, and `build` pipeline established with minimal dependencies.

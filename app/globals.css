@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root {
+  --ruka-obsidian: #191714;
+  --ruka-warm-ivory: #e7dfd0;
+  --ruka-antique-brass: #b18a58;
+}
+
+body {
+  background-color: var(--ruka-obsidian);
+  color: var(--ruka-warm-ivory);
+}

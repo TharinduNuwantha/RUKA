@@ -1,7 +1,7 @@
 # TASK 02 — Application Foundation and Developer Tooling
 
 **Stage:** Stage 1 — Foundation  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Task 1  
 **Task file:** `tasks/task2.md`
 
@@ -44,19 +44,19 @@ Create or carefully adapt the base Next.js App Router + TypeScript application a
 
 ## Acceptance criteria
 
-- [ ] A fresh clone can install dependencies using the committed lockfile.
-- [ ] Development server and production build run successfully.
-- [ ] Lint and typecheck commands exist and pass.
-- [ ] No secrets are present in tracked files.
-- [ ] The foundation respects existing source conventions and does not delete working features.
+- [x] A fresh clone can install dependencies using the committed lockfile.
+- [x] Development server and production build run successfully.
+- [x] Lint and typecheck commands exist and pass.
+- [x] No secrets are present in tracked files.
+- [x] The foundation respects existing source conventions and does not delete working features.
 
 ## Verification
 
-- [ ] Clean install from lockfile if practical; run lint, typecheck and production build. Verify `.env` is ignored and `.env.example` contains no real credentials.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Clean install from lockfile if practical; run lint, typecheck and production build. Verify `.env` is ignored and `.env.example` contains no real credentials.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 
