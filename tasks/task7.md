@@ -1,7 +1,7 @@
 # TASK 07 — Service Catalogue and Admin Service Management
 
 **Stage:** Stage 2 — Operations  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 3, 5 and 10  
 **Task file:** `tasks/task7.md`
 
@@ -44,19 +44,19 @@ Deliver the configurable service catalogue and owner/admin workflow for categori
 
 ## Acceptance criteria
 
-- [ ] Admin can create, update, deactivate and reorder categories/services.
-- [ ] Public pages show active services only and correctly localized content.
-- [ ] Quote-required services never promise a fixed final price.
-- [ ] Price and duration edits do not mutate historical booking snapshots.
-- [ ] Unauthorized roles cannot change service prices or publication state.
+- [x] Admin can create, update, deactivate and reorder categories/services.
+- [x] Public pages show active services only and correctly localized content.
+- [x] Quote-required services never promise a fixed final price.
+- [x] Price and duration edits do not mutate historical booking snapshots.
+- [x] Unauthorized roles cannot change service prices or publication state.
 
 ## Verification
 
-- [ ] Test CRUD and RLS/authorization; test invalid negative price/duration; verify public display in both locales; test price snapshot behavior.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test CRUD and RLS/authorization; test invalid negative price/duration; verify public display in both locales; test price snapshot behavior.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

@@ -106,3 +106,16 @@
   - Built `AdminDashboardPage` (`app/[locale]/admin/page.tsx`) with zero fabricated metrics, displaying actual operational counters (today's appointments, queue, barbers on shift, settled revenue).
   - Maintained bilingual support (`en` and `si`) with high information density, clear contrast, and fast keyboard navigation.
 - **Consequences:** Operations layout established, unblocking Task 7 (Service Catalogue & Admin Service Management) and Task 8 (Staff Management).
+
+## ADR 010 — Service Catalogue Architecture, Whole-Rupee Pricing, and Historical Snapshot Immutability (Task 07)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 7 requires a configurable service catalogue with categories, prices, durations, quote-required handling, and authorized admin CRUD flows. It mandates that catalogue changes must never mutate historical appointment records and that initial prices must remain draft/unconfirmed until verified by the salon owner.
+- **Decision:**
+  - Implemented all 8 required categories in `supabase/seed.sql` and `server/catalog/service.ts`: Haircuts; Beard & Shaving; Head Massage; Hair Wash; Facial & Skincare; Hair Coloring; Hair Treatments; Kids Haircuts.
+  - Implemented `getPublicCatalog()`, `getAdminCatalog()`, `upsertService()`, `toggleServiceActive()`, `upsertCategory()`, and `reorderServices()` in `server/catalog/service.ts` with server-side validation (`price_lkr >= 0`, `duration_minutes > 0`) and `requireAuthUser("manager")` guards.
+  - Integrated public service menu `app/[locale]/services/page.tsx` with dynamic category grouping, duration display (`formatDuration`), whole-rupee format (`formatLKR`), and quote-required badges ("From / විමසීම මත") so fixed prices are never promised for consultation-driven services.
+  - Built administrative management interface (`app/[locale]/admin/services/page.tsx` and `components/admin/service-catalog-manager.tsx`) backed by Route Handlers (`app/api/admin/services/route.ts`).
+  - Documented and tested the historical snapshot immutability contract: when services are updated in the catalogue, booking item snapshots captured at appointment creation remain immutable.
+  - Created unit test suite `tests/catalog.test.ts` (8 passing tests).
+- **Consequences:** Configurable, secure, bilingual service catalogue in place, satisfying all Task 7 acceptance criteria and unblocking Task 8 (Staff & Skills) and Task 11 (Availability Engine).

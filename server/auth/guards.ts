@@ -78,9 +78,15 @@ export async function bootstrapOwnerAccount(
   phone?: string
 ) {
   const adminClient = getSupabaseAdminClient();
+  const profileTable = adminClient.from("profiles") as unknown as {
+    upsert: (values: unknown) => {
+      select: () => {
+        single: () => Promise<{ data: unknown; error: { message: string } | null }>;
+      };
+    };
+  };
 
-  const { data, error } = await adminClient
-    .from("profiles")
+  const { data, error } = await profileTable
     .upsert({
       id: userId,
       display_name: displayName,

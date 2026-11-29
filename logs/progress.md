@@ -94,3 +94,16 @@
   - Built `AdminDashboardPage` with real operational metrics and quick action links.
   - Validated production build (`next build`) and test suite (15 tests passing across 5 suites).
 - **Next Task:** Task 7 (Service Catalogue and Admin Service Management).
+
+## 2026-11-29 — Task 07: Service Catalogue and Admin Service Management
+- **Stage:** Stage 2 — Operations
+- **Status:** DONE
+- **Summary:**
+  - Implemented all 8 required categories in `supabase/seed.sql` and `server/catalog/service.ts`: Haircuts; Beard & Shaving; Head Massage; Hair Wash; Facial & Skincare; Hair Coloring; Hair Treatments; Kids Haircuts.
+  - Implemented dynamic public service catalogue with bilingual display (`en` and `si`), duration formatting (`formatDuration`), whole-rupee pricing (`formatLKR`), and quote-required handling ("From / විමසීම මත").
+  - Implemented admin catalogue management route (`app/[locale]/admin/services/page.tsx`) and interactive component (`components/admin/service-catalog-manager.tsx`) supporting category filtering, search, service creation/editing, active/inactive toggling, and whole-rupee price validation.
+  - Implemented API route handlers for admin service operations (`app/api/admin/services/route.ts`).
+  - Implemented architectural guarantees for historical snapshot immutability so editing catalogue prices never alters past booking snapshots.
+  - Added test suite `tests/catalog.test.ts` covering discovery, authorization, validation, quote-required behavior, and snapshot immutability (8 tests passing, total 23 passing across 6 suites).
+  - All automated checks pass (`lint`, `typecheck`, `vitest`, `next build` generating 26 routes).
+- **Next Task:** Task 8 (Staff Profiles, Skills and Operating Schedules).
