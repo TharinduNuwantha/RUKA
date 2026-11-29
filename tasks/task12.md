@@ -1,7 +1,7 @@
 # TASK 12 — Guest Booking Journey
 
 **Stage:** Stage 3 — Booking  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 5–7, 8 and 11  
 **Task file:** `tasks/task12.md`
 
@@ -45,19 +45,19 @@ Deliver a complete booking flow for customers who do not have or do not want an 
 
 ## Acceptance criteria
 
-- [ ] Guest can book without creating an account.
-- [ ] Price/time summary matches stored snapshots.
-- [ ] A race-lost slot returns a useful retry path and does not create a duplicate.
-- [ ] A customer can see a confirmation only when server state supports it.
-- [ ] Guest booking lookup does not disclose another customer’s personal data.
+- [x] Guest can book without creating an account.
+- [x] Price/time summary matches stored snapshots.
+- [x] A race-lost slot returns a useful retry path and does not create a duplicate.
+- [x] A customer can see a confirmation only when server state supports it.
+- [x] Guest booking lookup does not disclose another customer’s personal data.
 
 ## Verification
 
-- [ ] E2E guest booking for one/multiple services; invalid phone; unavailable slot; duplicate submit; simultaneous booking; mobile and Sinhala flow.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] E2E guest booking for one/multiple services; invalid phone; unavailable slot; duplicate submit; simultaneous booking; mobile and Sinhala flow.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

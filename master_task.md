@@ -40,7 +40,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 9 | [task9.md](tasks/task9.md) | Authentication, Sessions and Role-Based Authorization | Tasks 2–3 | DONE |
 | 10 | [task10.md](tasks/task10.md) | Admin Shell, Navigation and Permission-Aware Dashboard Layout | Tasks 4, 5 and 9 | DONE |
 | 11 | [task11.md](tasks/task11.md) | Availability Engine and Transactional Booking Core | Tasks 3, 7, 8 and 9 | DONE |
-| 12 | [task12.md](tasks/task12.md) | Guest Booking Journey | Tasks 5–7, 8 and 11 | NOT STARTED |
+| 12 | [task12.md](tasks/task12.md) | Guest Booking Journey | Tasks 5–7, 8 and 11 | DONE |
 | 13 | [task13.md](tasks/task13.md) | Admin Booking Calendar, Walk-in Creation and Booking Operations | Tasks 9–11 | NOT STARTED |
 | 14 | [task14.md](tasks/task14.md) | Notification Outbox and Customer Contact Actions | Tasks 11–13 | NOT STARTED |
 | 15 | [task15.md](tasks/task15.md) | Membership Plans and Entitlement Administration | Tasks 3, 7, 9 and 10 | NOT STARTED |

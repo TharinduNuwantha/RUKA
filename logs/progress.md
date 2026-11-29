@@ -134,3 +134,19 @@
   - Added 19 new tests across 3 suites (`tests/availability.test.ts`, `tests/booking-concurrency.test.ts`, `tests/booking-state.test.ts`). Total test suite now runs 50/50 passing tests across 10 suites.
   - Production build verified: `tsc --noEmit` passed with 0 errors, `next build` compiled all 33 static pages and 10 dynamic routes cleanly.
 - **Next Task:** Task 12 (Guest Booking Journey).
+
+## 2026-11-29 — Task 12: Guest Booking Journey
+- **Stage:** Stage 3 — Booking
+- **Status:** DONE
+- **Summary:**
+  - Built multi-step guest booking journey component (`components/booking/guest-booking-flow.tsx`) allowing customers to book appointments without requiring an account.
+  - Step 1: Categorized service multi-selection with real-time whole-rupee LKR pricing (`formatLKR`), duration summation (`formatDuration`), and quote-required handling ("From / විමසීම මත").
+  - Step 2: Barber selection allowing "Any Master Barber" (earliest slot among qualified craftsmen) or specific resident craftsmen (Kasun, Dinuka, Nuwan) with skill qualification filtering.
+  - Step 3: Date and dynamic slot picker with 7-day quick calendar chips, real-time availability querying, salon holiday/closure notices with suggested dates, and interactive slot grid in Colombo local time (`Asia/Colombo`).
+  - Step 4: Guest contact collection requiring Full Name and Sri Lankan mobile number with `+94` normalization using `PhoneInput`.
+  - Step 5: Full appointment review, cancellation policy notice, and transactional reservation. Implemented race-lost recovery: 409 `SLOT_UNAVAILABLE` redirects back to slot picker without wiping user details.
+  - Confirmation: Post-booking screen displaying booking reference (`RK-YYMMDD-XXXX`), full appointment recap, and direct links to booking lookup.
+  - Implemented secure booking lookup and cancellation management route (`app/[locale]/book/lookup/page.tsx`) and component (`components/booking/booking-lookup-manager.tsx`) backed by `POST /api/booking/lookup`. Prevents sequential reference enumeration by requiring phone number verification before disclosing appointment records.
+  - Added unit test suite `tests/guest-booking.test.ts` (7 passing tests). Total test suite now runs 57/57 passing tests across 11 test suites.
+  - Verified static site build (`next build` compiled all 37 routes cleanly).
+- **Next Task:** Task 13 (Admin Booking Calendar, Walk-in Creation and Booking Operations).

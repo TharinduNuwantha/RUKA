@@ -1,5 +1,7 @@
 import { APP_TIMEZONE, type SupportedLocale } from "./constants";
 
+export type { SupportedLocale };
+
 /**
  * Format a number as whole Sri Lankan Rupees (LKR).
  * Never uses floating points for currency.

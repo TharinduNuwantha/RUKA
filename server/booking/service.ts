@@ -799,6 +799,34 @@ async function fetchStaffSkills(staffId: string): Promise<string[]> {
   }
 }
 
+export async function lookupGuestBooking(params: {
+  reference: string;
+  phone: string;
+}): Promise<BookingWithDetails> {
+  const { reference, phone } = params;
+  if (!reference?.trim()) {
+    throw new Error("Booking reference is required.");
+  }
+  if (!phone?.trim()) {
+    throw new Error("Phone number is required for verification.");
+  }
+
+  const booking = await fetchBookingByReference(reference.trim());
+  if (!booking) {
+    throw new Error("Booking reference not found.");
+  }
+
+  // Normalize phones for comparison
+  const normalizedInput = formatPhone(phone).replace(/\s+/g, "");
+  const normalizedCustomerPhone = formatPhone(booking.customer.phone).replace(/\s+/g, "");
+
+  if (normalizedInput !== normalizedCustomerPhone) {
+    throw new Error("Phone number verification failed for this booking.");
+  }
+
+  return booking;
+}
+
 async function fetchBookingItems(bookingId: string): Promise<BookingItem[]> {
   try {
     const supabase = getSupabaseAdminClient();

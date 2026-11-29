@@ -157,3 +157,23 @@
   - Exposed API route handlers: `GET /api/booking/availability`, `POST /api/booking/reserve`, and `POST /api/booking/cancel`.
   - Added 19 comprehensive tests across `tests/availability.test.ts`, `tests/booking-concurrency.test.ts`, and `tests/booking-state.test.ts` (50/50 tests passing in full project suite).
 - **Consequences:** Concurrency-safe booking engine and availability domain layer fully established, unblocking Task 12 (Guest Booking Journey) and Task 13 (Admin Booking Calendar).
+
+## ADR 013 — Guest Booking Flow, Privacy-Preserving Lookup, and Conflict Recovery (Task 12)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** The product requirement FR-01 and Task 12 mandate that clients must be able to book appointments as guests without mandatory registration. However, guest booking records must be protected against sequential ID enumeration, customer phone numbers must be strictly normalized (+94), race-lost slots must provide graceful recovery without data loss, and guests must have a self-service cancellation mechanism compliant with salon cutoff policy.
+- **Decision:**
+  - Implemented client booking orchestrator `components/booking/guest-booking-flow.tsx` and public route `app/[locale]/book/page.tsx`:
+    - Fast SSR hydration with pre-fetched catalog categories, services, and resident craftsmen.
+    - Step 1: Multi-select service picker calculating dynamic totals (whole LKR, duration, quote badges).
+    - Step 2: Barber selection ("Any Master Barber" vs specific craftsmen) with skill qualification check.
+    - Step 3: Date & dynamic slot picker querying live availability engine with 7-day calendar navigation.
+    - Step 4: Guest information collection with Sri Lankan `+94` phone normalization via `PhoneInput`.
+    - Step 5: Full summary review and transactional submission. On 409 `SLOT_UNAVAILABLE`, seamlessly redirects user back to slot picker with refreshed availability without wiping customer name/phone.
+    - Confirmation: Displays unique reference `RK-YYMMDD-XXXX`, Colombo appointment time, and cancellation policy.
+  - Implemented privacy-preserving booking lookup and management route (`app/[locale]/book/lookup/page.tsx`) and component (`components/booking/booking-lookup-manager.tsx`) backed by `POST /api/booking/lookup`:
+    - Prevents unauthorized appointment enumeration by requiring matching phone number before revealing booking details.
+    - Masks phone in responses (`+94 77 *** *567`) for safety.
+    - Allows direct online cancellation if > 2 hours prior to slot, transitioning status to `cancelled` and appending event history.
+  - Added unit test suite `tests/guest-booking.test.ts` (7 passing tests). Total test suite now runs 57/57 passing tests across 11 suites.
+- **Consequences:** Guest booking and self-service appointment management are fully functional, satisfying all Task 12 acceptance criteria and unblocking Task 13 (Admin Booking Calendar).
