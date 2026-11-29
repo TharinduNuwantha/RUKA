@@ -1,7 +1,7 @@
 # TASK 16 — PayHere One-Time Checkout Adapter and Payment Intents
 
 **Stage:** Stage 4 — Payments  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 2–3 and 9  
 **Task file:** `tasks/task16.md`
 
@@ -45,19 +45,19 @@ Implement a safe provider-neutral payment intent model and PayHere one-time chec
 
 ## Acceptance criteria
 
-- [ ] Server creates amount and order from trusted records, not browser-submitted arbitrary amount.
-- [ ] PayHere request hash/payload matches current official docs and is covered by tests.
-- [ ] No merchant secret is exposed in browser code/logs.
-- [ ] Redirect/cancel/return flow does not independently mark payment successful.
-- [ ] Sandbox configuration is clear and repeatable.
+- [x] Server creates amount and order from trusted records, not browser-submitted arbitrary amount.
+- [x] PayHere request hash/payload matches current official docs and is covered by tests.
+- [x] No merchant secret is exposed in browser code/logs.
+- [x] Redirect/cancel/return flow does not independently mark payment successful.
+- [x] Sandbox configuration is clear and repeatable.
 
 ## Verification
 
-- [ ] Unit test hash generation with official test vectors/examples where available; test tampered amount/order, invalid currency and disabled/live configuration guard.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Unit test hash generation with official test vectors/examples where available; test tampered amount/order, invalid currency and disabled/live configuration guard.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

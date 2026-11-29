@@ -246,3 +246,26 @@
   - Built public membership showcase page at `app/[locale]/memberships/page.tsx` displaying published plans or a graceful curation notice when packages are in draft state.
   - Added unit test suite `tests/membership-plans.test.ts` (17 passing tests) covering draft isolation, plan validation, entitlement restrictions, non-stacking discount calculations, and snapshot immutability. Total test suite: 104/104 passing tests across 14 suites.
 - **Consequences:** Completes all requirements for Task 15, establishing the foundation for Gate D and unblocking Task 16 (PayHere One-Time Checkout Adapter and Payment Intents).
+
+## ADR 017 — PayHere Checkout Adapter, Payment Intent Lifecycle, and Trusted Amount Authority (Task 16)
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Task 16 requires a provider-neutral payment intent model and PayHere one-time checkout initiation. Critical security and architectural requirements include:
+  1. The server must authoritatively determine the payable amount from trusted database records (e.g. `membership_plans.price_lkr`), completely rejecting browser-supplied prices to prevent tampering.
+  2. Merchant secret (`PAYHERE_MERCHANT_SECRET`) must remain strictly server-side and never leak into checkout payloads, HTML forms, or client bundles.
+  3. PayHere MD5 checkout hash formula must precisely match the official specification: `strtoupper(md5(merchant_id + order_id + number_format(amount, 2, '.', '') + currency + strtoupper(md5(merchant_secret))))`.
+  4. Sandbox mode must be the default; live mode requires explicit environment flags and owner approval.
+  5. The front-end return URL cannot be trusted as settlement proof. Customer return/pending pages must poll authoritative server state rather than inferring success from query parameters.
+- **Decision:**
+  - Added migration `20261129000005_payments_schema.sql` defining `payment_intents`, `payments`, and `payment_events` tables with RLS and foreign key constraints.
+  - Implemented PayHere checkout adapter in `server/payments/payhere.ts` supporting standard checkout payload generation, official MD5 hash construction, test vector verification, and live-mode guard.
+  - Implemented payment intent engine in `server/payments/intents.ts`:
+    - Enforced trusted pricing: amounts are retrieved directly from the database based on `plan_id` or `booking_id`.
+    - Generated unique collision-resistant payment references: `RK-PAY-YYMMDD-XXXXXX`.
+    - Prohibited purchasing draft/unapproved proposed packages without explicit admin override.
+    - Normalized customer contact phone numbers to E.164 (`+94...`) via `lib/formatters.ts`.
+  - Built Route Handlers: `POST /api/payments/create-intent` and `GET /api/payments/intent-status`.
+  - Built customer payment pages (`cancel`, `failed`, `pending`, `return`) with bilingual support (`si` and `en`) and wrapped them in `React.Suspense` boundaries for clean Next.js static prerendering.
+  - Created operational documentation `docs/payhere_checklist.md` detailing credential onboarding, domain whitelisting, verification formulas, and production launch gates.
+  - Added unit test suite `tests/payhere-checkout.test.ts` (13 passing tests) covering hash generation, official test vectors, trusted amount isolation, draft package protection, phone normalization, and secret sealing. Total test suite: 117/117 passing tests across 15 suites.
+- **Consequences:** Completes all requirements for Task 16. Unblocks Task 17 (PayHere Callback Verification, Idempotency and Reconciliation).

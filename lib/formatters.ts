@@ -92,3 +92,19 @@ export function formatPhone(phone: string): string {
   }
   return `+94 ${cleaned}`;
 }
+
+/**
+ * Normalizes Sri Lankan phone number into E.164 (+94XXXXXXXXX) format.
+ * Returns null if the phone is invalid.
+ */
+export function normalizePhoneNumber(phone: string): string | null {
+  if (!phone) return null;
+  let cleaned = phone.replace(/[^0-9]/g, "");
+  if (cleaned.startsWith("0")) cleaned = cleaned.substring(1);
+  if (cleaned.startsWith("94")) cleaned = cleaned.substring(2);
+
+  if (cleaned.length === 9) {
+    return `+94${cleaned}`;
+  }
+  return null;
+}

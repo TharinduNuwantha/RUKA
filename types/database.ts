@@ -40,6 +40,16 @@ export type MembershipStatus = "pending" | "active" | "expired" | "cancelled";
 export type MembershipCycleStatus = "active" | "completed" | "expired" | "cancelled";
 export type LedgerEntryType = "grant" | "reserve" | "redeem" | "release" | "expire" | "adjustment";
 
+export type PaymentIntentStatus =
+  | "pending"
+  | "processing"
+  | "successful"
+  | "failed"
+  | "cancelled"
+  | "expired";
+export type PaymentStatus = "successful" | "failed" | "refunded" | "chargeback";
+export type PaymentPurpose = "membership_purchase" | "booking_deposit" | "booking_full";
+
 export type Customer = Database["public"]["Tables"]["customers"]["Row"];
 export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 export type BookingItem = Database["public"]["Tables"]["booking_items"]["Row"];
@@ -58,6 +68,9 @@ export type MembershipEntitlement = Database["public"]["Tables"]["membership_ent
 export type CustomerMembership = Database["public"]["Tables"]["customer_memberships"]["Row"];
 export type MembershipCycle = Database["public"]["Tables"]["membership_cycles"]["Row"];
 export type MembershipCreditLedger = Database["public"]["Tables"]["membership_credit_ledger"]["Row"];
+export type PaymentIntent = Database["public"]["Tables"]["payment_intents"]["Row"];
+export type Payment = Database["public"]["Tables"]["payments"]["Row"];
+export type PaymentEvent = Database["public"]["Tables"]["payment_events"]["Row"];
 
 export interface Database {
   public: {
@@ -809,6 +822,141 @@ export interface Database {
           booking_item_id?: string | null;
           notes?: string | null;
           actor_id?: string | null;
+          idempotency_key?: string | null;
+          created_at?: string;
+        };
+      };
+      payment_intents: {
+        Row: {
+          id: string;
+          order_id: string;
+          purpose: PaymentPurpose;
+          customer_id: string | null;
+          booking_id: string | null;
+          plan_id: string | null;
+          expected_amount_lkr: number;
+          currency: "LKR";
+          provider: string;
+          provider_mode: "sandbox" | "live";
+          status: PaymentIntentStatus;
+          expires_at: string;
+          metadata: Json;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          order_id: string;
+          purpose: PaymentPurpose;
+          customer_id?: string | null;
+          booking_id?: string | null;
+          plan_id?: string | null;
+          expected_amount_lkr: number;
+          currency?: "LKR";
+          provider?: string;
+          provider_mode?: "sandbox" | "live";
+          status?: PaymentIntentStatus;
+          expires_at: string;
+          metadata?: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          order_id?: string;
+          purpose?: PaymentPurpose;
+          customer_id?: string | null;
+          booking_id?: string | null;
+          plan_id?: string | null;
+          expected_amount_lkr?: number;
+          currency?: "LKR";
+          provider?: string;
+          provider_mode?: "sandbox" | "live";
+          status?: PaymentIntentStatus;
+          expires_at?: string;
+          metadata?: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      payments: {
+        Row: {
+          id: string;
+          payment_intent_id: string;
+          order_id: string;
+          provider: string;
+          provider_payment_id: string | null;
+          amount_lkr: number;
+          currency: "LKR";
+          payment_method: string | null;
+          status: PaymentStatus;
+          settled_at: string | null;
+          raw_response: Json;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          payment_intent_id: string;
+          order_id: string;
+          provider?: string;
+          provider_payment_id?: string | null;
+          amount_lkr: number;
+          currency?: "LKR";
+          payment_method?: string | null;
+          status: PaymentStatus;
+          settled_at?: string | null;
+          raw_response?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          payment_intent_id?: string;
+          order_id?: string;
+          provider?: string;
+          provider_payment_id?: string | null;
+          amount_lkr?: number;
+          currency?: "LKR";
+          payment_method?: string | null;
+          status?: PaymentStatus;
+          settled_at?: string | null;
+          raw_response?: Json;
+          created_at?: string;
+        };
+      };
+      payment_events: {
+        Row: {
+          id: string;
+          order_id: string;
+          provider: string;
+          provider_event_id: string | null;
+          signature_valid: boolean;
+          status_code: number | null;
+          sanitized_payload: Json;
+          ip_address: string | null;
+          idempotency_key: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          order_id: string;
+          provider?: string;
+          provider_event_id?: string | null;
+          signature_valid: boolean;
+          status_code?: number | null;
+          sanitized_payload: Json;
+          ip_address?: string | null;
+          idempotency_key?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          order_id?: string;
+          provider?: string;
+          provider_event_id?: string | null;
+          signature_valid?: boolean;
+          status_code?: number | null;
+          sanitized_payload?: Json;
+          ip_address?: string | null;
           idempotency_key?: string | null;
           created_at?: string;
         };

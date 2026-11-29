@@ -217,3 +217,28 @@
   - Added unit test suite `tests/membership-plans.test.ts` (17 passing tests) covering draft isolation, plan validation, entitlement restrictions, non-stacking discount calculations, and snapshot immutability. Total test suite: 104/104 passing tests across 14 suites.
   - Production build (`next build`) succeeded generating 51 static and dynamic routes.
 - **Next Task:** Task 16 (PayHere One-Time Checkout Adapter and Payment Intents).
+
+## 2026-11-29 — Task 16: PayHere One-Time Checkout Adapter and Payment Intents
+- **Stage:** Stage 4 — Payments
+- **Status:** DONE
+- **Summary:**
+  - Authored database migration `supabase/migrations/20261129000005_payments_schema.sql` creating `payment_intents`, `payments`, and `payment_events` tables with status enums (`pending`, `processing`, `successful`, `failed`, `cancelled`, `expired`, `refunded`, `partially_refunded`) and least-privilege RLS policies.
+  - Implemented PayHere checkout adapter in `server/payments/payhere.ts` adhering strictly to official PayHere MD5 checkout hash specification: `strtoupper(md5(merchant_id + order_id + number_format(amount, 2, '.', '') + currency + strtoupper(md5(merchant_secret))))`. Enforced sandbox default (`https://sandbox.payhere.lk/pay/checkout`) with safety guard requiring explicit owner authorization for live mode.
+  - Implemented server-side payment intent engine in `server/payments/intents.ts`:
+    - Enforced trusted pricing: amount is strictly retrieved and computed from trusted database records (e.g. `membership_plans.price_lkr`), completely rejecting client-supplied arbitrary prices.
+    - Generated unique collision-resistant payment references: `RK-PAY-YYMMDD-XXXXXX`.
+    - Enforced draft protection: unapproved or draft packages cannot have payment intents generated without explicit admin override.
+    - Implemented phone normalization to E.164 (`+94...`) via `lib/formatters.ts`.
+    - Sealed merchant secrets: zero exposure in client payloads, API responses, or browser code.
+  - Created API Route Handlers:
+    - `POST /api/payments/create-intent`: authenticated/guest checkout intent generator returning safe PayHere payload.
+    - `GET /api/payments/intent-status`: authoritative status check polling endpoint.
+  - Built customer payment pages wrapped in `React.Suspense` boundaries for clean Next.js static prerendering:
+    - `app/[locale]/payment/return/page.tsx`: authoritative settlement polling page (never treats redirect alone as settlement proof).
+    - `app/[locale]/payment/cancel/page.tsx`: friendly cancellation state notice.
+    - `app/[locale]/payment/failed/page.tsx`: failure notice with salon arrival payment guidance.
+    - `app/[locale]/payment/pending/page.tsx`: pending bank settlement notice.
+  - Created operational documentation `docs/payhere_checklist.md` covering sandbox credentials, merchant domain whitelisting, verification formulas, and production onboarding steps.
+  - Added unit test suite `tests/payhere-checkout.test.ts` (13 passing tests). Full test suite: 117/117 passing tests across 15 suites.
+  - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 62 static and dynamic routes) all pass with zero errors.
+- **Next Task:** Task 17 (PayHere Callback Verification, Idempotency and Reconciliation).
