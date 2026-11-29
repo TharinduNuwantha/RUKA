@@ -24,12 +24,13 @@ export async function getAuthenticatedUser(): Promise<AuthSessionUser | null> {
     if (error || !user) return null;
 
     // Fetch user profile from public.profiles
-    const { data: profile } = await supabase
+    const { data } = await supabase
       .from("profiles")
       .select("display_name, preferred_locale, role")
       .eq("id", user.id)
       .single();
 
+    const profile = data as { display_name?: string; preferred_locale?: "en" | "si"; role?: UserRole } | null;
     const role: UserRole = profile?.role ?? "customer";
 
     return {
@@ -99,8 +100,7 @@ export async function requireAuthUser(
 export async function bootstrapOwnerAccount(userId: string, displayName: string, phone?: string) {
   const adminClient = getSupabaseAdminClient();
 
-  const { data, error } = await adminClient
-    .from("profiles")
+  const { data, error } = await (adminClient.from("profiles") as any)
     .upsert({
       id: userId,
       display_name: displayName,
