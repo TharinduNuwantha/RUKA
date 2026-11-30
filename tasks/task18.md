@@ -1,7 +1,7 @@
 # TASK 18 — Membership Purchase, Activation and Member Portal
 
 **Stage:** Stage 4 — Membership  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 15–17  
 **Task file:** `tasks/task18.md`
 
@@ -45,19 +45,19 @@ Let customers purchase and view a 30-day membership with activation only after v
 
 ## Acceptance criteria
 
-- [ ] Unpaid/pending membership is not shown as active and cannot redeem credits.
-- [ ] Verified online/offline payment activates exactly one membership cycle.
-- [ ] Member can see accurate benefits and expiry in local time.
-- [ ] Manual renewal is explicit and creates a traceable payment/cycle.
-- [ ] Member lookup is securely authenticated/verified.
+- [x] Unpaid/pending membership is not shown as active and cannot redeem credits.
+- [x] Verified online/offline payment activates exactly one membership cycle.
+- [x] Member can see accurate benefits and expiry in local time.
+- [x] Manual renewal is explicit and creates a traceable payment/cycle.
+- [x] Member lookup is securely authenticated/verified.
 
 ## Verification
 
-- [ ] Test verified success, failed/cancelled payment, offline pending/verified, duplicate callback, duplicate submit, expiry, manual renewal and unauthorized membership access.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test verified success, failed/cancelled payment, offline pending/verified, duplicate callback, duplicate submit, expiry, manual renewal and unauthorized membership access.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

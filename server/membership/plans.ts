@@ -2,6 +2,7 @@ import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseAdminClient } from "@/server/supabase/admin";
 import { requireAuthUser } from "@/server/auth/guards";
 import type { MembershipPlan, MembershipEntitlement } from "@/types/database";
+export type { MembershipPlan, MembershipEntitlement };
 
 export interface MembershipPlanWithEntitlements extends MembershipPlan {
   entitlements: MembershipEntitlement[];
@@ -674,8 +675,13 @@ export function calculateEntitlementDiscount(
  */
 export function createPlanSnapshot(
   plan: MembershipPlan,
-  entitlements: MembershipEntitlement[]
+  entitlements?: MembershipEntitlement[]
 ): PlanSnapshot {
+  const safeEntitlements =
+    entitlements ||
+    (plan as { entitlements?: MembershipEntitlement[] }).entitlements ||
+    [];
+
   return {
     plan_id: plan.id,
     code: plan.code,
@@ -689,7 +695,7 @@ export function createPlanSnapshot(
     terms_en: plan.terms_en,
     terms_si: plan.terms_si,
     snapshotted_at: new Date().toISOString(),
-    entitlements: entitlements.map((e) => ({
+    entitlements: safeEntitlements.map((e) => ({
       id: e.id,
       service_id: e.service_id,
       category_id: e.category_id,

@@ -416,7 +416,8 @@ describe("PayHere Callback Verification, Idempotency and Reconciliation (Task 17
       expect(result.success).toBe(true);
 
       const intent = memoryIntents.find((i) => i.order_id === activeOrderId);
-      expect(intent?.status).toBe("refunded");
+      expect(intent?.status).toBe("cancelled");
+      expect((intent?.metadata as Record<string, unknown>)?.chargeback_at).toBeDefined();
     });
   });
 

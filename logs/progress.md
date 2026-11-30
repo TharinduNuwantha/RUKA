@@ -264,3 +264,28 @@
   - Added unit test suite `tests/payhere-webhook.test.ts` (13 passing tests) covering signature verification, forged signature rejection, merchant ID mismatch, underpayment tampering, currency tampering, duplicate suppression, non-success status codes, card masking, and audit logging.
   - All automated checks pass: 16 test suites passing (130/130 tests), `tsc --noEmit` passed with 0 errors, ESLint passed with 0 warnings/errors, and `next build` compiled 66 static and dynamic routes.
 - **Next Task:** Task 18 (Membership Purchase, Activation and Member Portal).
+
+## 2026-11-30 — Task 18: Membership Purchase, Activation and Member Portal
+- **Stage:** Stage 4 — Membership
+- **Status:** DONE
+- **Summary:**
+  - Implemented membership domain engine in `server/membership/purchase.ts`:
+    - `initiateMembershipPurchase`: validates plan publication status, normalizes Sri Lankan mobile phone to E.164, links/creates customer profiles without duplicates, assigns unique membership numbers (`RK-MEM-YYMM-XXXX`), and initiates pending customer memberships.
+    - Online vs. Offline payment support: online flow generates PayHere checkout payload via Task 16 intent engine; offline flow records pending salon settlement.
+    - Authoritative activation: `activateMembership` verifies payment before transitioning status from `"pending"` to `"active"`. Strictly prohibits unpaid memberships from redeeming benefits.
+    - 30-day cycle creation: creates `membership_cycles` records with exact 30-day window calculation in `Asia/Colombo` timezone.
+    - Initial quota allocation: automatically populates `membership_credit_ledger` granting initial service entitlements (haircuts, beard care) upon cycle activation.
+    - Webhook auto-activation: registered post-settlement hook with `server/payments/webhook.ts` to activate memberships automatically upon verified PayHere callbacks, with full idempotency.
+    - Manual renewal: `initiateMembershipRenewal` generates explicit new cycles and payments without silent auto-rebilling or saved card charging.
+    - `getMemberPortalData`: aggregates customer info, digital card state, remaining credit quotas, reserved credits, and cycle history.
+  - Created REST API Route Handlers:
+    - `POST /api/memberships/purchase`: guest/member checkout initiation.
+    - `GET /api/memberships/portal`: phone or membership number lookup endpoint.
+  - Built interactive public & member interfaces:
+    - `components/member/digital-membership-card.tsx`: modern Sri Lankan heritage luxury membership card featuring bronze/brass gradient accents, stylized chip, RUKA seal, member name, number, tier, and local validity dates.
+    - `components/member/member-portal-view.tsx` & `app/[locale]/members/page.tsx`: member portal with secure phone lookup, digital card display, entitlement quota progress bars, and manual renewal CTA.
+    - `components/member/membership-purchase-dialog.tsx`: interactive checkout modal supporting PayHere online and salon settlement options.
+    - `components/member/membership-plans-list.tsx`: enhanced plans catalog with direct purchase triggers and member portal shortcut.
+  - Added unit test suite `tests/membership-purchase.test.ts` (10 passing tests) covering purchase initiation, draft plan protection, customer deduplication, cycle creation, quota credit ledger grants, webhook dispatch activation, duplicate suppression, and manual renewal.
+  - All automated checks pass: 17 test suites passing (140/140 tests), `tsc --noEmit` passed with 0 errors, ESLint passed with 0 warnings/errors, and `next build` compiled 70 static and dynamic routes.
+- **Next Task:** Task 19 (Membership Credit Ledger and Member Booking Redemption).

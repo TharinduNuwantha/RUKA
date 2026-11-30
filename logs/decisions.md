@@ -288,3 +288,22 @@
   - Built administrative UI in `components/admin/payment-reconciliation-viewer.tsx` and `app/[locale]/admin/payments/page.tsx` hydrated with server-side initial data to eliminate cascading renders.
   - Added unit test suite `tests/payhere-webhook.test.ts` (13 passing tests) covering valid signatures, forged signatures, underpayment tampering, currency tampering, idempotency, non-success status codes, card masking, and audit records. Full test suite: 130/130 passing tests across 16 suites.
 - **Consequences:** Completes all requirements for Task 17. The platform now possesses an authoritative, tamper-proof, and idempotent payment settlement engine. Unblocks Task 18 (Membership Purchase, Activation and Member Portal).
+
+## ADR 019 — Membership Purchase Lifecycle, Cycle Activation Authority, and Digital Card Portal (Task 18)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 18 requires full customer membership purchase flows, 30-day cycle initialization, and an authentic digital member card. Non-negotiable architectural constraints include:
+  1. Authoritative activation boundary: an unpaid or pending membership must never be marked active and cannot redeem credits. Activation must happen strictly upon verified PayHere settlement or staff-verified POS settlement.
+  2. Exactly one cycle per payment: payments create exactly one 30-day `membership_cycles` entry with initial entitlement grants added to `membership_credit_ledger`.
+  3. No silent auto-rebilling: subscriptions in Sri Lanka must not store CVV/card numbers or silently auto-renew. Renewal must be an explicit customer action creating a new payment intent and cycle.
+  4. Guest identity resolution: customers can purchase memberships without mandatory passwords; phone numbers are normalized to E.164 (`+94...`) and safely linked to existing profiles.
+  5. Authentic Sri Lankan aesthetic: digital card and member portal must reflect a modern Sri Lankan luxury barbershop heritage aesthetic without stereotypical decorative symbols.
+- **Decision:**
+  - Implemented `initiateMembershipPurchase`, `activateMembership`, `activateMembershipByOrderId`, and `initiateMembershipRenewal` in `server/membership/purchase.ts`.
+  - Registered membership activation hook with `server/payments/webhook.ts` (`registerPaymentActivationHandler`) to automate activation upon verified webhook receipt.
+  - Built Route Handlers: `POST /api/memberships/purchase` and `GET /api/memberships/portal`.
+  - Built digital membership card component `components/member/digital-membership-card.tsx` with metallic brass/bronze gradient, stylized chip, RUKA crest, member name, membership ID, and expiry date.
+  - Built member portal component `components/member/member-portal-view.tsx` and route `app/[locale]/members/page.tsx` with secure phone lookup, entitlement balance progress bars, and manual renewal CTA.
+  - Built purchase dialog `components/member/membership-purchase-dialog.tsx` and interactive plan listing `components/member/membership-plans-list.tsx` supporting online PayHere checkout and offline salon payment.
+  - Added unit test suite `tests/membership-purchase.test.ts` (10 passing tests) covering purchase initiation, draft protection, deduplication, cycle creation, credit quota ledger grants, webhook auto-activation, duplicate suppression, and manual renewal. Full test suite: 140/140 passing tests across 17 suites.
+- **Consequences:** Completes all requirements for Task 18. Unblocks Task 19 (Membership Credit Ledger and Member Booking Redemption).
