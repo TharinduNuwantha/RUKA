@@ -1,7 +1,7 @@
 # TASK 21 — Walk-In QR Queue and Reception Workflow
 
 **Stage:** Stage 5 — Customer Experience  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 8, 11 and 13  
 **Task file:** `tasks/task21.md`
 
@@ -45,19 +45,19 @@ Provide an optional walk-in queue that coordinates with appointments and is cont
 
 ## Acceptance criteria
 
-- [ ] Queue can be disabled or paused by staff.
-- [ ] Queue capacity and eligibility are enforced server-side.
-- [ ] Appointments retain priority according to owner-approved policy.
-- [ ] Public queue status reveals no private customer data.
-- [ ] All staff actions are timestamped and auditable.
+- [x] Queue can be disabled or paused by staff.
+- [x] Queue capacity and eligibility are enforced server-side.
+- [x] Appointments retain priority according to owner-approved policy.
+- [x] Public queue status reveals no private customer data.
+- [x] All staff actions are timestamped and auditable.
 
 ## Verification
 
-- [ ] Test full queue, duplicate joins, QR abuse, appointments arriving during queue, barber unavailable, cancellation and time estimate fallback.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test full queue, duplicate joins, QR abuse, appointments arriving during queue, barber unavailable, cancellation and time estimate fallback.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

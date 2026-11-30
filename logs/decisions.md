@@ -352,3 +352,13 @@
   - Built administrative UI: `components/admin/pos-receipt-modal.tsx`, `components/admin/pos-checkout.tsx`, and `app/[locale]/admin/pos/page.tsx`.
   - Added unit test suite `tests/pos-payments.test.ts` (15 passing tests). Full test suite: 167/167 tests across 19 test files.
 - **Consequences:** Completes all requirements for Task 20. Completes Milestone Gate D (Membership and payments work safely). Unblocks Task 21 (Walk-In QR Queue and Reception Workflow).
+
+## ADR 022 — Walk-In QR Queue, Appointment Priority Protection, and Privacy-Safe Public Board (Task 21)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 21 requires an optional walk-in QR queue that coordinates with booked appointments, prevents QR spam/duplicate joins, protects customer phone privacy on public boards, and avoids fabricated wait times.
+- **Decision:**
+  - Added migration `20261130000007_walkin_queue_schema.sql` (`queue_config`, `walkin_queue_entries`, `walkin_queue_events`).
+  - Implemented `server/queue/service.ts` enforcing server-side QR token verification, rate limiting, duplicate phone prevention, capacity limits, appointment overlap protection (`AppointmentPriorityConflictError`), and `null` wait estimate fallback ("Estimate unavailable") when eligible barbers are blocked.
+  - Built public anonymized queue board (`app/[locale]/queue/page.tsx`) and reception control board (`app/[locale]/admin/queue/page.tsx`) with audit event logging.
+- **Consequences:** Completes Task 21 cleanly and safely. Unblocks Task 22 (Customer Style Profile and Private Reference Photos).

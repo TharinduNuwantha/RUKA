@@ -55,6 +55,7 @@ export type PosReceiptStatus = "issued" | "voided" | "refunded" | "partially_ref
 export type VerificationStatus = "pending_verification" | "verified" | "rejected";
 export type RefundStatus = "requested" | "approved" | "processed" | "rejected";
 export type RefundMethod = "cash" | "card_reversal" | "bank_transfer" | "store_credit";
+export type QueueEntryStatus = "waiting" | "called" | "serving" | "completed" | "cancelled" | "no_show";
 
 export type Customer = Database["public"]["Tables"]["customers"]["Row"];
 export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
@@ -80,6 +81,9 @@ export type PaymentEvent = Database["public"]["Tables"]["payment_events"]["Row"]
 export type PosReceipt = Database["public"]["Tables"]["pos_receipts"]["Row"];
 export type PosPaymentEntry = Database["public"]["Tables"]["pos_payment_entries"]["Row"];
 export type RefundRecord = Database["public"]["Tables"]["refund_records"]["Row"];
+export type QueueConfig = Database["public"]["Tables"]["queue_config"]["Row"];
+export type WalkinQueueEntry = Database["public"]["Tables"]["walkin_queue_entries"]["Row"];
+export type WalkinQueueEvent = Database["public"]["Tables"]["walkin_queue_events"]["Row"];
 
 export interface Database {
   public: {
@@ -1099,6 +1103,147 @@ export interface Database {
           approved_by?: string | null;
           processed_by?: string | null;
           processed_at?: string | null;
+          created_at?: string;
+        };
+      };
+      queue_config: {
+        Row: {
+          id: string;
+          is_enabled: boolean;
+          is_paused: boolean;
+          max_queue_size: number;
+          qr_token: string;
+          open_time: string;
+          close_time: string;
+          eligible_service_ids: Json;
+          eligible_staff_ids: Json;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          is_enabled?: boolean;
+          is_paused?: boolean;
+          max_queue_size?: number;
+          qr_token: string;
+          open_time?: string;
+          close_time?: string;
+          eligible_service_ids?: Json;
+          eligible_staff_ids?: Json;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          is_enabled?: boolean;
+          is_paused?: boolean;
+          max_queue_size?: number;
+          qr_token?: string;
+          open_time?: string;
+          close_time?: string;
+          eligible_service_ids?: Json;
+          eligible_staff_ids?: Json;
+          updated_at?: string;
+        };
+      };
+      walkin_queue_entries: {
+        Row: {
+          id: string;
+          queue_date: string;
+          token_number: string;
+          position: number;
+          customer_id: string | null;
+          customer_name: string;
+          customer_phone: string;
+          service_id: string;
+          service_name_en: string;
+          preferred_staff_id: string | null;
+          assigned_staff_id: string | null;
+          status: QueueEntryStatus;
+          estimated_wait_minutes: number | null;
+          check_in_token: string;
+          notes: string | null;
+          joined_at: string;
+          called_at: string | null;
+          serving_at: string | null;
+          completed_at: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          queue_date: string;
+          token_number: string;
+          position: number;
+          customer_id?: string | null;
+          customer_name: string;
+          customer_phone: string;
+          service_id: string;
+          service_name_en: string;
+          preferred_staff_id?: string | null;
+          assigned_staff_id?: string | null;
+          status?: QueueEntryStatus;
+          estimated_wait_minutes?: number | null;
+          check_in_token: string;
+          notes?: string | null;
+          joined_at?: string;
+          called_at?: string | null;
+          serving_at?: string | null;
+          completed_at?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          queue_date?: string;
+          token_number?: string;
+          position?: number;
+          customer_id?: string | null;
+          customer_name?: string;
+          customer_phone?: string;
+          service_id?: string;
+          service_name_en?: string;
+          preferred_staff_id?: string | null;
+          assigned_staff_id?: string | null;
+          status?: QueueEntryStatus;
+          estimated_wait_minutes?: number | null;
+          check_in_token?: string;
+          notes?: string | null;
+          joined_at?: string;
+          called_at?: string | null;
+          serving_at?: string | null;
+          completed_at?: string | null;
+          updated_at?: string;
+        };
+      };
+      walkin_queue_events: {
+        Row: {
+          id: string;
+          entry_id: string;
+          event_type: string;
+          from_status: string | null;
+          to_status: string | null;
+          actor_id: string | null;
+          actor_name: string | null;
+          reason: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          entry_id: string;
+          event_type: string;
+          from_status?: string | null;
+          to_status?: string | null;
+          actor_id?: string | null;
+          actor_name?: string | null;
+          reason?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          entry_id?: string;
+          event_type?: string;
+          from_status?: string | null;
+          to_status?: string | null;
+          actor_id?: string | null;
+          actor_name?: string | null;
+          reason?: string | null;
           created_at?: string;
         };
       };

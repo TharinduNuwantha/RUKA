@@ -337,3 +337,20 @@
   - All automated checks pass: 19 test suites passing (167/167 tests), `tsc --noEmit` passed with 0 errors, ESLint passed with 0 warnings/errors, and `next build` compiled 78 static and dynamic routes.
 - **Milestone Gate D:** Full membership lifecycle, PayHere online payments, webhook reconciliation, append-only credit ledger, and offline POS payments complete.
 - **Next Task:** Task 21 (Walk-In QR Queue and Reception Workflow).
+
+## 2026-11-30 — Task 21: Walk-In QR Queue and Reception Workflow
+- **Stage:** Stage 5 — Customer Experience
+- **Status:** DONE
+- **Summary:**
+  - Authored database migration `supabase/migrations/20261130000007_walkin_queue_schema.sql` creating `queue_config`, `walkin_queue_entries`, and `walkin_queue_events` with RLS policies.
+  - Implemented Walk-In QR Queue domain engine in `server/queue/service.ts`:
+    - Configurable enable/pause state, max capacity, operating hours (`Asia/Colombo`), service/staff eligibility, and rotatable non-guessable QR token (`RKQ-...`).
+    - Anti-abuse controls: QR token validation, per-IP rate limiting (5 joins/min), and same-day duplicate phone number blocking.
+    - Appointment priority coordination: checks `MOCK_BOOKINGS_STORE` / appointments before calling next or starting service, preventing walk-ins from consuming protected appointment slots, and falling back to `null` ("Estimate unavailable") when barbers are booked.
+    - Privacy-preserving `getPublicQueueBoard`: exposes only token number, first name + initial, service, status, and conservative estimate — never exposes phone numbers or internal notes.
+    - Full staff lifecycle (`callNextInQueue`, `transitionQueueEntry`, `reassignQueueEntry`) with timestamped `walkin_queue_events` audit trail.
+  - Created Route Handlers: `GET /api/queue/status`, `POST /api/queue/join`, `GET/PATCH /api/admin/queue`, `POST /api/admin/queue/transition`.
+  - Built bilingual public queue board & QR join page (`app/[locale]/queue/page.tsx`, `components/queue/public-queue-view.tsx`) and admin reception board (`app/[locale]/admin/queue/page.tsx`, `components/admin/queue-board.tsx`).
+  - Added unit test suite `tests/walkin-queue.test.ts` (6 passing tests).
+  - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 86 routes) all passed.
+- **Next Task:** Task 22 (Customer Style Profile and Private Reference Photos).
