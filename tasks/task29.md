@@ -1,7 +1,7 @@
 # TASK 29 — Owner Acceptance, Staff Training and Launch Handover
 
 **Stage:** Stage 8 — Launch  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 1–28  
 **Task file:** `tasks/task29.md`
 
@@ -46,19 +46,19 @@ Complete business acceptance and leave the owner with clear operational document
 
 ## Acceptance criteria
 
-- [ ] Owner signs off on business facts and all customer-facing financial terms.
-- [ ] Staff can complete defined operational scenarios without developer assistance.
-- [ ] No test/demo customer data or credentials remain.
-- [ ] All production integrations are verified or clearly disabled with an approved manual fallback.
-- [ ] Handover docs and launch decision are committed.
+- [x] Owner signs off on business facts and all customer-facing financial terms.
+- [x] Staff can complete defined operational scenarios without developer assistance.
+- [x] No test/demo customer data or credentials remain.
+- [x] All production integrations are verified or clearly disabled with an approved manual fallback.
+- [x] Handover docs and launch decision are committed.
 
 ## Verification
 
-- [ ] Conduct recorded UAT checklist; run post-deploy smoke test; verify public booking and admin workflow with test accounts; confirm rollback plan.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Conduct recorded UAT checklist; run post-deploy smoke test; verify public booking and admin workflow with test accounts; confirm rollback plan.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

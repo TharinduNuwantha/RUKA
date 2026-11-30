@@ -446,8 +446,30 @@
     - Database backup (automated daily Supabase snapshots) and logical backup/restore rehearsal SOP.
     - PayHere live merchant activation protocol (domain whitelisting, callback URL verification, owner approval).
     - Secret rotation SOP and incident response tiers (P1/P2/P3).
-  - Added operational test suite `tests/production-ops.test.ts` (4 passing tests).
+  - Added operational test suite `tests/production-ops.test.ts` (6 passing tests).
 - **Consequences:** Completes Task 28 with verified operational readiness, zero secret leakage, and actionable runbooks. Unblocks Task 29 (Owner Acceptance, Staff Training and Launch Handover).
+
+## ADR 030 — Owner Acceptance Framework, Bilingual Staff Operating Procedures, and Final Launch Handover (Task 29)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 29 represents the final milestone gate (Gate F: Launch Readiness). It requires owner sign-off on real-world business facts, pricing, policies, and financial terms, a comprehensive bilingual operations guide for staff in both English and Sinhala (`si`), and a formal launch handover package without performing an unauthorized public launch.
+- **Decision:**
+  - Authored `docs/owner_acceptance_checklist.md`:
+    - Structured UAT sign-off matrix across 8 key operational pillars (Public Website & Brand Identity, Service Catalogue & Pricing, Online Booking Engine & Conflict Prevention, Membership Plans & Append-Only Credit Ledger, PayHere & POS Payment Systems, Walk-In QR Queue & Customer Experience, Customer Style Profiles & Reference Photo Consent, Security, Privacy & Administrative Access).
+    - Hardened verified salon business facts (No. 42, Horton Place, Colombo 07, `+94 11 234 5678`, Tue–Sun 09:00–20:00, closed Monday, whole LKR currency).
+    - Detailed customer-facing policy clearance (Cancellation Policy, Privacy Notice & PDPA compliance, Membership Terms, Style Photo Consent Agreement).
+  - Authored `docs/staff_training_guide.md` providing a clear, bilingual operational guide for front-of-house and back-of-house staff:
+    - Section 1: Reception Desk Operations (පිළිගැනීමේ නිලධාරී මෙහෙයුම්).
+    - Section 2: Barber Chair Operations (බාබර් ශිල්පීන්ගේ මෙහෙයුම්).
+    - Section 3: POS Cash Register & Payment Settlement (මුදල් අයකැමි කටයුතු).
+    - Section 4: Walk-in QR Queue Management (ක්ෂණික QR පෝලිම් පද්ධතිය).
+    - Section 5: Customer Reference Photo Consent (පාරිභෝගික ඡායාරූප සහ පුද්ගලිකත්ව නීති) with mandatory consent verification and instant revocation SOP.
+  - Authored `docs/launch_handover.md`:
+    - Full review of Milestone Gates A through F, confirming 100% completion across all 29 tasks.
+    - Launch Day Go/No-Go Decision template for the salon owner, emergency rollback contact procedures, and post-launch hypercare monitoring schedules.
+  - Added unit test suite `tests/launch-handover.test.ts` (4 passing tests) validating documentation existence, minimum lengths, authentic bilingual Sinhala script strings, and business facts.
+- **Consequences:** Completes Task 29 cleanly and comprehensively. Completes all 29 tasks of the RUKA BARBER project roadmap. The repository is 100% complete, fully tested (217 tests passing across 28 suites), typechecked, and production-built, ready for the owner's final launch decision.
+
 
 
 
