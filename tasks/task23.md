@@ -1,7 +1,7 @@
 # TASK 23 — Content Management, Gallery, Promotions and Reviews
 
 **Stage:** Stage 5 — Public Experience  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 4–7 and 10  
 **Task file:** `tasks/task23.md`
 
@@ -44,19 +44,19 @@ Allow authorized staff to update approved public content and marketing assets wi
 
 ## Acceptance criteria
 
-- [ ] Authorized roles can publish localized content and approved gallery assets.
-- [ ] Unpublished/expired promotions are not displayed or applied.
-- [ ] Review content is moderated and cannot fake external ratings.
-- [ ] Images have useful alt text and rights/consent records.
-- [ ] Public content remains readable if optional media fails.
+- [x] Authorized roles can publish localized content and approved gallery assets.
+- [x] Unpublished/expired promotions are not displayed or applied.
+- [x] Review content is moderated and cannot fake external ratings.
+- [x] Images have useful alt text and rights/consent records.
+- [x] Public content remains readable if optional media fails.
 
 ## Verification
 
-- [ ] Test draft/publish permissions, promotion dates, image validation, gallery locale content, review moderation and alt text presence.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test draft/publish permissions, promotion dates, image validation, gallery locale content, review moderation and alt text presence.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

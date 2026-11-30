@@ -371,3 +371,19 @@
   - Added unit test suite `tests/style-profile.test.ts` (5 passing tests).
   - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 89 routes) all passed.
 - **Next Task:** Task 23 (Content Management, Gallery, Promotions and Reviews).
+
+## 2026-11-30 — Task 23: Content Management, Gallery, Promotions and Reviews
+- **Stage:** Stage 5 — Public Experience
+- **Status:** DONE
+- **Summary:**
+  - Authored database migration `supabase/migrations/20261130000009_cms_gallery_promotions_reviews_schema.sql` creating `cms_sections`, `gallery_items`, `promotions`, and `customer_reviews` with RLS.
+  - Implemented CMS domain service in `server/cms/service.ts`:
+    - Bilingual CMS section management with `draft` vs `published` visibility.
+    - Public gallery asset management enforcing bilingual alt text, rights/consent metadata, and a strict `PrivatePhotoLeakError` guard blocking `private-style-photos/` paths.
+    - Promotions management with server-side date-window and service eligibility discount validation.
+    - Genuine customer review submission (`pending`) and manager moderation (`approved` / `rejected`).
+  - Built Route Handlers: `GET /api/cms/public`, `POST /api/cms/reviews`, `GET/POST /api/admin/cms`.
+  - Built bilingual public showcase (`app/[locale]/gallery/page.tsx`, `components/public/gallery-showcase.tsx`) and admin CMS manager (`app/[locale]/admin/cms/page.tsx`, `components/admin/cms-manager.tsx`, plus `/admin/cms` sidebar link).
+  - Added unit test suite `tests/cms-content.test.ts` (4 passing tests).
+  - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 96 routes) all passed.
+- **Next Task:** Task 24 (Operational Dashboard and Business Reports).

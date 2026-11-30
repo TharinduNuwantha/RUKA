@@ -94,6 +94,13 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
     requiredRole: "manager",
   },
   {
+    href: "/admin/cms",
+    labelEn: "CMS, Gallery & Reviews",
+    labelSi: "අන්තර්ගතය සහ ගැලරිය",
+    icon: "🖼️",
+    requiredRole: "manager",
+  },
+  {
     href: "/admin/reports",
     labelEn: "Reports & Analytics",
     labelSi: "වාර්තා",

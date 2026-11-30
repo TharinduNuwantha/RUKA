@@ -51,7 +51,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 20 | [task20.md](tasks/task20.md) | Offline Payments, Deposits, POS and Refund Records | Tasks 13, 16–19 | DONE |
 | 21 | [task21.md](tasks/task21.md) | Walk-In QR Queue and Reception Workflow | Tasks 8, 11 and 13 | DONE |
 | 22 | [task22.md](tasks/task22.md) | Customer Style Profile and Private Reference Photos | Tasks 3, 9, 12 and 13 | DONE |
-| 23 | [task23.md](tasks/task23.md) | Content Management, Gallery, Promotions and Reviews | Tasks 4–7 and 10 | NOT STARTED |
+| 23 | [task23.md](tasks/task23.md) | Content Management, Gallery, Promotions and Reviews | Tasks 4–7 and 10 | DONE |
 | 24 | [task24.md](tasks/task24.md) | Operational Dashboard and Business Reports | Tasks 7–20 | NOT STARTED |
 | 25 | [task25.md](tasks/task25.md) | Three.js, Barber Visuals and Performance-Conscious Motion | Tasks 4 and 6 | NOT STARTED |
 | 26 | [task26.md](tasks/task26.md) | SEO, Local Discovery and Privacy-Aware Analytics | Tasks 5–6 and 23 | NOT STARTED |

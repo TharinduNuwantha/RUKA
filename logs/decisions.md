@@ -372,3 +372,13 @@
   - Implemented `server/customers/style-profile.ts` enforcing `internal_staff_notes` isolation from customer views, mandatory photo consent, MIME/size validation, HMAC-signed short-lived photo URLs, immediate deactivation on consent revocation, and access audit logging.
   - Built admin style profile management UI at `app/[locale]/admin/customers/page.tsx` and APIs under `/api/admin/customers/[id]/...` and `/api/customers/photos/signed-url`.
 - **Consequences:** Completes Task 22 with zero public exposure of private customer photos. Unblocks Task 23 (Content Management, Gallery, Promotions and Reviews).
+
+## ADR 024 — Localized CMS, Rights-Verified Gallery, Promotions, and Moderated Reviews (Task 23)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 23 requires staff-editable localized content, rights/consent-verified gallery assets isolated from customer private photos, date-bounded promotions, and moderated genuine reviews.
+- **Decision:**
+  - Added migration `20261130000009_cms_gallery_promotions_reviews_schema.sql`.
+  - Implemented `server/cms/service.ts` with `PrivatePhotoLeakError`, `GalleryValidationError`, `PromotionValidationError`, and review moderation workflow.
+  - Built public `/[locale]/gallery` showcase and admin `/[locale]/admin/cms` management console.
+- **Consequences:** Completes Task 23 cleanly. Unblocks Task 24 (Operational Dashboard and Business Reports).

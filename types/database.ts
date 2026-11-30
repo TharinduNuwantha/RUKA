@@ -57,6 +57,8 @@ export type RefundStatus = "requested" | "approved" | "processed" | "rejected";
 export type RefundMethod = "cash" | "card_reversal" | "bank_transfer" | "store_credit";
 export type QueueEntryStatus = "waiting" | "called" | "serving" | "completed" | "cancelled" | "no_show";
 export type PhotoAccessAction = "upload" | "signed_url_issued" | "revoked" | "deleted";
+export type CmsStatus = "draft" | "published";
+export type ReviewModerationStatus = "pending" | "approved" | "rejected";
 
 export type Customer = Database["public"]["Tables"]["customers"]["Row"];
 export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
@@ -88,6 +90,10 @@ export type WalkinQueueEvent = Database["public"]["Tables"]["walkin_queue_events
 export type CustomerStyleProfile = Database["public"]["Tables"]["customer_style_profiles"]["Row"];
 export type CustomerReferencePhoto = Database["public"]["Tables"]["customer_reference_photos"]["Row"];
 export type PhotoAccessLog = Database["public"]["Tables"]["photo_access_logs"]["Row"];
+export type CmsSection = Database["public"]["Tables"]["cms_sections"]["Row"];
+export type GalleryItem = Database["public"]["Tables"]["gallery_items"]["Row"];
+export type Promotion = Database["public"]["Tables"]["promotions"]["Row"];
+export type CustomerReview = Database["public"]["Tables"]["customer_reviews"]["Row"];
 
 export interface Database {
   public: {
@@ -1365,6 +1371,188 @@ export interface Database {
           actor_id?: string | null;
           actor_role?: string;
           action?: PhotoAccessAction;
+          created_at?: string;
+        };
+      };
+      cms_sections: {
+        Row: {
+          id: string;
+          section_key: string;
+          title_en: string;
+          title_si: string;
+          body_en: string;
+          body_si: string;
+          seo_title_en: string | null;
+          seo_title_si: string | null;
+          seo_desc_en: string | null;
+          seo_desc_si: string | null;
+          status: CmsStatus;
+          updated_by: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          section_key: string;
+          title_en: string;
+          title_si: string;
+          body_en: string;
+          body_si: string;
+          seo_title_en?: string | null;
+          seo_title_si?: string | null;
+          seo_desc_en?: string | null;
+          seo_desc_si?: string | null;
+          status?: CmsStatus;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          section_key?: string;
+          title_en?: string;
+          title_si?: string;
+          body_en?: string;
+          body_si?: string;
+          seo_title_en?: string | null;
+          seo_title_si?: string | null;
+          seo_desc_en?: string | null;
+          seo_desc_si?: string | null;
+          status?: CmsStatus;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+      };
+      gallery_items: {
+        Row: {
+          id: string;
+          image_url: string;
+          caption_en: string;
+          caption_si: string;
+          alt_text_en: string;
+          alt_text_si: string;
+          display_order: number;
+          is_published: boolean;
+          rights_source: string;
+          model_consent_recorded: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          image_url: string;
+          caption_en: string;
+          caption_si: string;
+          alt_text_en: string;
+          alt_text_si: string;
+          display_order?: number;
+          is_published?: boolean;
+          rights_source: string;
+          model_consent_recorded?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          image_url?: string;
+          caption_en?: string;
+          caption_si?: string;
+          alt_text_en?: string;
+          alt_text_si?: string;
+          display_order?: number;
+          is_published?: boolean;
+          rights_source?: string;
+          model_consent_recorded?: boolean;
+          updated_at?: string;
+        };
+      };
+      promotions: {
+        Row: {
+          id: string;
+          code: string;
+          title_en: string;
+          title_si: string;
+          description_en: string;
+          description_si: string;
+          discount_percent: number;
+          eligible_service_ids: Json;
+          starts_at: string;
+          ends_at: string;
+          terms_en: string;
+          terms_si: string;
+          is_published: boolean;
+          is_active: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          code: string;
+          title_en: string;
+          title_si: string;
+          description_en: string;
+          description_si: string;
+          discount_percent: number;
+          eligible_service_ids?: Json;
+          starts_at: string;
+          ends_at: string;
+          terms_en: string;
+          terms_si: string;
+          is_published?: boolean;
+          is_active?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          code?: string;
+          title_en?: string;
+          title_si?: string;
+          description_en?: string;
+          description_si?: string;
+          discount_percent?: number;
+          eligible_service_ids?: Json;
+          starts_at?: string;
+          ends_at?: string;
+          terms_en?: string;
+          terms_si?: string;
+          is_published?: boolean;
+          is_active?: boolean;
+          updated_at?: string;
+        };
+      };
+      customer_reviews: {
+        Row: {
+          id: string;
+          customer_name: string;
+          rating: number;
+          comment_en: string;
+          comment_si: string | null;
+          booking_reference: string | null;
+          is_verified_visit: boolean;
+          status: ReviewModerationStatus;
+          moderated_by: string | null;
+          moderated_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          customer_name: string;
+          rating: number;
+          comment_en: string;
+          comment_si?: string | null;
+          booking_reference?: string | null;
+          is_verified_visit?: boolean;
+          status?: ReviewModerationStatus;
+          moderated_by?: string | null;
+          moderated_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          customer_name?: string;
+          rating?: number;
+          comment_en?: string;
+          comment_si?: string | null;
+          booking_reference?: string | null;
+          is_verified_visit?: boolean;
+          status?: ReviewModerationStatus;
+          moderated_by?: string | null;
+          moderated_at?: string | null;
           created_at?: string;
         };
       };
