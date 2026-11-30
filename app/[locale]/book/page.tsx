@@ -1,8 +1,6 @@
 import { getPublicCatalog } from "@/server/catalog/service";
 import { getPublicBarbers } from "@/server/staff/service";
 import { GuestBookingFlow } from "@/components/booking/guest-booking-flow";
-import { PublicHeader } from "@/components/public/header";
-import { PublicFooter } from "@/components/public/footer";
 import { SUPPORTED_LOCALES, type SupportedLocale } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
@@ -27,19 +25,15 @@ export default async function BookPage({ params, searchParams }: BookPageProps) 
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text-primary)]">
-      <PublicHeader locale={locale} />
-      <main className="flex-1 py-8">
-        <GuestBookingFlow
-          locale={locale}
-          categories={catalog.categories}
-          services={catalog.services}
-          barbers={barbers}
-          initialBarberId={initialBarberId}
-          initialServiceId={initialServiceId}
-        />
-      </main>
-      <PublicFooter locale={locale} />
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <GuestBookingFlow
+        locale={locale}
+        categories={catalog.categories}
+        services={catalog.services}
+        barbers={barbers}
+        initialBarberId={initialBarberId}
+        initialServiceId={initialServiceId}
+      />
     </div>
   );
 }
