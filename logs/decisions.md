@@ -382,3 +382,12 @@
   - Implemented `server/cms/service.ts` with `PrivatePhotoLeakError`, `GalleryValidationError`, `PromotionValidationError`, and review moderation workflow.
   - Built public `/[locale]/gallery` showcase and admin `/[locale]/admin/cms` management console.
 - **Consequences:** Completes Task 23 cleanly. Unblocks Task 24 (Operational Dashboard and Business Reports).
+
+## ADR 025 — Reconciled Operational Reporting and Revenue vs. Booking Value Separation (Task 24)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 24 requires owner/manager business reports that reconcile directly to underlying booking, staff, payment, and membership ledger records without fabricating sample figures or conflating unpaid booking value with collected cash/settlement revenue.
+- **Decision:**
+  - Implemented `generateOperationalReport` in `server/reports/service.ts` evaluating all dates in `Asia/Colombo`, separating `scheduledBookingValueLkr` from `revenueCollectedNetLkr`, and documenting explicit formulas in `metricDefinitions`.
+  - Built role-guarded `GET /api/admin/reports` and `app/[locale]/admin/reports/page.tsx`.
+- **Consequences:** Completes Task 24 with auditable financial clarity. Unblocks Task 25 (Three.js, Barber Visuals and Performance-Conscious Motion).

@@ -387,3 +387,18 @@
   - Added unit test suite `tests/cms-content.test.ts` (4 passing tests).
   - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 96 routes) all passed.
 - **Next Task:** Task 24 (Operational Dashboard and Business Reports).
+
+## 2026-11-30 — Task 24: Operational Dashboard and Business Reports
+- **Stage:** Stage 5 — Management
+- **Status:** DONE
+- **Summary:**
+  - Implemented reconciled operational & financial reporting engine in `server/reports/service.ts`:
+    - Booking KPIs by status and service mix; explicitly distinguishes `scheduledBookingValueLkr` from `revenueCollectedNetLkr`.
+    - Staff Utilization (`bookedMinutes / scheduledMinutes * 100`) using `BASELINE_BUSINESS_HOURS` in `Asia/Colombo`.
+    - Finance Summary aggregating verified POS entries & PayHere settlements by payment timestamp, deducting processed refunds, and tracking pending transfers & outstanding booking balances.
+    - Membership Summary tracking active/pending/expired memberships, cycles, and append-only credit ledger movements.
+    - Returns exact zeros on empty datasets (no fabricated sample metrics).
+  - Built Route Handler `GET /api/admin/reports` (`requireAuthUser("manager")` role guarded) and Admin Reports UI (`app/[locale]/admin/reports/page.tsx`, `components/admin/reports-dashboard.tsx`).
+  - Added unit test suite `tests/operational-reports.test.ts` (4 passing tests).
+  - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 99 routes) all passed.
+- **Next Task:** Task 25 (Three.js, Barber Visuals and Performance-Conscious Motion).

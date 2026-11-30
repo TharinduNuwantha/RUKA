@@ -1,7 +1,7 @@
 # TASK 24 — Operational Dashboard and Business Reports
 
 **Stage:** Stage 5 — Management  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 7–20  
 **Task file:** `tasks/task24.md`
 
@@ -45,19 +45,19 @@ Provide trustworthy operational and financial summaries for owners/managers.
 
 ## Acceptance criteria
 
-- [ ] Dashboard metrics reconcile to underlying records.
-- [ ] Managers see only authorized reports.
-- [ ] Every financial chart states what is counted and which dates/statuses are used.
-- [ ] Empty data states do not show fabricated sample figures.
-- [ ] Queries remain performant on realistic test data.
+- [x] Dashboard metrics reconcile to underlying records.
+- [x] Managers see only authorized reports.
+- [x] Every financial chart states what is counted and which dates/statuses are used.
+- [x] Empty data states do not show fabricated sample figures.
+- [x] Queries remain performant on realistic test data.
 
 ## Verification
 
-- [ ] Compare sample fixture totals against independent calculations; test permission boundaries, date edges and cancelled/refunded handling.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Compare sample fixture totals against independent calculations; test permission boundaries, date edges and cancelled/refunded handling.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 
