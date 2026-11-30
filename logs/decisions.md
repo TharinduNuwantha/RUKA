@@ -269,3 +269,22 @@
   - Created operational documentation `docs/payhere_checklist.md` detailing credential onboarding, domain whitelisting, verification formulas, and production launch gates.
   - Added unit test suite `tests/payhere-checkout.test.ts` (13 passing tests) covering hash generation, official test vectors, trusted amount isolation, draft package protection, phone normalization, and secret sealing. Total test suite: 117/117 passing tests across 15 suites.
 - **Consequences:** Completes all requirements for Task 16. Unblocks Task 17 (PayHere Callback Verification, Idempotency and Reconciliation).
+
+## ADR 018 — PayHere Server Notification Webhook, Idempotency, and Settlement Reconciliation (Task 17)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 17 requires authoritative processing of asynchronous PayHere server notifications (`notify_url`). Key architectural considerations include:
+  1. Authoritative verification: browser redirect return URLs cannot be trusted as payment proof. Settlement must only be granted upon valid server callback verification.
+  2. Cryptographic signature check: callback MD5 signature must strictly match the formula `strtoupper(md5(merchant_id + order_id + payhere_amount + payhere_currency + status_code + strtoupper(md5(merchant_secret))))`.
+  3. Underpayment and currency tampering guard: incoming amount and currency must be strictly compared against the database `payment_intents.expected_amount_lkr` and `currency`. Any mismatch must trigger security event logging and immediate rejection.
+  4. Idempotency: PayHere servers re-attempt delivery on network hiccups or timeouts. Callbacks must be deduplicated by `payment_id` and order reference, returning HTTP 200 without duplicate insertions into `payments` or double crediting.
+  5. PCI/Privacy guardrails: sensitive cardholder data must never be logged in raw form. Only masked numbers (`**** **** **** 1234`) are retained in audit tables.
+  6. Operational visibility: administrators require a real-time reconciliation view flagging unverified attempts, amount mismatches, and expired pending orders.
+- **Decision:**
+  - Implemented `verifyPayHereCallbackSignature` in `server/payments/payhere.ts` matching official algorithm.
+  - Implemented `processPayHereWebhook` in `server/payments/webhook.ts` enforcing the complete 7-step verification pipeline (merchant ID, MD5 signature, local order existence, currency, exact amount, idempotency check, and state transitions).
+  - Built Route Handler `POST /api/payments/payhere/notify` parsing `application/x-www-form-urlencoded` payloads and capturing IP headers.
+  - Built Route Handler `GET /api/admin/payments/reconciliation` with role authorization (`manager`, `admin`, `owner`) providing aggregated insights across payment intents, settlements, audit events, and discrepancy alerts.
+  - Built administrative UI in `components/admin/payment-reconciliation-viewer.tsx` and `app/[locale]/admin/payments/page.tsx` hydrated with server-side initial data to eliminate cascading renders.
+  - Added unit test suite `tests/payhere-webhook.test.ts` (13 passing tests) covering valid signatures, forged signatures, underpayment tampering, currency tampering, idempotency, non-success status codes, card masking, and audit records. Full test suite: 130/130 passing tests across 16 suites.
+- **Consequences:** Completes all requirements for Task 17. The platform now possesses an authoritative, tamper-proof, and idempotent payment settlement engine. Unblocks Task 18 (Membership Purchase, Activation and Member Portal).

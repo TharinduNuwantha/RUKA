@@ -1,7 +1,7 @@
 # TASK 17 — PayHere Callback Verification, Idempotency and Reconciliation
 
 **Stage:** Stage 4 — Payments  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Task 16  
 **Task file:** `tasks/task17.md`
 
@@ -45,19 +45,19 @@ Safely process PayHere server notifications and make verified payment outcomes a
 
 ## Acceptance criteria
 
-- [ ] Invalid signature, merchant, order, amount or currency never activates a membership/booking.
-- [ ] Duplicate callbacks do not duplicate payment, membership or credit grants.
-- [ ] Browser return redirect cannot forge success.
-- [ ] Callback failures are observable and safely retryable.
-- [ ] Payment state transitions are recorded and auditable.
+- [x] Invalid signature, merchant, order, amount or currency never activates a membership/booking.
+- [x] Duplicate callbacks do not duplicate payment, membership or credit grants.
+- [x] Browser return redirect cannot forge success.
+- [x] Callback failures are observable and safely retryable.
+- [x] Payment state transitions are recorded and auditable.
 
 ## Verification
 
-- [ ] Test valid and invalid signatures; amount/currency tampering; duplicate/reordered events; missing return; pending/failure/chargeback; run sandbox callback through publicly reachable staging URL.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test valid and invalid signatures; amount/currency tampering; duplicate/reordered events; missing return; pending/failure/chargeback; run sandbox callback through publicly reachable staging URL.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

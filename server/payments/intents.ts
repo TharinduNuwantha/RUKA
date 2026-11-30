@@ -23,10 +23,10 @@ export interface PaymentIntentResult {
 }
 
 // In-memory fallback for unconfigured/test environments
-let memoryIntents: PaymentIntent[] = [];
+export const memoryIntents: PaymentIntent[] = [];
 
 export function resetMemoryIntentsForTesting(): void {
-  memoryIntents = [];
+  memoryIntents.length = 0;
 }
 
 /**

@@ -242,3 +242,25 @@
   - Added unit test suite `tests/payhere-checkout.test.ts` (13 passing tests). Full test suite: 117/117 passing tests across 15 suites.
   - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 62 static and dynamic routes) all pass with zero errors.
 - **Next Task:** Task 17 (PayHere Callback Verification, Idempotency and Reconciliation).
+
+## 2026-11-30 — Task 17: PayHere Callback Verification, Idempotency and Reconciliation
+- **Stage:** Stage 4 — Payments
+- **Status:** DONE
+- **Summary:**
+  - Implemented server notification webhook verification in `server/payments/payhere.ts` adhering to official PayHere specification: `local_md5sig = strtoupper(md5(merchant_id + order_id + payhere_amount + payhere_currency + status_code + strtoupper(md5(merchant_secret))))`.
+  - Implemented robust callback processing engine in `server/payments/webhook.ts`:
+    - Strict validation: verifies merchant ID, official MD5 callback signature, local order existence, exact currency (`LKR`), and exact whole-rupee amount (tamper detection).
+    - Underpayment/tamper guard: rejects any mismatched amount or currency and logs a security event with details.
+    - Idempotency & duplicate suppression: caches and verifies transaction by `provider_payment_id` (`payment_id`); repeated network callbacks return HTTP 200 without duplicate insertions into `payments` or double activation.
+    - State transition: status "2" captures payment and updates intent to `"successful"`; status "0" updates intent to `"processing"`; status "-1" to `"cancelled"`; status "-2" to `"failed"`; status "-3" to `"cancelled"` with chargeback metadata.
+    - Security redaction: masks card numbers (`**** **** **** 1234`), redacts cardholder names, and ensures merchant secret is never logged or exposed.
+    - Audit events: logs every callback into `payment_events` with signature validity flag, status code, IP address, idempotency key, and sanitized payload.
+    - Extensible activation hooks: dispatches post-settlement activations via registered purpose handlers (e.g. membership purchase).
+  - Built Route Handlers:
+    - `POST /api/payments/payhere/notify`: public server notification webhook endpoint accepting `application/x-www-form-urlencoded` payloads.
+    - `GET /api/admin/payments/reconciliation`: manager/admin/owner role guarded endpoint returning payment intents, captured settlements, webhook audit logs, and flagged discrepancies.
+  - Built administrative UI:
+    - `components/admin/payment-reconciliation-viewer.tsx` and `app/[locale]/admin/payments/page.tsx`: bilingual reconciliation dashboard with tabs for Settled Payments, Payment Intents, Webhook Audit Logs, and Discrepancy Alerts. Built using server-component initial data hydration to prevent effect cascades.
+  - Added unit test suite `tests/payhere-webhook.test.ts` (13 passing tests) covering signature verification, forged signature rejection, merchant ID mismatch, underpayment tampering, currency tampering, duplicate suppression, non-success status codes, card masking, and audit logging.
+  - All automated checks pass: 16 test suites passing (130/130 tests), `tsc --noEmit` passed with 0 errors, ESLint passed with 0 warnings/errors, and `next build` compiled 66 static and dynamic routes.
+- **Next Task:** Task 18 (Membership Purchase, Activation and Member Portal).

@@ -168,3 +168,45 @@ export function buildPayHereCheckoutPayload(params: {
     mode: config.mode,
   };
 }
+
+/**
+ * Verifies PayHere Server Notification Webhook MD5 signature according to official specification:
+ * md5sig = strtoupper(md5(merchant_id + order_id + payhere_amount + payhere_currency + status_code + strtoupper(md5(merchant_secret))))
+ */
+export function verifyPayHereCallbackSignature(params: {
+  merchantId: string;
+  orderId: string;
+  payhereAmount: string;
+  payhereCurrency: string;
+  statusCode: string;
+  md5sig: string;
+  merchantSecret: string;
+}): boolean {
+  if (
+    !params.merchantId?.trim() ||
+    !params.orderId?.trim() ||
+    !params.payhereAmount?.trim() ||
+    !params.payhereCurrency?.trim() ||
+    !params.statusCode?.trim() ||
+    !params.md5sig?.trim() ||
+    !params.merchantSecret?.trim()
+  ) {
+    return false;
+  }
+
+  const secretHash = crypto
+    .createHash("md5")
+    .update(params.merchantSecret.trim())
+    .digest("hex")
+    .toUpperCase();
+
+  const rawHashString = `${params.merchantId.trim()}${params.orderId.trim()}${params.payhereAmount.trim()}${params.payhereCurrency.trim()}${params.statusCode.trim()}${secretHash}`;
+
+  const expectedMd5 = crypto
+    .createHash("md5")
+    .update(rawHashString)
+    .digest("hex")
+    .toUpperCase();
+
+  return expectedMd5 === params.md5sig.trim().toUpperCase();
+}

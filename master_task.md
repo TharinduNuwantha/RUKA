@@ -45,7 +45,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 14 | [task14.md](tasks/task14.md) | Notification Outbox and Customer Contact Actions | Tasks 11–13 | DONE |
 | 15 | [task15.md](tasks/task15.md) | Membership Plans and Entitlement Administration | Tasks 3, 7, 9 and 10 | DONE |
 | 16 | [task16.md](tasks/task16.md) | PayHere One-Time Checkout Adapter and Payment Intents | Tasks 2–3 and 9 | DONE |
-| 17 | [task17.md](tasks/task17.md) | PayHere Callback Verification, Idempotency and Reconciliation | Task 16 | NOT STARTED |
+| 17 | [task17.md](tasks/task17.md) | PayHere Callback Verification, Idempotency and Reconciliation | Task 16 | DONE |
 | 18 | [task18.md](tasks/task18.md) | Membership Purchase, Activation and Member Portal | Tasks 15–17 | NOT STARTED |
 | 19 | [task19.md](tasks/task19.md) | Membership Credit Ledger and Member Booking Redemption | Tasks 11, 15 and 18 | NOT STARTED |
 | 20 | [task20.md](tasks/task20.md) | Offline Payments, Deposits, POS and Refund Records | Tasks 13, 16–19 | NOT STARTED |
