@@ -433,3 +433,16 @@
   - Authored Google Search Console and Google Business Profile operations guide in `docs/seo_and_analytics_guide.md`.
   - Added unit test suite `tests/seo-analytics.test.ts` (12 passing tests). Total test suite: 201/201 tests across 25 suites.
 - **Next Task:** Task 27 (Integrated QA, Security, Accessibility and Performance Hardening).
+
+## 2026-11-30 — Task 27: Integrated QA, Security, Accessibility and Performance Hardening
+- **Stage:** Stage 7 — Readiness
+- **Status:** DONE
+- **Summary:**
+  - Enforced production HTTP security headers in `next.config.ts`: `Strict-Transport-Security`, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection`, `Referrer-Policy`, `Permissions-Policy`, and strict `Content-Security-Policy` allowing Supabase and PayHere. Disabled `poweredByHeader`.
+  - Built programmatic security verification utilities in `server/security/audit.ts` (`auditPublicEnvironmentVariables`, `validateSecurityHeaders`) ensuring zero secret leakage across `NEXT_PUBLIC_*` variables.
+  - Hardened accessibility in `app/[locale]/layout.tsx` by adding a WCAG 2.1 AA compliant "Skip to main content" bypass link for keyboard and screen-reader navigation.
+  - Created WCAG contrast evaluation helper in `lib/accessibility/audit.ts` confirming brand palette ratios exceed AAA/AA standards (Warm Ivory on Obsidian > 13:1, Natural Sand on Obsidian > 9:1, Antique Brass on Obsidian > 5:1).
+  - Built end-to-end integration test suite `tests/e2e-integration.test.ts` verifying the entire guest booking -> POS checkout -> operational report reconciliation lifecycle, walk-in queue phone privacy, and 3D motion/WebGL off-screen pauses and fallbacks.
+  - Documented full system security and accessibility audit in `docs/qa_security_accessibility_report.md`.
+  - Updated `logs/known_issues.md` with active risk register and deliberate GO decisions for production deployment.
+- **Next Task:** Task 28 (Staging, Production Deployment and Operations Runbook).

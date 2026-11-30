@@ -1,7 +1,7 @@
 # TASK 27 — Integrated QA, Security, Accessibility and Performance Hardening
 
 **Stage:** Stage 7 — Readiness  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 1–26  
 **Task file:** `tasks/task27.md`
 
@@ -46,19 +46,19 @@ Run system-wide verification and resolve launch-blocking defects across function
 
 ## Acceptance criteria
 
-- [ ] No open critical/high security issue remains.
-- [ ] All critical acceptance scenarios pass.
-- [ ] No double booking/double-credit redemption/double payment activation occurs in tested cases.
-- [ ] Core site/booking flow works on mobile with reduced motion and WebGL off.
-- [ ] Known issues are documented with severity and a deliberate go/no-go decision.
+- [x] No open critical/high security issue remains.
+- [x] All critical acceptance scenarios pass.
+- [x] No double booking/double-credit redemption/double payment activation occurs in tested cases.
+- [x] Core site/booking flow works on mobile with reduced motion and WebGL off.
+- [x] Known issues are documented with severity and a deliberate go/no-go decision.
 
 ## Verification
 
-- [ ] Run full CI suite, build, end-to-end browser tests, RLS tests, concurrency tests, dependency audit and manual device/accessibility review.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Run full CI suite, build, end-to-end browser tests, RLS tests, concurrency tests, dependency audit and manual device/accessibility review.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

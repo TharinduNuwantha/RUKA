@@ -57,6 +57,14 @@ export default async function LocaleLayout({
 
   return (
     <div lang={locale} className="flex min-h-screen flex-col bg-[var(--background)]">
+      {/* WCAG 2.1 AA Skip Link for Keyboard & Screen Reader Users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#191714] focus:shadow-lg focus:outline-none"
+      >
+        {typedLocale === "si" ? "ප්‍රධාන අන්තර්ගතයට යන්න" : "Skip to main content"}
+      </a>
+
       {/* Schema.org Barbershop JSON-LD */}
       <script
         type="application/ld+json"
@@ -64,7 +72,9 @@ export default async function LocaleLayout({
       />
 
       <PublicHeader locale={typedLocale} />
-      <div className="flex-1">{children}</div>
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
       <PublicFooter locale={typedLocale} />
 
       {/* Zero-PII Telemetry & Consent Banner */}

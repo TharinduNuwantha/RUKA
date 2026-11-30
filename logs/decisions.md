@@ -419,3 +419,15 @@
   - Authored Google Search Console & Google Business Profile operations guide in `docs/seo_and_analytics_guide.md`.
 - **Consequences:** Completes Task 26 with high local discovery, complete privacy compliance, and verified rich snippet structured data. Unblocks Task 27 (Integrated QA, Security, Accessibility, and Performance Hardening).
 
+## ADR 028 — Production Security Headers, Programmatic Environment Audit, and Integrated QA Gate (Task 27)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 27 requires end-to-end verification across functional journeys, role/RLS security boundaries, concurrency, PayHere callbacks, WCAG 2.1 AA accessibility, and mobile performance before production deployment.
+- **Decision:**
+  - Hardened `next.config.ts` with mandatory production HTTP security headers (`Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Content-Security-Policy` whitelisting Supabase and PayHere).
+  - Implemented programmatic security checks in `server/security/audit.ts` (`auditPublicEnvironmentVariables`, `validateSecurityHeaders`) to guarantee zero secret leakage in `NEXT_PUBLIC_` variables.
+  - Added integrated E2E test suite `tests/e2e-integration.test.ts` validating security headers, guest booking -> POS checkout -> operational report reconciliation, walk-in queue privacy masking, and reduced-motion fallbacks.
+  - Documented full QA, security, accessibility, and performance audit in `docs/qa_security_accessibility_report.md` and recorded remaining low-severity non-blocking caveats in `logs/known_issues.md`.
+- **Consequences:** Completes Task 27 cleanly with zero critical/high security or concurrency defects. Unblocks Task 28 (Staging, Production Deployment and Operations Runbook).
+
+
