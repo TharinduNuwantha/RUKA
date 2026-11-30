@@ -11,6 +11,8 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui";
+import { HeroVisualSlot } from "@/components/visuals/hero-visual-slot";
+import { MotionReveal } from "@/components/visuals/motion-reveal";
 
 export async function generateMetadata({
   params,
@@ -64,17 +66,20 @@ export default async function LocalizedHomePage({
 
       {/* Hero Section */}
       <section className="py-16 text-center">
-        <p className="text-xs uppercase tracking-[0.3em] text-[var(--text-muted)]">
-          {t("common", "tagline")}
-        </p>
-        <h1 className="mt-4 text-4xl sm:text-5xl font-heading font-semibold text-[var(--text-primary)] leading-tight">
-          {locale === "si" ? "පිරිමි සත්කාරයේ නව මුහුණුවර" : "Crafted for the Modern Sri Lankan Gentleman"}
-        </h1>
-        <p className="mt-4 max-w-xl mx-auto text-sm text-[var(--text-muted)] leading-relaxed">
-          {locale === "si"
-            ? "සාම්ප්‍රදායික සත්කාරය සහ නූතන නිරවද්‍ය කොණ්ඩ මෝස්තර එකට මුසු වූ කොළඹ ප්‍රමුඛතම බාබර් අත්දැකීම."
-            : "Editorial barbershop craftsmanship blending traditional hospitality with sharp contemporary hair design."}
-        </p>
+        <HeroVisualSlot />
+        <MotionReveal>
+          <p className="text-xs uppercase tracking-[0.3em] text-[var(--text-muted)]">
+            {t("common", "tagline")}
+          </p>
+          <h1 className="mt-4 text-4xl sm:text-5xl font-heading font-semibold text-[var(--text-primary)] leading-tight">
+            {locale === "si" ? "පිරිමි සත්කාරයේ නව මුහුණුවර" : "Crafted for the Modern Sri Lankan Gentleman"}
+          </h1>
+          <p className="mt-4 max-w-xl mx-auto text-sm text-[var(--text-muted)] leading-relaxed">
+            {locale === "si"
+              ? "සාම්ප්‍රදායික සත්කාරය සහ නූතන නිරවද්‍ය කොණ්ඩ මෝස්තර එකට මුසු වූ කොළඹ ප්‍රමුඛතම බාබර් අත්දැකීම."
+              : "Editorial barbershop craftsmanship blending traditional hospitality with sharp contemporary hair design."}
+          </p>
+        </MotionReveal>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Button size="lg" variant="primary">

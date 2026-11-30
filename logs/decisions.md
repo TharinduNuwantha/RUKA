@@ -391,3 +391,12 @@
   - Implemented `generateOperationalReport` in `server/reports/service.ts` evaluating all dates in `Asia/Colombo`, separating `scheduledBookingValueLkr` from `revenueCollectedNetLkr`, and documenting explicit formulas in `metricDefinitions`.
   - Built role-guarded `GET /api/admin/reports` and `app/[locale]/admin/reports/page.tsx`.
 - **Consequences:** Completes Task 24 with auditable financial clarity. Unblocks Task 25 (Three.js, Barber Visuals and Performance-Conscious Motion).
+
+## ADR 026 — Lightweight Lazy WebGL Heritage Visuals and Reduced-Motion Compliance (Task 25)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 25 requires a restrained decorative barber visual with graceful WebGL fallback, off-screen pausing, reduced-motion compliance, and zero impact on mobile speed or booking/navigation accessibility.
+- **Decision:**
+  - Implemented a zero-heavy-dependency WebGL shader crest (`components/visuals/barber-heritage-3d.tsx`) paired with an SVG heritage fallback (`components/visuals/barber-static-emblem.tsx`), `IntersectionObserver` off-screen pause, DPR capping at `1.5`, and `prefers-reduced-motion` detection (`lib/motion/preferences.ts`).
+  - Code-split via `next/dynamic(..., { ssr: false })` in `components/visuals/hero-visual-slot.tsx` exclusively on `app/[locale]/page.tsx`.
+- **Consequences:** Completes Task 25 with zero bundle bloat and full accessibility fallback. Unblocks Task 26 (SEO, Local Discovery and Privacy-Aware Analytics).

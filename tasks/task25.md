@@ -1,7 +1,7 @@
 # TASK 25 — Three.js, Barber Visuals and Performance-Conscious Motion
 
 **Stage:** Stage 6 — Visual Refinement  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 4 and 6  
 **Task file:** `tasks/task25.md`
 
@@ -45,19 +45,19 @@ Add a distinctive RUKA visual signature through restrained 3D and animation with
 
 ## Acceptance criteria
 
-- [ ] 3D is decorative and optional; core navigation and booking work without WebGL.
-- [ ] Mobile performance remains acceptable and scene is not loaded on pages that do not need it.
-- [ ] Reduced-motion users receive a calm non-animated experience.
-- [ ] No scroll hijacking or inaccessible canvas-only content.
-- [ ] Visual language matches the documented RUKA brand.
+- [x] 3D is decorative and optional; core navigation and booking work without WebGL.
+- [x] Mobile performance remains acceptable and scene is not loaded on pages that do not need it.
+- [x] Reduced-motion users receive a calm non-animated experience.
+- [x] No scroll hijacking or inaccessible canvas-only content.
+- [x] Visual language matches the documented RUKA brand.
 
 ## Verification
 
-- [ ] Test WebGL disabled, reduced motion, narrow mobile, slow network, off-screen pause and production build bundle size.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test WebGL disabled, reduced motion, narrow mobile, slow network, off-screen pause and production build bundle size.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

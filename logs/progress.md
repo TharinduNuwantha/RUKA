@@ -402,3 +402,14 @@
   - Added unit test suite `tests/operational-reports.test.ts` (4 passing tests).
   - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 99 routes) all passed.
 - **Next Task:** Task 25 (Three.js, Barber Visuals and Performance-Conscious Motion).
+
+## 2026-11-30 — Task 25: Three.js, Barber Visuals and Performance-Conscious Motion
+- **Stage:** Stage 6 — Visual Refinement
+- **Status:** DONE
+- **Summary:**
+  - Implemented pure motion/WebGL capability helpers in `lib/motion/preferences.ts` (`prefersReducedMotion`, `isWebGLAvailable`, `getCappedPixelRatio` capped at 1.5, and `shouldEnable3DVisual`).
+  - Built static SVG heritage fallback (`components/visuals/barber-static-emblem.tsx`), lazy-loaded WebGL metallic-brass barber shears crest (`components/visuals/barber-heritage-3d.tsx`) with `IntersectionObserver` off-screen pause and WebGL context-loss fallback, and `MotionReveal` (`components/visuals/motion-reveal.tsx`).
+  - Dynamically loaded the visual slot (`components/visuals/hero-visual-slot.tsx`) strictly on the localized homepage (`app/[locale]/page.tsx`) via `next/dynamic(..., { ssr: false })`, keeping booking, navigation, and admin pages free of 3D bundle weight.
+  - Added unit test suite `tests/visuals-motion.test.ts` (3 passing tests).
+  - Full test suite passed (24/24 test files, 189/189 tests), `tsc --noEmit` (0 errors), ESLint (0 errors/warnings), and production build (`next build` compiling 99 routes) all passed.
+- **Next Task:** Task 26 (SEO, Local Discovery and Privacy-Aware Analytics).
