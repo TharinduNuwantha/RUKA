@@ -289,3 +289,23 @@
   - Added unit test suite `tests/membership-purchase.test.ts` (10 passing tests) covering purchase initiation, draft plan protection, customer deduplication, cycle creation, quota credit ledger grants, webhook dispatch activation, duplicate suppression, and manual renewal.
   - All automated checks pass: 17 test suites passing (140/140 tests), `tsc --noEmit` passed with 0 errors, ESLint passed with 0 warnings/errors, and `next build` compiled 70 static and dynamic routes.
 - **Next Task:** Task 19 (Membership Credit Ledger and Member Booking Redemption).
+
+## 2026-11-30 — Task 19: Membership Credit Ledger and Member Booking Redemption
+- **Stage:** Stage 4 — Membership
+- **Status:** DONE
+- **Summary:**
+  - Implemented immutable append-only membership credit ledger engine in `server/membership/ledger.ts`:
+    - `getCreditBalance`: dynamically aggregates balance using mathematical formula `available = max(0, totalGranted + totalAdjusted - currentlyReserved - totalRedeemed - totalExpired)`, where `currentlyReserved = max(0, reserves - releases - redeems - expires)`. Zero mutable integer counters.
+    - `reserveCreditsForBooking`: validates active cycle window, eligible service quotas, available ledger balance, and concurrency. Employs idempotency check by `booking_id` preventing double-reservations. Throws `InsufficientCreditsError` if requested quota exceeds available credits.
+    - `redeemCreditsOnCompletion`: authoritative server-side transition triggered on service completion. Transitions reservation to final `"redeem"` ledger entry exactly once with idempotency guard.
+    - `releaseCreditsOnCancellation`: inspects cancellation policy (`isEligibleForRefund`). Cancellations >= 2 hours prior restore credits to available balance via `"release"` entry; late cancellations without staff waiver forfeit credits via `"expire"` entry.
+    - `adjustMemberCredits`: enables authorized staff to apply manual credit adjustments (e.g. goodwill credits or corrections) with mandatory actor attribution and explanatory note, prohibiting deductions that would force a negative balance.
+    - `calculateMemberBookingTotals`: handles mixed baskets where included quota services are charged 0 LKR and extra services receive the highest non-stacking entitlement discount percentage (e.g. 15%), calculating all totals server-side in whole LKR.
+  - Integrated booking lifecycle transitions in `server/booking/service.ts`:
+    - Service completion (`"completed"`) automatically triggers `redeemCreditsOnCompletion`.
+    - Cancellation (`"cancelled"`) evaluates cancellation policy window and triggers `releaseCreditsOnCancellation`.
+  - Built Route Handler:
+    - `POST /api/booking/member-calculate`: server-side calculation endpoint for member bookings.
+  - Added unit test suite `tests/membership-ledger.test.ts` (12 passing tests) covering balance calculation, concurrency double-spend protection, idempotent reservations, completion redemption, cancellation release vs. expiration forfeiture, mixed-basket calculations with add-on discounts, and staff credit adjustments.
+  - All automated checks pass: 18 test suites passing (152/152 tests), `tsc --noEmit` passed with 0 errors, ESLint passed with 0 warnings/errors, and `next build` compiled 71 static and dynamic routes.
+- **Next Task:** Task 20 (Offline Payments, Deposits, POS and Refund Records).

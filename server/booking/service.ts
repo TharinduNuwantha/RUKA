@@ -15,6 +15,10 @@ import {
   intervalsOverlap,
 } from "@/lib/datetime";
 import { formatPhone } from "@/lib/formatters";
+import {
+  redeemCreditsOnCompletion,
+  releaseCreditsOnCancellation,
+} from "@/server/membership/ledger";
 import type {
   Booking,
   BookingItem,
@@ -568,6 +572,16 @@ export async function transitionBookingStatus(params: {
 
     await db.from("booking_events").insert(eventRecord);
 
+    if (toStatus === "completed") {
+      await redeemCreditsOnCompletion({ bookingId, actorId: actorProfileId }).catch(() => {});
+    } else if (toStatus === "cancelled") {
+      const startTime = new Date(booking.start_time);
+      const now = new Date();
+      const diffHours = (startTime.getTime() - now.getTime()) / (1000 * 60 * 60);
+      const isEligible = actorType !== "customer" || diffHours >= 2 || Boolean(isStaffOverride);
+      await releaseCreditsOnCancellation({ bookingId, isEligibleForRefund: isEligible, actorId: actorProfileId, reason }).catch(() => {});
+    }
+
     const refreshed = await fetchBookingById(bookingId);
     return refreshed!;
   } catch {
@@ -597,6 +611,16 @@ export async function transitionBookingStatus(params: {
       created_at: nowIso,
     };
     MOCK_BOOKING_EVENTS_STORE.push(event);
+
+    if (toStatus === "completed") {
+      await redeemCreditsOnCompletion({ bookingId, actorId: actorProfileId }).catch(() => {});
+    } else if (toStatus === "cancelled") {
+      const startTime = new Date(booking.start_time);
+      const now = new Date();
+      const diffHours = (startTime.getTime() - now.getTime()) / (1000 * 60 * 60);
+      const isEligible = actorType !== "customer" || diffHours >= 2 || Boolean(isStaffOverride);
+      await releaseCreditsOnCancellation({ bookingId, isEligibleForRefund: isEligible, actorId: actorProfileId, reason }).catch(() => {});
+    }
 
     const refreshed = await fetchBookingById(bookingId);
     return refreshed!;

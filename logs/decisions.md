@@ -307,3 +307,26 @@
   - Built purchase dialog `components/member/membership-purchase-dialog.tsx` and interactive plan listing `components/member/membership-plans-list.tsx` supporting online PayHere checkout and offline salon payment.
   - Added unit test suite `tests/membership-purchase.test.ts` (10 passing tests) covering purchase initiation, draft protection, deduplication, cycle creation, credit quota ledger grants, webhook auto-activation, duplicate suppression, and manual renewal. Full test suite: 140/140 passing tests across 17 suites.
 - **Consequences:** Completes all requirements for Task 18. Unblocks Task 19 (Membership Credit Ledger and Member Booking Redemption).
+
+## ADR 020 — Append-Only Membership Credit Ledger, Atomic Reservations, and Mixed Basket Calculation (Task 19)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 19 requires an immutable credit ledger for membership entitlements and member booking redemption. Key requirements:
+  1. No mutable counters: balances must be computed strictly as an aggregation of immutable ledger events (`grant`, `reserve`, `redeem`, `release`, `expire`, `adjustment`).
+  2. Double-spend and concurrency guards: two parallel bookings must not be able to claim the same final credit. Credit reservations must be atomic and verified against available balance before booking confirmation.
+  3. Two-phase redemption lifecycle: credits are placed in `reserve` status at booking time; final `redeem` status occurs only upon authoritative service completion.
+  4. Cancellation rules: cancellations >= 2 hours prior restore credits to available balance via `release`; late cancellations (< 2 hours) without staff waiver forfeit credits via `expire`.
+  5. Staff credit adjustments: adjustments must record the authenticated staff actor and mandatory explanatory reason; negative adjustments must never drive balance below 0.
+  6. Mixed baskets: when a basket contains both quota-covered services and extra services, covered services are charged 0 LKR and extra services receive the single highest non-stacking entitlement discount.
+- **Decision:**
+  - Implemented immutable ledger domain service `server/membership/ledger.ts`:
+    - `getCreditBalance`: calculates `available = Math.max(0, totalGranted + totalAdjusted - currentlyReserved - totalRedeemed - totalExpired)`, where `currentlyReserved = Math.max(0, reserves - totalReleased - totalRedeemed - totalExpired)`.
+    - `reserveCreditsForBooking`: idempotently records `reserve` entries per booking item and service entitlement.
+    - `redeemCreditsOnCompletion`: idempotently records `redeem` entries upon service completion.
+    - `releaseCreditsOnCancellation`: handles policy-based credit restoration (`release`) vs. late forfeiture (`expire`).
+    - `adjustMemberCredits`: validates mandatory notes, actor ID, and prevents negative balances.
+    - `calculateMemberBookingTotals`: calculates covered items, discounted add-ons, and net price in whole LKR.
+  - Integrated booking lifecycle transitions in `server/booking/service.ts` to trigger `redeemCreditsOnCompletion` and `releaseCreditsOnCancellation`.
+  - Built Route Handler `POST /api/booking/member-calculate`.
+  - Added unit test suite `tests/membership-ledger.test.ts` (12 passing tests). Full test suite: 152/152 tests across 18 test files.
+- **Consequences:** Completes all requirements for Task 19, establishing double-spend protected credit management. Unblocks Task 20 (Offline Payments, Deposits, POS and Refund Records).

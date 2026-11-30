@@ -1,7 +1,7 @@
 # TASK 19 — Membership Credit Ledger and Member Booking Redemption
 
 **Stage:** Stage 4 — Membership  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 11, 15 and 18  
 **Task file:** `tasks/task19.md`
 
@@ -45,19 +45,19 @@ Implement atomic credit reservation, redemption, release and member booking rule
 
 ## Acceptance criteria
 
-- [ ] A member cannot spend more credits than granted.
-- [ ] Two concurrent bookings cannot reserve the same final credit twice.
-- [ ] Credits are reserved, not finally redeemed, until service completion.
-- [ ] Eligible cancellation restores the reservation once; ineligible cancellation follows approved policy.
-- [ ] Plan/entitlement edits do not rewrite prior cycle balances.
+- [x] A member cannot spend more credits than granted.
+- [x] Two concurrent bookings cannot reserve the same final credit twice.
+- [x] Credits are reserved, not finally redeemed, until service completion.
+- [x] Eligible cancellation restores the reservation once; ineligible cancellation follows approved policy.
+- [x] Plan/entitlement edits do not rewrite prior cycle balances.
 
 ## Verification
 
-- [ ] Test parallel final-credit reservation; booking completion; cancellation restore; expired cycle; ineligible service; duplicate events; mixed paid/credit booking.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test parallel final-credit reservation; booking completion; cancellation restore; expired cycle; ineligible service; duplicate events; mixed paid/credit booking.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 
