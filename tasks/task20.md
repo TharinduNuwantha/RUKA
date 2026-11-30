@@ -1,7 +1,7 @@
 # TASK 20 — Offline Payments, Deposits, POS and Refund Records
 
 **Stage:** Stage 4 — Finance  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 13, 16–19  
 **Task file:** `tasks/task20.md`
 
@@ -45,19 +45,19 @@ Support in-salon payments and accurate outstanding balances for bookings and mem
 
 ## Acceptance criteria
 
-- [ ] A booking can show partial payment and remaining balance correctly.
-- [ ] Only authorized roles can record, verify or refund payments.
-- [ ] Duplicate offline records can be detected and corrected through audit entries.
-- [ ] No payment can exceed amount due without an explicit approved overpayment rule.
-- [ ] Daily payment report totals reconcile to payment records.
+- [x] A booking can show partial payment and remaining balance correctly.
+- [x] Only authorized roles can record, verify or refund payments.
+- [x] Duplicate offline records can be detected and corrected through audit entries.
+- [x] No payment can exceed amount due without an explicit approved overpayment rule.
+- [x] Daily payment report totals reconcile to payment records.
 
 ## Verification
 
-- [ ] Test full/partial payments, wrong amount, duplicate payment, deposit balance, role restrictions, refund state and date-based reporting.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test full/partial payments, wrong amount, duplicate payment, deposit balance, role restrictions, refund state and date-based reporting.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

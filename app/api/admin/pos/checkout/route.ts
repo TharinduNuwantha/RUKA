@@ -1,0 +1,34 @@
+import { NextResponse } from "next/server";
+import { requireAuthUser } from "@/server/auth/guards";
+import { processPosCheckout, type ProcessPosCheckoutInput } from "@/server/payments/pos";
+
+export async function POST(request: Request) {
+  try {
+    const user = await requireAuthUser("staff");
+    const body = (await request.json()) as ProcessPosCheckoutInput;
+
+    const result = await processPosCheckout({
+      ...body,
+      staffId: user.id,
+      staffName: body.staffName || user.displayName || "Staff Cashier",
+    });
+
+    return NextResponse.json({
+      success: true,
+      receipt: result.receipt,
+      entries: result.entries,
+    });
+  } catch (error: any) {
+    const status =
+      error.message?.includes("forbidden") || error.message?.includes("unauthorized")
+        ? 403
+        : 400;
+    return NextResponse.json(
+      {
+        success: false,
+        error: error.message || "Failed to process POS checkout.",
+      },
+      { status }
+    );
+  }
+}

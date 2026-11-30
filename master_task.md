@@ -48,7 +48,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 17 | [task17.md](tasks/task17.md) | PayHere Callback Verification, Idempotency and Reconciliation | Task 16 | DONE |
 | 18 | [task18.md](tasks/task18.md) | Membership Purchase, Activation and Member Portal | Tasks 15–17 | DONE |
 | 19 | [task19.md](tasks/task19.md) | Membership Credit Ledger and Member Booking Redemption | Tasks 11, 15 and 18 | DONE |
-| 20 | [task20.md](tasks/task20.md) | Offline Payments, Deposits, POS and Refund Records | Tasks 13, 16–19 | NOT STARTED |
+| 20 | [task20.md](tasks/task20.md) | Offline Payments, Deposits, POS and Refund Records | Tasks 13, 16–19 | DONE |
 | 21 | [task21.md](tasks/task21.md) | Walk-In QR Queue and Reception Workflow | Tasks 8, 11 and 13 | NOT STARTED |
 | 22 | [task22.md](tasks/task22.md) | Customer Style Profile and Private Reference Photos | Tasks 3, 9, 12 and 13 | NOT STARTED |
 | 23 | [task23.md](tasks/task23.md) | Content Management, Gallery, Promotions and Reviews | Tasks 4–7 and 10 | NOT STARTED |

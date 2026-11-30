@@ -309,3 +309,31 @@
   - Added unit test suite `tests/membership-ledger.test.ts` (12 passing tests) covering balance calculation, concurrency double-spend protection, idempotent reservations, completion redemption, cancellation release vs. expiration forfeiture, mixed-basket calculations with add-on discounts, and staff credit adjustments.
   - All automated checks pass: 18 test suites passing (152/152 tests), `tsc --noEmit` passed with 0 errors, ESLint passed with 0 warnings/errors, and `next build` compiled 71 static and dynamic routes.
 - **Next Task:** Task 20 (Offline Payments, Deposits, POS and Refund Records).
+
+## 2026-11-30 — Task 20: Offline Payments, Deposits, POS and Refund Records
+- **Stage:** Stage 4 — Finance & POS
+- **Status:** DONE (Milestone Gate D Achieved)
+- **Summary:**
+  - Authored database migration `supabase/migrations/20261130000006_pos_and_refunds_schema.sql` creating `pos_receipts`, `pos_payment_entries` (supporting split tenders), and `refund_records` tables with strict RLS policies.
+  - Implemented domain services in `server/payments/pos.ts`:
+    - `getBookingPaymentBalance`: tracks total price, standard deposit requirements (1,500 LKR), amount paid, and balance due, transitioning across `unpaid`, `deposit_paid`, `partially_paid`, `fully_paid`, and `overpaid` states.
+    - `processPosCheckout`: executes POS transactions supporting Cash, Card POS Terminal, LANKAQR, Bank Transfer, and PayHere methods. Calculates cash change returned, prohibits overpayment on electronic tenders without manager override, and detects duplicate transaction references.
+    - Split tender support: allows settling a single receipt with multiple tenders (e.g. cash and card POS).
+    - Downstream activation: automatically activates offline-purchased memberships upon verified POS receipt.
+    - `verifyTransferPayment`: manager/admin action for reviewing and confirming pending LANKAQR or bank transfer settlements.
+    - `createRefundRecord`: records refund requests with mandatory explanatory reason, actor attribution, and balance caps preventing refunds exceeding paid amounts.
+    - `getDailyPaymentReport`: daily cash drawer and payment reconciliation reporting in `Asia/Colombo` timezone, explicitly grouping by payment settlement timestamp (distinguishing payment date from service date), calculating expected cash drawer balance and method breakdowns.
+  - Built Route Handlers:
+    - `POST /api/admin/pos/checkout`
+    - `GET /api/admin/pos/balance`
+    - `POST /api/admin/pos/verify-transfer`
+    - `POST /api/admin/pos/refund`
+    - `GET /api/admin/pos/daily-report`
+  - Built administrative UI:
+    - `components/admin/pos-receipt-modal.tsx`: authentic Sri Lankan barbershop printable receipt with QR reference, Colombo address, cashier attribution, and LKR line items.
+    - `components/admin/pos-checkout.tsx` & `app/[locale]/admin/pos/page.tsx`: complete register interface with Quick Pay, split tender builder, quick cash buttons, change calculator, daily drawer reconciliation tab, and refund logging modal.
+    - Updated `components/admin/sidebar.tsx` with POS & Register navigation link.
+  - Added unit test suite `tests/pos-payments.test.ts` (15 passing tests) covering receipt/refund numbering, booking deposit tracking, change calculation, overpayment guards, split payments, duplicate references, transfer verification, membership offline activation, refund safety, and daily payment reports.
+  - All automated checks pass: 19 test suites passing (167/167 tests), `tsc --noEmit` passed with 0 errors, ESLint passed with 0 warnings/errors, and `next build` compiled 78 static and dynamic routes.
+- **Milestone Gate D:** Full membership lifecycle, PayHere online payments, webhook reconciliation, append-only credit ledger, and offline POS payments complete.
+- **Next Task:** Task 21 (Walk-In QR Queue and Reception Workflow).

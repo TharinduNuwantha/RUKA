@@ -50,6 +50,12 @@ export type PaymentIntentStatus =
 export type PaymentStatus = "successful" | "failed" | "refunded" | "chargeback";
 export type PaymentPurpose = "membership_purchase" | "booking_deposit" | "booking_full";
 
+export type PosPaymentMethod = "cash" | "card_pos" | "lanka_qr" | "bank_transfer" | "payhere";
+export type PosReceiptStatus = "issued" | "voided" | "refunded" | "partially_refunded";
+export type VerificationStatus = "pending_verification" | "verified" | "rejected";
+export type RefundStatus = "requested" | "approved" | "processed" | "rejected";
+export type RefundMethod = "cash" | "card_reversal" | "bank_transfer" | "store_credit";
+
 export type Customer = Database["public"]["Tables"]["customers"]["Row"];
 export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 export type BookingItem = Database["public"]["Tables"]["booking_items"]["Row"];
@@ -71,6 +77,9 @@ export type MembershipCreditLedger = Database["public"]["Tables"]["membership_cr
 export type PaymentIntent = Database["public"]["Tables"]["payment_intents"]["Row"];
 export type Payment = Database["public"]["Tables"]["payments"]["Row"];
 export type PaymentEvent = Database["public"]["Tables"]["payment_events"]["Row"];
+export type PosReceipt = Database["public"]["Tables"]["pos_receipts"]["Row"];
+export type PosPaymentEntry = Database["public"]["Tables"]["pos_payment_entries"]["Row"];
+export type RefundRecord = Database["public"]["Tables"]["refund_records"]["Row"];
 
 export interface Database {
   public: {
@@ -958,6 +967,138 @@ export interface Database {
           sanitized_payload?: Json;
           ip_address?: string | null;
           idempotency_key?: string | null;
+          created_at?: string;
+        };
+      };
+      pos_receipts: {
+        Row: {
+          id: string;
+          receipt_number: string;
+          booking_id: string | null;
+          customer_id: string | null;
+          membership_id: string | null;
+          staff_id: string | null;
+          staff_name: string;
+          total_due_lkr: number;
+          total_tendered_lkr: number;
+          change_returned_lkr: number;
+          status: PosReceiptStatus;
+          items_breakdown: Json;
+          notes: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          receipt_number: string;
+          booking_id?: string | null;
+          customer_id?: string | null;
+          membership_id?: string | null;
+          staff_id?: string | null;
+          staff_name: string;
+          total_due_lkr: number;
+          total_tendered_lkr: number;
+          change_returned_lkr?: number;
+          status?: PosReceiptStatus;
+          items_breakdown?: Json;
+          notes?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          receipt_number?: string;
+          booking_id?: string | null;
+          customer_id?: string | null;
+          membership_id?: string | null;
+          staff_id?: string | null;
+          staff_name?: string;
+          total_due_lkr?: number;
+          total_tendered_lkr?: number;
+          change_returned_lkr?: number;
+          status?: PosReceiptStatus;
+          items_breakdown?: Json;
+          notes?: string | null;
+          created_at?: string;
+        };
+      };
+      pos_payment_entries: {
+        Row: {
+          id: string;
+          receipt_id: string;
+          payment_method: PosPaymentMethod;
+          amount_lkr: number;
+          reference_note: string | null;
+          verification_status: VerificationStatus;
+          verified_by: string | null;
+          verified_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          receipt_id: string;
+          payment_method: PosPaymentMethod;
+          amount_lkr: number;
+          reference_note?: string | null;
+          verification_status?: VerificationStatus;
+          verified_by?: string | null;
+          verified_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          receipt_id?: string;
+          payment_method?: PosPaymentMethod;
+          amount_lkr?: number;
+          reference_note?: string | null;
+          verification_status?: VerificationStatus;
+          verified_by?: string | null;
+          verified_at?: string | null;
+          created_at?: string;
+        };
+      };
+      refund_records: {
+        Row: {
+          id: string;
+          receipt_id: string | null;
+          booking_id: string | null;
+          refund_number: string;
+          amount_lkr: number;
+          reason: string;
+          refund_method: RefundMethod;
+          status: RefundStatus;
+          requested_by: string | null;
+          approved_by: string | null;
+          processed_by: string | null;
+          processed_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          receipt_id?: string | null;
+          booking_id?: string | null;
+          refund_number: string;
+          amount_lkr: number;
+          reason: string;
+          refund_method: RefundMethod;
+          status?: RefundStatus;
+          requested_by?: string | null;
+          approved_by?: string | null;
+          processed_by?: string | null;
+          processed_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          receipt_id?: string | null;
+          booking_id?: string | null;
+          refund_number?: string;
+          amount_lkr?: number;
+          reason?: string;
+          refund_method?: RefundMethod;
+          status?: RefundStatus;
+          requested_by?: string | null;
+          approved_by?: string | null;
+          processed_by?: string | null;
+          processed_at?: string | null;
           created_at?: string;
         };
       };

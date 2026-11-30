@@ -330,3 +330,25 @@
   - Built Route Handler `POST /api/booking/member-calculate`.
   - Added unit test suite `tests/membership-ledger.test.ts` (12 passing tests). Full test suite: 152/152 tests across 18 test files.
 - **Consequences:** Completes all requirements for Task 19, establishing double-spend protected credit management. Unblocks Task 20 (Offline Payments, Deposits, POS and Refund Records).
+
+## ADR 021 — Offline Payments, Multi-Tender POS, Cash Drawer Reconciliation, and Refund Audit Trail (Task 20)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 20 requires in-salon payment handling for bookings and memberships with deposit tracking, split tenders, and refund safety. Critical requirements:
+  1. Multi-tender support: cash, card POS terminal, LANKAQR, and bank transfer must be supported with split payment capability on a single receipt.
+  2. Overpayment and change safety: cash tender calculates exact change; electronic tenders cannot exceed amount due without explicit manager override.
+  3. LANKAQR and Bank Transfer verification: remote slips or transfers require staff review and confirmation of actual bank settlement; screenshot alone is not automatic proof.
+  4. Refund guardrails: refunds require mandatory explanatory reasons, actor attribution, and can never exceed the remaining paid balance on a receipt. Automated gateway refunds are blocked unless explicitly configured.
+  5. Daily drawer reconciliation: reporting must group strictly by payment settlement timestamp in `Asia/Colombo` rather than booking appointment date, reconciling expected cash in drawer and method totals.
+- **Decision:**
+  - Added migration `20261130000006_pos_and_refunds_schema.sql` creating `pos_receipts`, `pos_payment_entries`, and `refund_records` with RLS.
+  - Implemented domain services in `server/payments/pos.ts`:
+    - `getBookingPaymentBalance`: tracks total price, 1,500 LKR standard deposit requirement, and outstanding balance across payment states.
+    - `processPosCheckout`: executes POS checkout with split tender support, duplicate reference guards, cash change calculation, and membership auto-activation.
+    - `verifyTransferPayment`: manager action to audit and settle pending transfers.
+    - `createRefundRecord`: records and processes refunds with balance safety and receipt state updates.
+    - `getDailyPaymentReport`: daily reconciliation in `Asia/Colombo` timezone.
+  - Built Route Handlers: `POST /api/admin/pos/checkout`, `GET /api/admin/pos/balance`, `POST /api/admin/pos/verify-transfer`, `POST /api/admin/pos/refund`, `GET /api/admin/pos/daily-report`.
+  - Built administrative UI: `components/admin/pos-receipt-modal.tsx`, `components/admin/pos-checkout.tsx`, and `app/[locale]/admin/pos/page.tsx`.
+  - Added unit test suite `tests/pos-payments.test.ts` (15 passing tests). Full test suite: 167/167 tests across 19 test files.
+- **Consequences:** Completes all requirements for Task 20. Completes Milestone Gate D (Membership and payments work safely). Unblocks Task 21 (Walk-In QR Queue and Reception Workflow).

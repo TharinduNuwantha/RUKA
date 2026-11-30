@@ -73,9 +73,16 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
     requiredRole: "staff",
   },
   {
+    href: "/admin/pos",
+    labelEn: "POS & Register",
+    labelSi: "මුදල් ලේඛනය (POS)",
+    icon: "🧾",
+    requiredRole: "staff",
+  },
+  {
     href: "/admin/payments",
-    labelEn: "Payments & POS",
-    labelSi: "ගෙවීම් සහ POS",
+    labelEn: "Payments & Reconciliation",
+    labelSi: "ගෙවීම් සහ සමථකරණය",
     icon: "💰",
     requiredRole: "manager",
   },
