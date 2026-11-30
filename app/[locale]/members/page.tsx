@@ -14,6 +14,11 @@ export async function generateMetadata({
       locale === "si"
         ? "ඔබගේ ඩිජිටල් සාමාජික කාඩ්පත, ඉතිරි සේවා වාර සහ වරප්‍රසාද පරීක්ෂා කරන්න."
         : "View your digital membership card, remaining credit balances, and booking privileges.",
+    robots: {
+      index: false,
+      follow: false,
+      nocache: true,
+    },
   };
 }
 

@@ -32,13 +32,13 @@ function PaymentReturnContent({
   const orderId = searchParams.get("order_id");
 
   const [intent, setIntent] = React.useState<IntentStatus | null>(null);
-  const [loading, setLoading] = React.useState(true);
-  const [error, setError] = React.useState<string | null>(null);
+  const [loading, setLoading] = React.useState(Boolean(orderId));
+  const [error, setError] = React.useState<string | null>(
+    orderId ? null : "No order reference provided in return URL."
+  );
 
   React.useEffect(() => {
     if (!orderId) {
-      setError("No order reference provided in return URL.");
-      setLoading(false);
       return;
     }
 

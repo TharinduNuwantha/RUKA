@@ -17,15 +17,16 @@ export async function GET(request: Request) {
 
     const balance = await getBookingPaymentBalance(bookingId);
     return NextResponse.json({ success: true, balance });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to retrieve booking payment balance.";
     const status =
-      error.message?.includes("forbidden") || error.message?.includes("unauthorized")
+      message.includes("forbidden") || message.includes("unauthorized")
         ? 403
         : 400;
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Failed to retrieve booking payment balance.",
+        error: message,
       },
       { status }
     );

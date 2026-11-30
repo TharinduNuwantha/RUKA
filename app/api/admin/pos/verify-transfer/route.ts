@@ -29,15 +29,16 @@ export async function POST(request: Request) {
       success: true,
       entry: updatedEntry,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to verify transfer payment.";
     const status =
-      error.message?.includes("forbidden") || error.message?.includes("unauthorized")
+      message.includes("forbidden") || message.includes("unauthorized")
         ? 403
         : 400;
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Failed to verify transfer payment.",
+        error: message,
       },
       { status }
     );

@@ -413,3 +413,23 @@
   - Added unit test suite `tests/visuals-motion.test.ts` (3 passing tests).
   - Full test suite passed (24/24 test files, 189/189 tests), `tsc --noEmit` (0 errors), ESLint (0 errors/warnings), and production build (`next build` compiling 99 routes) all passed.
 - **Next Task:** Task 26 (SEO, Local Discovery and Privacy-Aware Analytics).
+
+## 2026-11-30 — Task 26: SEO, Local Discovery and Privacy-Aware Analytics
+- **Stage:** Stage 6 — Growth
+- **Status:** DONE
+- **Summary:**
+  - Established `lib/seo/config.ts` as the single source of truth for verified salon business facts (No. 42, Horton Place, Colombo 07, `+94 11 234 5678`, coordinates 6.9147, 79.8731, Tue–Sun 09:00–20:00, closed Mondays, whole LKR currency, `LKR 600 - LKR 6000`).
+  - Implemented `lib/seo/schema.ts` generating valid Schema.org `Barbershop`, `HealthAndBeautyBusiness`, `BreadcrumbList`, and `Service` JSON-LD schemas.
+  - Built dynamic `app/sitemap.ts` generating canonical localized routes (`/en/*`, `/si/*`) and individual service landing pages while strictly omitting private portals (`/admin/*`, `/members/*`, `/payment/*`, `/api/*`).
+  - Configured `app/robots.ts` disallowing private administrative, member, and payment paths.
+  - Implemented individual service landing pages (`app/[locale]/services/[slug]/page.tsx`) with authentic editorial descriptions, LKR pricing, buffer times, breadcrumbs, and JSON-LD structured data.
+  - Added strict `robots: { index: false, follow: false, nocache: true }` metadata to private areas: `app/[locale]/admin/layout.tsx`, `app/[locale]/members/page.tsx`, `app/[locale]/payment/layout.tsx`, and `app/[locale]/login/page.tsx`.
+  - Implemented zero-PII privacy telemetry in `server/analytics/privacy.ts` and `app/api/analytics/event/route.ts`:
+    - Daily rotating SHA-256 session hash (zero raw IP persistence).
+    - Query parameter stripping on tracked paths.
+    - Deep validation rejecting payloads with names, phone numbers, emails, notes, tokens, or membership identifiers (`PII_REJECTED`).
+    - Explicit `DNT: 1` and `Sec-GPC: 1` honoring (`DNT_HONORED`).
+  - Built client components: `components/analytics/privacy-tracker.tsx` and `components/analytics/cookie-consent.tsx`.
+  - Authored Google Search Console and Google Business Profile operations guide in `docs/seo_and_analytics_guide.md`.
+  - Added unit test suite `tests/seo-analytics.test.ts` (12 passing tests). Total test suite: 201/201 tests across 25 suites.
+- **Next Task:** Task 27 (Integrated QA, Security, Accessibility and Performance Hardening).

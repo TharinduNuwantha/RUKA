@@ -11,6 +11,11 @@ export async function generateMetadata({
   return {
     title: locale === "si" ? "ඇතුල් වන්න | රුකා බාබර්" : "Sign In | RUKA BARBER",
     description: "Authorized staff and member access for RUKA BARBER platform.",
+    robots: {
+      index: false,
+      follow: false,
+      nocache: true,
+    },
   };
 }
 

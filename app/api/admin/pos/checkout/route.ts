@@ -18,15 +18,16 @@ export async function POST(request: Request) {
       receipt: result.receipt,
       entries: result.entries,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to process POS checkout.";
     const status =
-      error.message?.includes("forbidden") || error.message?.includes("unauthorized")
+      message.includes("forbidden") || message.includes("unauthorized")
         ? 403
         : 400;
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Failed to process POS checkout.",
+        error: message,
       },
       { status }
     );

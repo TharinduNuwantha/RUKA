@@ -14,15 +14,16 @@ export async function GET(request: Request) {
       success: true,
       report,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to generate daily POS report.";
     const status =
-      error.message?.includes("forbidden") || error.message?.includes("unauthorized")
+      message.includes("forbidden") || message.includes("unauthorized")
         ? 403
         : 400;
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Failed to generate daily POS report.",
+        error: message,
       },
       { status }
     );

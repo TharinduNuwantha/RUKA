@@ -26,15 +26,16 @@ export async function POST(request: Request) {
       success: true,
       refund: record,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to record refund.";
     const status =
-      error.message?.includes("forbidden") || error.message?.includes("unauthorized")
+      message.includes("forbidden") || message.includes("unauthorized")
         ? 403
         : 400;
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Failed to record refund.",
+        error: message,
       },
       { status }
     );

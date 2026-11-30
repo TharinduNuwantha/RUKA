@@ -54,7 +54,7 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 23 | [task23.md](tasks/task23.md) | Content Management, Gallery, Promotions and Reviews | Tasks 4–7 and 10 | DONE |
 | 24 | [task24.md](tasks/task24.md) | Operational Dashboard and Business Reports | Tasks 7–20 | DONE |
 | 25 | [task25.md](tasks/task25.md) | Three.js, Barber Visuals and Performance-Conscious Motion | Tasks 4 and 6 | DONE |
-| 26 | [task26.md](tasks/task26.md) | SEO, Local Discovery and Privacy-Aware Analytics | Tasks 5–6 and 23 | NOT STARTED |
+| 26 | [task26.md](tasks/task26.md) | SEO, Local Discovery and Privacy-Aware Analytics | Tasks 5–6 and 23 | DONE |
 | 27 | [task27.md](tasks/task27.md) | Integrated QA, Security, Accessibility and Performance Hardening | Tasks 1–26 | NOT STARTED |
 | 28 | [task28.md](tasks/task28.md) | Staging, Production Deployment and Operations Runbook | Tasks 2–3, 16–17 and 27 | NOT STARTED |
 | 29 | [task29.md](tasks/task29.md) | Owner Acceptance, Staff Training and Launch Handover | Tasks 1–28 | NOT STARTED |

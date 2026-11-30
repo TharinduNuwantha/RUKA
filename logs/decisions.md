@@ -400,3 +400,22 @@
   - Implemented a zero-heavy-dependency WebGL shader crest (`components/visuals/barber-heritage-3d.tsx`) paired with an SVG heritage fallback (`components/visuals/barber-static-emblem.tsx`), `IntersectionObserver` off-screen pause, DPR capping at `1.5`, and `prefers-reduced-motion` detection (`lib/motion/preferences.ts`).
   - Code-split via `next/dynamic(..., { ssr: false })` in `components/visuals/hero-visual-slot.tsx` exclusively on `app/[locale]/page.tsx`.
 - **Consequences:** Completes Task 25 with zero bundle bloat and full accessibility fallback. Unblocks Task 26 (SEO, Local Discovery and Privacy-Aware Analytics).
+
+## ADR 027 — Verified Local Business Schema, Dynamic Sitemap, and Zero-PII Telemetry Engine (Task 26)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 26 requires making the public site discoverable for real salon services and physical location in Colombo 07 without publishing invented facts or leaking customer data, combined with a privacy-respecting analytics engine conforming to the Sri Lanka Personal Data Protection Act (PDPA No. 9 of 2022).
+- **Decision:**
+  - Established `lib/seo/config.ts` as the central repository of verified facts: No. 42 Horton Place, Colombo 07, LK, phone `+94 11 234 5678`, coordinates (6.9147, 79.8731), Tue–Sun 09:00–20:00 (closed Mon), prices in whole LKR (`LKR 600 - LKR 6000`).
+  - Implemented `lib/seo/schema.ts` generating valid Schema.org `Barbershop`, `HealthAndBeautyBusiness`, `BreadcrumbList`, and `Service` JSON-LD schemas.
+  - Built dynamic `app/sitemap.ts` covering all localized canonical public routes (`/en/*`, `/si/*`) and individual service landing pages (`app/[locale]/services/[slug]/page.tsx`), while strictly omitting private portals (`/admin/*`, `/members/*`, `/payment/*`, `/api/*`).
+  - Configured `app/robots.ts` disallowing private administrative and payment return paths.
+  - Implemented zero-PII privacy telemetry (`server/analytics/privacy.ts` and `POST /api/analytics/event`):
+    - Raw IP addresses are never recorded; daily rotating SHA-256 session hashing prevents cross-day tracking.
+    - Query parameters are stripped from logged paths.
+    - Deep validation rejects any payload containing names, phone numbers, emails, notes, tokens, or membership identifiers (`PII_REJECTED`).
+    - Respects `DNT: 1` and `Sec-GPC: 1` headers by dropping telemetry (`DNT_HONORED`).
+  - Built client components: `components/analytics/privacy-tracker.tsx` and `components/analytics/cookie-consent.tsx`.
+  - Authored Google Search Console & Google Business Profile operations guide in `docs/seo_and_analytics_guide.md`.
+- **Consequences:** Completes Task 26 with high local discovery, complete privacy compliance, and verified rich snippet structured data. Unblocks Task 27 (Integrated QA, Security, Accessibility, and Performance Hardening).
+

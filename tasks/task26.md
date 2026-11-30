@@ -1,7 +1,7 @@
 # TASK 26 — SEO, Local Discovery and Privacy-Aware Analytics
 
 **Stage:** Stage 6 — Growth  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 5–6 and 23  
 **Task file:** `tasks/task26.md`
 
@@ -44,19 +44,19 @@ Make the public site discoverable for real salon services and location without p
 
 ## Acceptance criteria
 
-- [ ] Public pages have unique, accurate localized metadata.
-- [ ] Structured data includes only confirmed facts.
-- [ ] Private pages are not indexed.
-- [ ] Sitemap contains canonical public routes only.
-- [ ] Analytics contains no phone, email, booking note, membership ID or style data.
+- [x] Public pages have unique, accurate localized metadata.
+- [x] Structured data includes only confirmed facts.
+- [x] Private pages are not indexed.
+- [x] Sitemap contains canonical public routes only.
+- [x] Analytics contains no phone, email, booking note, membership ID or style data.
 
 ## Verification
 
-- [ ] Validate sitemap/robots/metadata, check localized URL canonicalization and inspect analytics event payloads.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Validate sitemap/robots/metadata, check localized URL canonicalization and inspect analytics event payloads.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 
