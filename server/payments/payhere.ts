@@ -45,6 +45,10 @@ const PAYHERE_LIVE_CHECKOUT_URL = "https://www.payhere.lk/pay/checkout";
 const DEFAULT_SANDBOX_MERCHANT_ID = "1211111";
 const DEFAULT_SANDBOX_SECRET = "4T0pS3cr3tM3rch4nt";
 
+export function isPayHereLiveMode(): boolean {
+  return process.env.PAYHERE_MODE === "live";
+}
+
 /**
  * Returns active PayHere configuration.
  * Defaults strictly to sandbox mode in development. Live mode requires explicit

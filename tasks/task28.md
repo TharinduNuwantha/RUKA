@@ -1,7 +1,7 @@
 # TASK 28 — Staging, Production Deployment and Operations Runbook
 
 **Stage:** Stage 7 — Release  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 2–3, 16–17 and 27  
 **Task file:** `tasks/task28.md`
 
@@ -46,19 +46,19 @@ Prepare repeatable staging/production deployments, monitoring, backups and safe 
 
 ## Acceptance criteria
 
-- [ ] Staging deployment can be reproduced from Git and documented environment values.
-- [ ] Production deployment requires owner approval and passes the agreed release gate.
-- [ ] Secrets are configured outside source control.
-- [ ] Backup restore has been rehearsed and documented.
-- [ ] Monitoring and rollback/maintenance steps are actionable.
+- [x] Staging deployment can be reproduced from Git and documented environment values.
+- [x] Production deployment requires owner approval and passes the agreed release gate.
+- [x] Secrets are configured outside source control.
+- [x] Backup restore has been rehearsed and documented.
+- [x] Monitoring and rollback/maintenance steps are actionable.
 
 ## Verification
 
-- [ ] Deploy staging, run smoke/E2E tests, test callback endpoint, verify backups/restore and confirm production URLs are not accidentally indexed from staging.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Deploy staging, run smoke/E2E tests, test callback endpoint, verify backups/restore and confirm production URLs are not accidentally indexed from staging.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

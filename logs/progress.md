@@ -446,3 +446,21 @@
   - Documented full system security and accessibility audit in `docs/qa_security_accessibility_report.md`.
   - Updated `logs/known_issues.md` with active risk register and deliberate GO decisions for production deployment.
 - **Next Task:** Task 28 (Staging, Production Deployment and Operations Runbook).
+
+## 2026-11-30 — Task 28: Staging, Production Deployment and Operations Runbook
+- **Stage:** Stage 7 — Release
+- **Status:** DONE
+- **Summary:**
+  - Enhanced `/api/health` (`app/api/health/route.ts`) providing operational observability (database connectivity status, storage operational check, PayHere mode: sandbox vs live, uptime, version `0.1.0`, timezone `Asia/Colombo`, and currency `LKR`) with zero secret leakage.
+  - Implemented environment deployment validation tool in `server/ops/verification.ts` (`validateEnvironmentConfiguration`, `isMaintenanceModeActive`):
+    - Validates required configuration parameters for local, staging, and production.
+    - Strictly blocks production releases if default sandbox credentials (`4T0pS3cr3tM3rch4nt` / `1211111`) are reused or if HTTPS is not enforced.
+    - Provides emergency maintenance mode toggle (`MAINTENANCE_MODE="true"`).
+  - Authored comprehensive Production Runbook in `docs/production_runbook.md` detailing:
+    - Environment variables matrix for staging and production.
+    - Sequential database migration guide (migrations 1 through 9).
+    - Backup and disaster recovery rehearsal SOP (automated daily Supabase snapshots and logical dump/restore rehearsal).
+    - PayHere live merchant activation protocol (domain whitelisting, callback URL verification, owner approval).
+    - Secret rotation SOP and incident response tiers (P1/P2/P3).
+  - Added operational test suite `tests/production-ops.test.ts` (6 passing tests). Total test suite: 213/213 tests across 27 suites.
+- **Next Task:** Task 29 (Owner Acceptance, Staff Training and Launch Handover).

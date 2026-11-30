@@ -430,4 +430,24 @@
   - Documented full QA, security, accessibility, and performance audit in `docs/qa_security_accessibility_report.md` and recorded remaining low-severity non-blocking caveats in `logs/known_issues.md`.
 - **Consequences:** Completes Task 27 cleanly with zero critical/high security or concurrency defects. Unblocks Task 28 (Staging, Production Deployment and Operations Runbook).
 
+## ADR 029 — Production Operations Runbook, Subsystem Healthchecks, and Pre-Release Deployment Gates (Task 28)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 28 requires establishing repeatable staging and production deployment configurations, monitoring, automated backups, operational runbooks, and pre-release gates without leaking credentials or deploying unfinished work to production.
+- **Decision:**
+  - Enhanced `/api/health` (`app/api/health/route.ts`) to report operational metrics (database status, storage health, PayHere mode: sandbox vs live, uptime, version 0.1.0, timezone `Asia/Colombo`, and currency `LKR`) with zero secret leakage.
+  - Implemented environment validation tool in `server/ops/verification.ts` (`validateEnvironmentConfiguration`, `isMaintenanceModeActive`):
+    - Requires all primary environment variables.
+    - Strictly blocks production deployment if default sandbox credentials (`4T0pS3cr3tM3rch4nt` / `1211111`) are reused or if HTTPS is not enforced.
+    - Provides maintenance mode toggle for graceful upgrade windows.
+  - Authored comprehensive Production Runbook in `docs/production_runbook.md` covering:
+    - Environment variables matrix for local, staging, and production.
+    - Strict chronological migration application sequence (migrations 1 through 9).
+    - Database backup (automated daily Supabase snapshots) and logical backup/restore rehearsal SOP.
+    - PayHere live merchant activation protocol (domain whitelisting, callback URL verification, owner approval).
+    - Secret rotation SOP and incident response tiers (P1/P2/P3).
+  - Added operational test suite `tests/production-ops.test.ts` (4 passing tests).
+- **Consequences:** Completes Task 28 with verified operational readiness, zero secret leakage, and actionable runbooks. Unblocks Task 29 (Owner Acceptance, Staff Training and Launch Handover).
+
+
 
