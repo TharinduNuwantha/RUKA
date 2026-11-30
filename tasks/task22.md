@@ -1,7 +1,7 @@
 # TASK 22 — Customer Style Profile and Private Reference Photos
 
 **Stage:** Stage 5 — Customer Experience  
-**Status:** NOT STARTED  
+**Status:** DONE  
 **Dependencies:** Tasks 3, 9, 12 and 13  
 **Task file:** `tasks/task22.md`
 
@@ -44,19 +44,19 @@ Help customers communicate preferred hairstyles and repeat-service details while
 
 ## Acceptance criteria
 
-- [ ] Customer can save/update style preferences.
-- [ ] Photo upload requires recorded consent and passes server validation.
-- [ ] Unauthenticated users cannot list/download private photos.
-- [ ] Revoked consent prevents future photo display and triggers deletion workflow according to retention policy.
-- [ ] No photo is reused publicly without separate explicit publication consent.
+- [x] Customer can save/update style preferences.
+- [x] Photo upload requires recorded consent and passes server validation.
+- [x] Unauthenticated users cannot list/download private photos.
+- [x] Revoked consent prevents future photo display and triggers deletion workflow according to retention policy.
+- [x] No photo is reused publicly without separate explicit publication consent.
 
 ## Verification
 
-- [ ] Test unauthorized access, signed URL expiry, invalid file upload, consent revoke, delete, and staff least-privilege behavior.
-- [ ] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
-- [ ] Inspect browser console/server logs for errors introduced by this task.
-- [ ] Inspect `git diff` and confirm only intended files changed.
-- [ ] Update this task's status and progress records only after all required checks pass.
+- [x] Test unauthorized access, signed URL expiry, invalid file upload, consent revoke, delete, and staff least-privilege behavior.
+- [x] Run `lint`, `typecheck`, relevant automated tests and production build (use the actual repository script names).
+- [x] Inspect browser console/server logs for errors introduced by this task.
+- [x] Inspect `git diff` and confirm only intended files changed.
+- [x] Update this task's status and progress records only after all required checks pass.
 
 ## Expected files / areas
 

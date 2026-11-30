@@ -362,3 +362,13 @@
   - Implemented `server/queue/service.ts` enforcing server-side QR token verification, rate limiting, duplicate phone prevention, capacity limits, appointment overlap protection (`AppointmentPriorityConflictError`), and `null` wait estimate fallback ("Estimate unavailable") when eligible barbers are blocked.
   - Built public anonymized queue board (`app/[locale]/queue/page.tsx`) and reception control board (`app/[locale]/admin/queue/page.tsx`) with audit event logging.
 - **Consequences:** Completes Task 21 cleanly and safely. Unblocks Task 22 (Customer Style Profile and Private Reference Photos).
+
+## ADR 023 — Customer Style Profiles, Private Reference Photos, and Consent-Gated Signed URLs (Task 22)
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Task 22 requires storing repeat haircut/beard preferences and optional customer reference photos while ensuring strict privacy, notes separation, consent enforcement, and short-lived authorized access.
+- **Decision:**
+  - Added migration `20261130000008_style_profiles_schema.sql` (`customer_style_profiles`, `customer_reference_photos`, `photo_access_logs`).
+  - Implemented `server/customers/style-profile.ts` enforcing `internal_staff_notes` isolation from customer views, mandatory photo consent, MIME/size validation, HMAC-signed short-lived photo URLs, immediate deactivation on consent revocation, and access audit logging.
+  - Built admin style profile management UI at `app/[locale]/admin/customers/page.tsx` and APIs under `/api/admin/customers/[id]/...` and `/api/customers/photos/signed-url`.
+- **Consequences:** Completes Task 22 with zero public exposure of private customer photos. Unblocks Task 23 (Content Management, Gallery, Promotions and Reviews).

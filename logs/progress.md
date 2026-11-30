@@ -354,3 +354,20 @@
   - Added unit test suite `tests/walkin-queue.test.ts` (6 passing tests).
   - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 86 routes) all passed.
 - **Next Task:** Task 22 (Customer Style Profile and Private Reference Photos).
+
+## 2026-11-30 — Task 22: Customer Style Profile and Private Reference Photos
+- **Stage:** Stage 5 — Customer Experience
+- **Status:** DONE
+- **Summary:**
+  - Authored database migration `supabase/migrations/20261130000008_style_profiles_schema.sql` creating `customer_style_profiles`, `customer_reference_photos`, and `photo_access_logs` with strict RLS policies.
+  - Implemented privacy-enforced Style Profile service in `server/customers/style-profile.ts`:
+    - Separates customer-visible preferences (`haircut_name`, `fade_type`, `guard_number`, `top_length`, `beard_style`, `products_used`, `quiet_appointment`, `customer_notes`) from internal operational `internal_staff_notes`.
+    - Enforces explicit recorded consent (`ConsentRequiredError`) before any reference photo upload; revoking consent immediately deactivates all active photos and logs `"revoked"` events.
+    - Validates MIME type (`image/jpeg`, `image/png`, `image/webp`), file extension, and 5 MB max file size (`InvalidPhotoFileError`).
+    - Generates short-lived HMAC-signed URLs (`getSignedPhotoUrl`, `verifySignedPhotoToken`) rejecting unauthenticated or unauthorized access (`UnauthorizedPhotoAccessError`) and expired tokens.
+    - Provides least-privilege `getBarberAppointmentStyleView` for barbers and logs every sensitive photo access in `photo_access_logs`.
+  - Built Route Handlers: `GET/PUT /api/admin/customers/[id]/style-profile`, `POST/DELETE /api/admin/customers/[id]/photos`, `GET /api/customers/photos/signed-url`.
+  - Built Admin Customer Style Manager UI (`app/[locale]/admin/customers/page.tsx`, `components/admin/customer-style-manager.tsx`).
+  - Added unit test suite `tests/style-profile.test.ts` (5 passing tests).
+  - Typecheck (`tsc --noEmit`), ESLint, and production build (`next build` compiling 89 routes) all passed.
+- **Next Task:** Task 23 (Content Management, Gallery, Promotions and Reviews).

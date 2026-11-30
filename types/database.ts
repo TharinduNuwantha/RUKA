@@ -56,6 +56,7 @@ export type VerificationStatus = "pending_verification" | "verified" | "rejected
 export type RefundStatus = "requested" | "approved" | "processed" | "rejected";
 export type RefundMethod = "cash" | "card_reversal" | "bank_transfer" | "store_credit";
 export type QueueEntryStatus = "waiting" | "called" | "serving" | "completed" | "cancelled" | "no_show";
+export type PhotoAccessAction = "upload" | "signed_url_issued" | "revoked" | "deleted";
 
 export type Customer = Database["public"]["Tables"]["customers"]["Row"];
 export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
@@ -84,6 +85,9 @@ export type RefundRecord = Database["public"]["Tables"]["refund_records"]["Row"]
 export type QueueConfig = Database["public"]["Tables"]["queue_config"]["Row"];
 export type WalkinQueueEntry = Database["public"]["Tables"]["walkin_queue_entries"]["Row"];
 export type WalkinQueueEvent = Database["public"]["Tables"]["walkin_queue_events"]["Row"];
+export type CustomerStyleProfile = Database["public"]["Tables"]["customer_style_profiles"]["Row"];
+export type CustomerReferencePhoto = Database["public"]["Tables"]["customer_reference_photos"]["Row"];
+export type PhotoAccessLog = Database["public"]["Tables"]["photo_access_logs"]["Row"];
 
 export interface Database {
   public: {
@@ -1244,6 +1248,123 @@ export interface Database {
           actor_id?: string | null;
           actor_name?: string | null;
           reason?: string | null;
+          created_at?: string;
+        };
+      };
+      customer_style_profiles: {
+        Row: {
+          id: string;
+          customer_id: string;
+          haircut_name: string | null;
+          fade_type: string | null;
+          guard_number: string | null;
+          top_length: string | null;
+          beard_style: string | null;
+          preferred_staff_id: string | null;
+          products_used: string | null;
+          quiet_appointment: boolean;
+          customer_notes: string | null;
+          internal_staff_notes: string | null;
+          photo_consent_granted: boolean;
+          photo_consent_updated_at: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          customer_id: string;
+          haircut_name?: string | null;
+          fade_type?: string | null;
+          guard_number?: string | null;
+          top_length?: string | null;
+          beard_style?: string | null;
+          preferred_staff_id?: string | null;
+          products_used?: string | null;
+          quiet_appointment?: boolean;
+          customer_notes?: string | null;
+          internal_staff_notes?: string | null;
+          photo_consent_granted?: boolean;
+          photo_consent_updated_at?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          customer_id?: string;
+          haircut_name?: string | null;
+          fade_type?: string | null;
+          guard_number?: string | null;
+          top_length?: string | null;
+          beard_style?: string | null;
+          preferred_staff_id?: string | null;
+          products_used?: string | null;
+          quiet_appointment?: boolean;
+          customer_notes?: string | null;
+          internal_staff_notes?: string | null;
+          photo_consent_granted?: boolean;
+          photo_consent_updated_at?: string | null;
+          updated_at?: string;
+        };
+      };
+      customer_reference_photos: {
+        Row: {
+          id: string;
+          customer_id: string;
+          storage_path: string;
+          mime_type: "image/jpeg" | "image/png" | "image/webp";
+          file_size_bytes: number;
+          is_active: boolean;
+          consent_recorded_at: string;
+          revoked_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          customer_id: string;
+          storage_path: string;
+          mime_type: "image/jpeg" | "image/png" | "image/webp";
+          file_size_bytes: number;
+          is_active?: boolean;
+          consent_recorded_at: string;
+          revoked_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          customer_id?: string;
+          storage_path?: string;
+          mime_type?: "image/jpeg" | "image/png" | "image/webp";
+          file_size_bytes?: number;
+          is_active?: boolean;
+          consent_recorded_at?: string;
+          revoked_at?: string | null;
+          created_at?: string;
+        };
+      };
+      photo_access_logs: {
+        Row: {
+          id: string;
+          photo_id: string;
+          customer_id: string;
+          actor_id: string | null;
+          actor_role: string;
+          action: PhotoAccessAction;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          photo_id: string;
+          customer_id: string;
+          actor_id?: string | null;
+          actor_role: string;
+          action: PhotoAccessAction;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          photo_id?: string;
+          customer_id?: string;
+          actor_id?: string | null;
+          actor_role?: string;
+          action?: PhotoAccessAction;
           created_at?: string;
         };
       };
