@@ -7,6 +7,7 @@ import { CookieConsent } from "@/components/analytics/cookie-consent";
 import { generateBarbershopSchema } from "@/lib/seo/schema";
 import { BASELINE_SERVICES } from "@/server/catalog/service";
 import { SALON_SEO_CONFIG } from "@/lib/seo/config";
+import { getBusinessHours } from "@/server/staff/service";
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -53,7 +54,10 @@ export default async function LocaleLayout({
   }
 
   const typedLocale = locale as SupportedLocale;
-  const barbershopSchema = generateBarbershopSchema(typedLocale, BASELINE_SERVICES);
+  const [barbershopSchema, businessHours] = await Promise.all([
+    Promise.resolve(generateBarbershopSchema(typedLocale, BASELINE_SERVICES)),
+    getBusinessHours(),
+  ]);
 
   return (
     <div lang={locale} className="flex min-h-screen flex-col bg-[var(--background)]">
@@ -75,7 +79,7 @@ export default async function LocaleLayout({
       <main id="main-content" className="flex-1">
         {children}
       </main>
-      <PublicFooter locale={typedLocale} />
+      <PublicFooter locale={typedLocale} businessHours={businessHours} />
 
       {/* Zero-PII Telemetry & Consent Banner */}
       <PrivacyTracker locale={typedLocale} />

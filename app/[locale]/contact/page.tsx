@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import type { SupportedLocale } from "@/lib/constants";
+import { SALON_SEO_CONFIG } from "@/lib/seo/config";
+import { getBusinessHours } from "@/server/staff/service";
+import { formatBusinessHoursSummary, buildSalonWhatsAppUrl } from "@/lib/business-hours";
 import { Card, CardHeader, CardTitle, CardDescription, Button } from "@/components/ui";
 
 export async function generateMetadata({
@@ -20,6 +23,13 @@ export async function generateMetadata({
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: SupportedLocale };
   const isSi = locale === "si";
+  const businessHours = await getBusinessHours();
+  const formattedHours = formatBusinessHoursSummary(businessHours, locale);
+
+  const whatsappUrl = buildSalonWhatsAppUrl(
+    SALON_SEO_CONFIG.contact.whatsapp,
+    "Hello RUKA BARBER, I would like to inquire about an appointment."
+  );
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
@@ -45,11 +55,11 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </CardHeader>
           <div className="space-y-3 text-xs sm:text-sm text-[var(--text-muted)]">
             <p className="text-[var(--text-primary)] font-medium">
-              RUKA BARBER Flagship
+              {SALON_SEO_CONFIG.name} Flagship
               <br />
-              No. 42, Horton Place, Colombo 07
+              {SALON_SEO_CONFIG.location.streetAddress}, {SALON_SEO_CONFIG.location.addressLocality}
               <br />
-              Western Province, Sri Lanka
+              {SALON_SEO_CONFIG.location.addressRegion}, Sri Lanka
             </p>
             <p className="text-xs">
               {isSi
@@ -72,7 +82,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 {isSi ? "දුරකථන ඇමතුම්:" : "Telephone Reception:"}
               </span>
               <span className="text-[var(--text-primary)] font-semibold text-base">
-                +94 11 234 5678
+                {SALON_SEO_CONFIG.contact.telephone}
               </span>
             </div>
             <div>
@@ -80,12 +90,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 {isSi ? "වට්ස්ඇප් විමසීම්:" : "WhatsApp Concierge:"}
               </span>
               <span className="text-[var(--text-primary)] font-semibold text-base">
-                +94 77 123 4567
+                {SALON_SEO_CONFIG.contact.whatsapp}
               </span>
             </div>
             <div className="pt-2">
               <a
-                href="https://wa.me/94771234567?text=Hello%20RUKA%20BARBER%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment."
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -99,34 +109,22 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       </div>
 
       <div className="mt-8 rounded-sm border border-[var(--border)] bg-[var(--surface)] p-6">
-        <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-2">
+        <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-3">
           {isSi ? "සැලෝන් මෙහෙයුම් වේලාවන්" : "Salon Operating Hours"}
         </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-[var(--text-muted)]">
-          <div>
-            <span className="block font-medium text-[var(--text-primary)]">
-              {isSi ? "අඟහරුවාදා - සිකුරාදා" : "Tuesday – Friday"}
-            </span>
-            <span>09:00 – 20:00</span>
-          </div>
-          <div>
-            <span className="block font-medium text-[var(--text-primary)]">
-              {isSi ? "සෙනසුරාදා" : "Saturday"}
-            </span>
-            <span>09:00 – 20:00</span>
-          </div>
-          <div>
-            <span className="block font-medium text-[var(--text-primary)]">
-              {isSi ? "ඉරිදා" : "Sunday"}
-            </span>
-            <span>09:00 – 20:00</span>
-          </div>
-          <div>
-            <span className="block font-medium text-[var(--accent)]">
-              {isSi ? "සඳුදා" : "Monday"}
-            </span>
-            <span className="text-[var(--accent)]">{isSi ? "වසා ඇත" : "Closed"}</span>
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[var(--text-muted)]">
+          {formattedHours.map((group) => (
+            <div key={group.label} className="flex justify-between sm:block border-b sm:border-b-0 border-[var(--border)] pb-2 sm:pb-0">
+              <span
+                className={`block font-medium ${
+                  group.isClosed ? "text-[var(--accent)]" : "text-[var(--text-primary)]"
+                }`}
+              >
+                {group.label}
+              </span>
+              <span className={group.isClosed ? "text-[var(--accent)]" : ""}>{group.timeText}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

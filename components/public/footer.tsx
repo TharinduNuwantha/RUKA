@@ -1,13 +1,21 @@
 import Link from "next/link";
 import { type SupportedLocale } from "@/lib/constants";
 import { getDictionary } from "@/lib/i18n/dictionary";
+import { SALON_SEO_CONFIG } from "@/lib/seo/config";
+import { formatBusinessHoursSummary, buildSalonWhatsAppUrl, type BusinessHourLike } from "@/lib/business-hours";
 
 interface PublicFooterProps {
   locale: SupportedLocale;
+  businessHours?: BusinessHourLike[];
 }
 
-export function PublicFooter({ locale }: PublicFooterProps) {
+export function PublicFooter({ locale, businessHours = [] }: PublicFooterProps) {
   const { t } = getDictionary(locale);
+  const hoursGroups = formatBusinessHoursSummary(businessHours, locale, { compact: true });
+  const whatsappUrl = buildSalonWhatsAppUrl(
+    SALON_SEO_CONFIG.contact.whatsapp,
+    "Hello RUKA BARBER, I would like to inquire about services."
+  );
 
   return (
     <footer className="w-full border-t border-[var(--border)] bg-[#141210] pt-12 pb-8">
@@ -22,7 +30,9 @@ export function PublicFooter({ locale }: PublicFooterProps) {
               {t("common", "tagline")}. Authentic Sri Lankan grooming experience crafted for the
               modern gentleman.
             </p>
-            <p className="text-xs text-[var(--accent)] font-medium">Colombo 07, Sri Lanka</p>
+            <p className="text-xs text-[var(--accent)] font-medium">
+              {SALON_SEO_CONFIG.location.streetAddress}, {SALON_SEO_CONFIG.location.addressLocality}
+            </p>
           </div>
 
           {/* Quick Links */}
@@ -54,24 +64,21 @@ export function PublicFooter({ locale }: PublicFooterProps) {
             </ul>
           </div>
 
-          {/* Operating Hours Placeholder */}
+          {/* Operating Hours (Authoritative) */}
           <div className="space-y-2">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               {locale === "si" ? "වේලාවන්" : "Opening Hours"}
             </h4>
             <ul className="space-y-1 text-xs text-[var(--text-muted)]">
-              <li className="flex justify-between">
-                <span>{locale === "si" ? "අඟහරුවාදා - සිකුරාදා" : "Tue – Fri"}</span>
-                <span>09:00 – 20:00</span>
-              </li>
-              <li className="flex justify-between">
-                <span>{locale === "si" ? "සෙනසුරාදා - ඉරිදා" : "Sat – Sun"}</span>
-                <span>09:00 – 20:00</span>
-              </li>
-              <li className="flex justify-between text-[var(--accent)]">
-                <span>{locale === "si" ? "සඳුදා" : "Monday"}</span>
-                <span>{locale === "si" ? "වසා ඇත" : "Closed"}</span>
-              </li>
+              {hoursGroups.map((group) => (
+                <li
+                  key={group.label}
+                  className={`flex justify-between ${group.isClosed ? "text-[var(--accent)]" : ""}`}
+                >
+                  <span>{group.label}</span>
+                  <span>{group.timeText}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -80,11 +87,15 @@ export function PublicFooter({ locale }: PublicFooterProps) {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               {locale === "si" ? "සම්බන්ධ වන්න" : "Contact & Location"}
             </h4>
-            <p className="text-xs text-[var(--text-muted)]">Phone: +94 11 234 5678 (Salon Line)</p>
-            <p className="text-xs text-[var(--text-muted)]">WhatsApp: +94 77 123 4567</p>
+            <p className="text-xs text-[var(--text-muted)]">
+              Phone: {SALON_SEO_CONFIG.contact.telephone} (Salon Line)
+            </p>
+            <p className="text-xs text-[var(--text-muted)]">
+              WhatsApp: {SALON_SEO_CONFIG.contact.whatsapp}
+            </p>
             <div className="pt-2">
               <a
-                href="https://wa.me/94771234567?text=Hello%20RUKA%20BARBER%2C%20I%20would%20like%20to%20inquire%20about%20services."
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center text-xs text-[var(--accent)] hover:underline"

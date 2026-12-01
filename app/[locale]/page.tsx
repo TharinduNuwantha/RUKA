@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { formatLKR, formatDateTime } from "@/lib/formatters";
+import { formatLKR, formatDuration } from "@/lib/formatters";
 import type { SupportedLocale } from "@/lib/constants";
+import { SALON_SEO_CONFIG } from "@/lib/seo/config";
+import { formatBusinessHoursSummary } from "@/lib/business-hours";
+import { getPublicCatalog } from "@/server/catalog/service";
+import { getBusinessHours } from "@/server/staff/service";
 import {
   Button,
-  LanguageSwitcher,
   Card,
   CardHeader,
   CardTitle,
@@ -27,8 +30,8 @@ export async function generateMetadata({
       ? "රුකා බාබර් | නවීන කොණ්ඩ කැපීම සහ රැවුල සත්කාරය - කොළඹ"
       : "RUKA BARBER | Premium Heritage Grooming - Colombo, Sri Lanka",
     description: isSinhala
-      ? "කොළඹ පිහිටි ප්‍රමුඛ පෙළේ ශ්‍රී ලාංකේය පිරිමි රූපලාවන්‍යාගාරය. නිරවද්‍ය කොණ්ඩ කැපීම්, රැවුල හැඩගැන්වීම සහ සාම්ප්‍රදායික තෙල් සත්කාර."
-      : "Premium Sri Lankan men's grooming brand and barbershop in Colombo. Precision cuts, bespoke beard grooming, and traditional herbal treatments.",
+      ? SALON_SEO_CONFIG.description_si
+      : SALON_SEO_CONFIG.description_en,
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -45,46 +48,42 @@ export default async function LocalizedHomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = (await params) as { locale: SupportedLocale };
+  const isSi = locale === "si";
   const { t } = getDictionary(locale);
 
-  const sampleDate = "2026-11-29T10:00:00.000Z";
+  const [{ services }, businessHours] = await Promise.all([
+    getPublicCatalog(),
+    getBusinessHours(),
+  ]);
+
+  const featuredServices = services.filter((s) => s.is_active).slice(0, 4);
+  const formattedHours = formatBusinessHoursSummary(businessHours, locale);
 
   return (
-    <main className="min-h-screen px-4 py-8 max-w-5xl mx-auto flex flex-col justify-between">
-      {/* Top Bar with Locale Switcher & Brand */}
-      <header className="flex items-center justify-between border-b border-[var(--border)] pb-4">
-        <div>
-          <span className="text-[10px] tracking-[0.25em] uppercase text-[var(--accent)] font-semibold">
-            {t("common", "location")}
-          </span>
-          <h2 className="text-xl font-heading font-semibold text-[var(--text-primary)]">
-            {t("common", "brandName")}
-          </h2>
-        </div>
-        <LanguageSwitcher currentLocale={locale} />
-      </header>
-
-      {/* Hero Section */}
-      <section className="py-16 text-center">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 flex flex-col gap-12">
+      {/* Editorial Hero Section */}
+      <section className="py-10 sm:py-16 text-center">
         <HeroVisualSlot />
         <MotionReveal>
-          <p className="text-xs uppercase tracking-[0.3em] text-[var(--text-muted)]">
+          <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)] font-semibold">
             {t("common", "tagline")}
           </p>
           <h1 className="mt-4 text-4xl sm:text-5xl font-heading font-semibold text-[var(--text-primary)] leading-tight">
-            {locale === "si" ? "පිරිමි සත්කාරයේ නව මුහුණුවර" : "Crafted for the Modern Sri Lankan Gentleman"}
+            {isSi ? "පිරිමි සත්කාරයේ නව මුහුණුවර" : "Crafted for the Modern Sri Lankan Gentleman"}
           </h1>
           <p className="mt-4 max-w-xl mx-auto text-sm text-[var(--text-muted)] leading-relaxed">
-            {locale === "si"
+            {isSi
               ? "සාම්ප්‍රදායික සත්කාරය සහ නූතන නිරවද්‍ය කොණ්ඩ මෝස්තර එකට මුසු වූ කොළඹ ප්‍රමුඛතම බාබර් අත්දැකීම."
-              : "Editorial barbershop craftsmanship blending traditional hospitality with sharp contemporary hair design."}
+              : "Editorial barbershop craftsmanship blending traditional Sri Lankan hospitality with sharp contemporary hair design."}
           </p>
         </MotionReveal>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Button size="lg" variant="primary">
-            {t("common", "bookNow")}
-          </Button>
+          <Link href={`/${locale}/book`}>
+            <Button size="lg" variant="primary">
+              {t("common", "bookNow")}
+            </Button>
+          </Link>
           <Link href={`/${locale}/services`}>
             <Button size="lg" variant="outline">
               {t("common", "viewServices")}
@@ -93,77 +92,96 @@ export default async function LocalizedHomePage({
         </div>
       </section>
 
-      {/* Locale Formatting Showcase Cards */}
-      <section className="grid gap-4 md:grid-cols-2 my-8">
+      {/* Authoritative Signature Services & Flagship Details */}
+      <section className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>
-              {locale === "si" ? "මිල ගණන් නිරූපණය (LKR)" : "LKR Currency Formatting"}
+              {isSi ? "ප්‍රධාන සේවා මෙනුව" : "Signature Services"}
             </CardTitle>
             <CardDescription>
-              {locale === "si" ? "සම්පූර්ණ රුපියල් වලින් පමණි" : "Consistent whole-rupee formatting"}
+              {isSi
+                ? "පළපුරුදු ශිල්පීන් වෙතින් නිවැරදි මිල ගණන් යටතේ"
+                : "Transparent LKR pricing with personalized consultation"}
             </CardDescription>
           </CardHeader>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between border-b border-[var(--border)] py-1.5">
-              <span>{locale === "si" ? "ක්ලැසික් කොණ්ඩ කැපීම" : "Classic Haircut"}</span>
-              <span className="font-semibold text-[var(--accent)]">{formatLKR(1500, locale)}</span>
-            </div>
-            <div className="flex justify-between border-b border-[var(--border)] py-1.5">
-              <span>{locale === "si" ? "ස්කින් ෆේඩ්" : "Skin Fade"}</span>
-              <span className="font-semibold text-[var(--accent)]">{formatLKR(1800, locale)}</span>
-            </div>
-            <div className="flex justify-between py-1.5">
-              <span>{locale === "si" ? "රුකා රෙගියුලර් සාමාජිකත්වය" : "RUKA Regular Plan"}</span>
-              <span className="font-semibold text-[var(--accent)]">{formatLKR(3290, locale)}</span>
-            </div>
+          <div className="space-y-2.5 text-sm">
+            {featuredServices.map((svc, idx) => (
+              <div
+                key={svc.id}
+                className={`flex items-center justify-between py-1.5 ${
+                  idx < featuredServices.length - 1 ? "border-b border-[var(--border)]" : ""
+                }`}
+              >
+                <div>
+                  <span className="font-medium text-[var(--text-primary)] block">
+                    {isSi ? svc.name_si : svc.name_en}
+                  </span>
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    {formatDuration(svc.duration_minutes, locale)}
+                  </span>
+                </div>
+                <span className="font-semibold text-[var(--accent)]">
+                  {svc.is_quote_required
+                    ? isSi
+                      ? `සිට ${formatLKR(svc.price_lkr, locale)}`
+                      : `From ${formatLKR(svc.price_lkr, locale)}`
+                    : formatLKR(svc.price_lkr, locale)}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 pt-3 border-t border-[var(--border)] flex justify-between items-center text-xs">
+            <Link href={`/${locale}/services`} className="text-[var(--accent)] hover:underline font-medium">
+              {isSi ? "සියලුම සේවාවන් බලන්න →" : "Explore full service menu →"}
+            </Link>
+            <Link href={`/${locale}/barbers`} className="text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+              {isSi ? "අපගේ බාබර්වරුන්" : "Meet the barbers"}
+            </Link>
           </div>
         </Card>
 
         <Card>
           <CardHeader>
             <CardTitle>
-              {locale === "si" ? "දිනය සහ වේලාව (Asia/Colombo)" : "Colombo Timezone Formatting"}
+              {isSi ? "කොළඹ 07 ප්‍රධාන ශාඛාව" : "Colombo 07 Flagship Salon"}
             </CardTitle>
             <CardDescription>
-              {locale === "si"
-                ? "දේශීය ශ්‍රී ලංකා වේලාව"
-                : "Guaranteed Asia/Colombo timestamp presentation"}
+              {SALON_SEO_CONFIG.location.streetAddress}, {SALON_SEO_CONFIG.location.addressLocality}
             </CardDescription>
           </CardHeader>
-          <div className="space-y-3 text-sm">
+          <div className="space-y-4 text-sm">
             <div>
-              <span className="text-xs text-[var(--text-muted)] block">
-                {locale === "si" ? "වෙන්කළ වේලාව:" : "Sample Appointment:"}
+              <span className="text-xs uppercase tracking-wider text-[var(--text-muted)] block mb-1.5">
+                {isSi ? "සැලෝන් මෙහෙයුම් වේලාවන් (Asia/Colombo)" : "Operating Hours (Asia/Colombo)"}
               </span>
-              <span className="font-medium">{formatDateTime(sampleDate, { locale })}</span>
+              <div className="space-y-1 text-xs">
+                {formattedHours.map((group) => (
+                  <div
+                    key={group.label}
+                    className={`flex justify-between ${
+                      group.isClosed ? "text-[var(--accent)] font-medium" : "text-[var(--text-primary)]"
+                    }`}
+                  >
+                    <span>{group.label}</span>
+                    <span>{group.timeText}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div>
-              <span className="text-xs text-[var(--text-muted)] block">
-                {locale === "si" ? "සැලෝන් මෙහෙයුම් වේලාවන්:" : "Salon Hours:"}
-              </span>
-              <span className="font-medium">
-                {locale === "si"
-                  ? "අඟහරුවාදා - ඉරිදා: පෙ.ව. 09:00 - ප.ව. 08:00"
-                  : "Tuesday – Sunday: 09:00 AM – 08:00 PM"}
-              </span>
+
+            <div className="pt-2 border-t border-[var(--border)] flex flex-wrap gap-2 text-xs">
+              <Link href={`/${locale}/queue`} className="text-[var(--accent)] hover:underline font-medium">
+                {isSi ? "සජීවී Walk-In පෝලිම →" : "Live Walk-In Queue →"}
+              </Link>
+              <span className="text-[var(--border)]">•</span>
+              <Link href={`/${locale}/book/lookup`} className="text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+                {isSi ? "වෙන්කිරීමක් පරීක්ෂා කරන්න" : "Manage Existing Booking"}
+              </Link>
             </div>
           </div>
         </Card>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-[var(--border)] pt-6 mt-12 flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--text-muted)] gap-4">
-        <p>{t("footer", "rights")}</p>
-        <div className="flex gap-4">
-          <Link href={`/${locale}/privacy`} className="hover:text-[var(--text-primary)]">
-            {t("footer", "privacy")}
-          </Link>
-          <Link href={`/${locale}/terms`} className="hover:text-[var(--text-primary)]">
-            {t("footer", "terms")}
-          </Link>
-        </div>
-      </footer>
-    </main>
+    </div>
   );
 }

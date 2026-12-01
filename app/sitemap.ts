@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/queue", priority: 0.6, changeFrequency: "daily" as const },
     { path: "/cancellation", priority: 0.4, changeFrequency: "monthly" as const },
     { path: "/privacy", priority: 0.4, changeFrequency: "monthly" as const },
+    { path: "/terms", priority: 0.4, changeFrequency: "monthly" as const },
   ];
 
   const entries: MetadataRoute.Sitemap = [];

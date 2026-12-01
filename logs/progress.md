@@ -485,3 +485,15 @@
   - Added unit test suite `tests/launch-handover.test.ts` (4 passing tests) verifying documentation completeness, bilingual content, and business facts.
   - Verified full test suite across all 28 test suites (217/217 passing tests), TypeScript typecheck (`tsc --noEmit` with 0 errors), and Next.js production build (`next build` compiling 118 routes with 0 errors).
 - **Project Status:** ALL 29 TASKS COMPLETE (100%). Ready for Owner Launch Decision.
+
+## 2026-12-01 — Task 30: Functional Audit & Public Website Consistency Fixes
+- **Stage:** Stage 9 — Functional Remediation
+- **Status:** DONE
+- **Summary:**
+  - Audited entire codebase, migrations, RLS policies, API routes, and components, authoring `docs/functional_audit.md` and linked remediation tasks `tasks/task30.md`–`tasks/task39.md` in `master_task.md`.
+  - Cleaned up `app/[locale]/page.tsx`: removed dev-only LKR/timezone diagnostic cards, duplicate `<header>`, `<LanguageSwitcher>`, `<footer>`, and nested `<main>`; linked the Hero booking button to `/${locale}/book`; and rendered authoritative catalog highlights and hours.
+  - Created `lib/business-hours.ts` and unified `app/[locale]/page.tsx`, `app/[locale]/contact/page.tsx`, `app/[locale]/layout.tsx`, and `components/public/footer.tsx` around `getBusinessHours()` and `SALON_SEO_CONFIG`.
+  - Created `app/[locale]/terms/page.tsx` and added `/terms` to `app/sitemap.ts`.
+  - Added `tests/public-consistency.test.ts` (5/5 passing).
+  - Verified `npm run typecheck` (0 errors), `npm run build` (120/120 static pages + all dynamic/API routes passing), targeted ESLint on all changed files (0 errors/warnings), and full `npm test` (219/222 passing; 3 pre-existing date-hardcoded tests failed due to `FUTURE_DATE = "2026-12-01"` now in past, documented in `logs/known_issues.md`; full-repo `npm run lint` has 1 pre-existing error in `app/[locale]/payment/return/page.tsx:45`).
+- **Next Task:** Task 31 (Database UUID Integrity, RLS Hardening & Real DB Persistence Layer).

@@ -4,7 +4,7 @@
 **Timezone:** `Asia/Colombo`  
 **Locales:** Sinhala (`si`) and English (`en`)  
 **Currency:** LKR  
-**Current status:** COMPLETE — All Tasks (1–29) and Milestone Gates (A–F) Complete. Production Ready for Owner Sign-off.
+**Current status:** FUNCTIONAL REMEDIATION IN PROGRESS — Task 30 Complete (Audit & Public Consistency); Task 31 is next
 
 ## 1. Objective
 
@@ -58,6 +58,16 @@ Do not force a stack migration if the repository already has a supported, mainta
 | 27 | [task27.md](tasks/task27.md) | Integrated QA, Security, Accessibility and Performance Hardening | Tasks 1–26 | DONE |
 | 28 | [task28.md](tasks/task28.md) | Staging, Production Deployment and Operations Runbook | Tasks 2–3, 16–17 and 27 | DONE |
 | 29 | [task29.md](tasks/task29.md) | Owner Acceptance, Staff Training and Launch Handover | Tasks 1–28 | DONE |
+| 30 | [task30.md](tasks/task30.md) | Functional Audit & Public Website Consistency Fixes | Tasks 1–29 | DONE |
+| 31 | [task31.md](tasks/task31.md) | Database UUID Integrity, RLS Hardening & Real DB Persistence Layer | Task 30 | NOT STARTED |
+| 32 | [task32.md](tasks/task32.md) | Booking Availability Slot-Step, Buffer, Timezone & Concurrency Fixes | Task 31 | NOT STARTED |
+| 33 | [task33.md](tasks/task33.md) | Secure Guest Booking Lookup, Cancellation Auth & Rescheduling Flow | Task 32 | NOT STARTED |
+| 34 | [task34.md](tasks/task34.md) | Complete Admin Operations, Settings, Categories, Breaks & Calendar Filters | Tasks 31–33 | NOT STARTED |
+| 35 | [task35.md](tasks/task35.md) | Real Supabase POS Persistence, Balance Calculation & LANKAQR Verification Flow | Tasks 31, 34 | NOT STARTED |
+| 36 | [task36.md](tasks/task36.md) | PayHere Sandbox Checkout, Webhook Activation Handlers & Booking Payment Policy | Tasks 32, 35 | NOT STARTED |
+| 37 | [task37.md](tasks/task37.md) | Secure Member Authentication, Plan Publishing & Credit Ledger Wiring | Tasks 32, 36 | NOT STARTED |
+| 38 | [task38.md](tasks/task38.md) | Supabase-Backed QR Walk-In Queue & Notification Provider Dispatch | Tasks 31, 32, 34 | NOT STARTED |
+| 39 | [task39.md](tasks/task39.md) | Style Profile & CMS DB Persistence, Photo Auth Hardening & Full E2E QA | Tasks 30–38 | NOT STARTED |
 
 ## 5. Milestone gates
 
@@ -78,6 +88,9 @@ Tasks 21–26. Queue, style profile, CMS, reporting, 3D enhancement and SEO are 
 
 ### Gate F — Launch readiness
 Tasks 27–29. Security/QA, staging-production operations and owner/staff UAT are complete.
+
+### Gate G — Functional verification & database-backed remediation
+Tasks 30–39. Public cleanup, DB persistence, overlap/timezone fixes, secure lookup/portal auth, PayHere/POS/LANKAQR/queue/notifications wiring, and full E2E verification.
 
 ## 6. Definition of done
 

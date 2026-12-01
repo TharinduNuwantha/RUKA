@@ -470,6 +470,20 @@
   - Added unit test suite `tests/launch-handover.test.ts` (4 passing tests) validating documentation existence, minimum lengths, authentic bilingual Sinhala script strings, and business facts.
 - **Consequences:** Completes Task 29 cleanly and comprehensively. Completes all 29 tasks of the RUKA BARBER project roadmap. The repository is 100% complete, fully tested (217 tests passing across 28 suites), typechecked, and production-built, ready for the owner's final launch decision.
 
+## ADR 031 — Deep Functional Audit & Public Website Consistency Remediation (Task 30)
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context:** Owner functional review and source-code inspection revealed that despite UI coverage, several core services remain in-memory, booking availability produces overlapping slots for a single barber, several public/admin routes are missing or unauthenticated, and the public homepage still rendered development diagnostic cards, duplicate header/footer/main landmarks, and a dead CTA button.
+- **Decision:**
+  - Documented all verified implementation statuses, database/RLS findings, reproducible bugs, and security gaps in `docs/functional_audit.md` and established a sequential 10-task remediation plan (`tasks/task30.md` through `tasks/task39.md`) in `master_task.md`.
+  - Executed Task 30 cleanly without redesigning the RUKA dark heritage aesthetic:
+    - Removed dev diagnostic cards, duplicate `<header>`, duplicate `<LanguageSwitcher>`, duplicate `<footer>`, and nested `<main>` from `app/[locale]/page.tsx`.
+    - Wired the homepage primary "Book Appointment" button to `/${locale}/book` and connected signature services & flagship hours to `getPublicCatalog()` and `getBusinessHours()`.
+    - Extracted shared hours/WhatsApp formatting into `lib/business-hours.ts` so `app/[locale]/page.tsx`, `app/[locale]/contact/page.tsx`, and `components/public/footer.tsx` display one authoritative schedule and contact dataset.
+    - Created bilingual Terms of Service route `app/[locale]/terms/page.tsx` and registered `/terms` in `app/sitemap.ts`.
+- **Consequences:** Eliminates public layout duplication, broken links (`/terms`, homepage CTA), and dev artifacts while establishing an auditable backlog (`Tasks 31–39`) for database persistence, availability math, auth hardening, and payment wiring.
+
+
 
 
 
