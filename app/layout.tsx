@@ -54,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
+      <body suppressHydrationWarning className="antialiased min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
         {children}
       </body>
     </html>
