@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdminClient } from "@/server/supabase/admin";
 
 export async function POST(request: Request) {
   try {
@@ -23,7 +24,8 @@ export async function POST(request: Request) {
     }
 
     // Verify the authenticated user has a non-customer staff/admin profile
-    const { data: profileData, error: profileError } = await supabase
+    const adminSupabase = getSupabaseAdminClient();
+    const { data: profileData, error: profileError } = await adminSupabase
       .from("profiles")
       .select("role, display_name")
       .eq("id", data.user.id)

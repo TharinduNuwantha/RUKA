@@ -26,8 +26,9 @@ export async function getAuthenticatedUser(): Promise<AuthSessionUser | null> {
 
     if (error || !user) return null;
 
-    // Fetch user profile from public.profiles
-    const { data } = await supabase
+    // Fetch user profile from public.profiles via service role after JWT verification
+    const adminSupabase = getSupabaseAdminClient();
+    const { data } = await adminSupabase
       .from("profiles")
       .select("display_name, preferred_locale, role")
       .eq("id", user.id)
