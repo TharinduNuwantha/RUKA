@@ -1,9 +1,18 @@
 -- Corrective migration: Grant explicit PostgreSQL schema, sequence, function, and table privileges
--- to Supabase `anon` and `authenticated` roles so RLS policies are evaluated instead of failing
--- with `permission denied for table ...`, and pin search_path on security-definer helpers.
+-- to Supabase `anon`, `authenticated`, and `service_role` roles so RLS policies and server-side
+-- service-role queries are evaluated instead of failing with `permission denied for table ...`,
+-- and pin search_path on security-definer helpers.
 
-GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+
+-- Service role needs full privileges on all public schema objects (it bypasses RLS)
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO service_role;
 
 -- Pin search_path on security-definer role helper functions
 ALTER FUNCTION public.is_staff_or_admin() SET search_path = public;
