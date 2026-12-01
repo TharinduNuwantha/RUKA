@@ -22,12 +22,41 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error?.message || "Invalid credentials" }, { status: 401 });
     }
 
+    // Verify the authenticated user has a non-customer staff/admin profile
+    const { data: profileData, error: profileError } = await supabase
+      .from("profiles")
+      .select("role, display_name")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    const profile = profileData as { role?: string; display_name?: string } | null;
+
+    if (profileError) {
+      return NextResponse.json(
+        { error: `Failed to verify staff profile: ${profileError.message}` },
+        { status: 500 }
+      );
+    }
+
+    if (!profile || profile.role === "customer") {
+      await supabase.auth.signOut();
+      return NextResponse.json(
+        {
+          error:
+            "Account authenticated, but no staff/admin role is assigned in public.profiles. Please assign 'owner', 'admin', 'manager', or 'staff' role first.",
+        },
+        { status: 403 }
+      );
+    }
+
     return NextResponse.json(
       {
         ok: true,
         user: {
           id: data.user.id,
           email: data.user.email,
+          role: profile.role,
+          displayName: profile.display_name,
         },
       },
       { status: 200 }
