@@ -1,52 +1,184 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ruka-obsidian: #191714;
-  --color-ruka-teak: #68442e;
-  --color-ruka-brass: #b18a58;
-  --color-ruka-sand: #c7b89c;
-  --color-ruka-forest: #343d32;
-  --color-ruka-ivory: #e7dfd0;
-  --color-ruka-gold: #d4af37;
-  --color-ruka-card: #211e1a;
-  --color-ruka-border: #38332c;
+  --color-ruka-ebony: #0e0b09;
+  --color-ruka-teak: #1a130e;
+  --color-ruka-walnut: #261b14;
+  --color-ruka-obsidian: #0e0b09;
+  --color-ruka-gold: #d4a24c;
+  --color-ruka-gold-soft: #e9c77b;
+  --color-ruka-brass: #a9772f;
+  --color-ruka-cinnamon: #8c4a2f;
+  --color-ruka-tea: #2f4a3a;
+  --color-ruka-sapphire: #1f3a5f;
+  --color-ruka-ivory: #f4ebdd;
+  --color-ruka-sand: #bfae96;
+  --color-ruka-card: #1a130e;
+  --color-ruka-border: #3a2c21;
 
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "Playfair Display", Georgia, serif;
-  --font-sinhala: "Noto Sans Sinhala", "Iskoola Pota", -apple-system, sans-serif;
+  --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sinhala: var(--font-noto-sans-si), "Noto Sans Sinhala", "Iskoola Pota", sans-serif;
+  --font-sinhala-heading: var(--font-noto-serif-si), "Noto Serif Sinhala", "Iskoola Pota", serif;
 }
 
 :root {
-  --background: #191714;
-  --surface: #211e1a;
-  --surface-raised: #2a2622;
-  --border: #38332c;
-  --border-focus: #b18a58;
-  --text-primary: #e7dfd0;
-  --text-muted: #c7b89c;
-  --accent: #b18a58;
-  --accent-hover: #c49d6b;
-  --danger: #ef4444;
-  --success: #22c55e;
-  --warning: #f59e0b;
+  /* Ceylon Heritage Luxe Core Tokens */
+  --ebony: #0e0b09;
+  --teak: #1a130e;
+  --walnut: #261b14;
+  --gold: #d4a24c;
+  --gold-soft: #e9c77b;
+  --brass: #a9772f;
+  --cinnamon: #8c4a2f;
+  --tea: #2f4a3a;
+  --sapphire: #1f3a5f;
+  --ivory: #f4ebdd;
+  --sand: #bfae96;
+
+  /* Semantic Aliases (preserves compatibility across admin & member portals) */
+  --background: var(--ebony);
+  --surface: var(--teak);
+  --surface-raised: var(--walnut);
+  --surface-hover: #2f2219;
+  --border: rgba(212, 162, 76, 0.18);
+  --border-strong: rgba(212, 162, 76, 0.38);
+  --border-focus: var(--gold);
+  --text-primary: var(--ivory);
+  --text-muted: var(--sand);
+  --accent: var(--gold);
+  --accent-hover: var(--gold-soft);
+  --danger: #dc5c5c;
+  --success: #3e6b52;
+  --warning: #e09f3e;
+
+  --gradient-gold: linear-gradient(135deg, #a9772f 0%, #d4a24c 52%, #e9c77b 100%);
+  --gradient-teak: linear-gradient(180deg, rgba(26, 19, 14, 0.92) 0%, rgba(14, 11, 9, 0.98) 100%);
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background-color: var(--ebony);
+  color: var(--ivory);
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--text-primary);
+  background-color: var(--ebony);
+  color: var(--ivory);
   font-family: var(--font-sans);
   min-height: 100vh;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
-/* Ensure Sinhala text displays with proper line height & glyph spacing */
+/* Sinhala typography: generous line-height & zero letter-spacing */
 [lang="si"],
+[lang="si"] body,
 .font-sinhala {
   font-family: var(--font-sinhala), var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.75;
+  letter-spacing: 0 !important;
 }
 
-/* Accessibility focus ring */
+[lang="si"] .font-heading,
+[lang="si"] h1,
+[lang="si"] h2,
+[lang="si"] h3,
+[lang="si"] h4 {
+  font-family: var(--font-sinhala-heading), var(--font-heading);
+  letter-spacing: 0 !important;
+  line-height: 1.45;
+  text-transform: none !important;
+}
+
+/* Glassmorphism & Luxe Surfaces */
+.glass-luxe {
+  background: linear-gradient(160deg, rgba(38, 27, 20, 0.72) 0%, rgba(26, 19, 14, 0.86) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 162, 76, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(233, 199, 123, 0.14),
+    0 18px 44px -16px rgba(0, 0, 0, 0.72);
+}
+
+.gold-gradient-text {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-gradient-bg {
+  background: var(--gradient-gold);
+}
+
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(169, 119, 47, 0.4) 20%,
+    rgba(233, 199, 123, 0.85) 50%,
+    rgba(169, 119, 47, 0.4) 80%,
+    transparent 100%
+  );
+}
+
+/* Dumbara weave subtle diamond pattern (3-5% opacity) */
+.dumbara-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 2L46 24L24 46L2 24Z' fill='none' stroke='%23D4A24C' stroke-opacity='0.055' stroke-width='1'/%3E%3Cpath d='M24 11L37 24L24 37L11 24Z' fill='none' stroke='%23E9C77B' stroke-opacity='0.04' stroke-width='0.75'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23D4A24C' fill-opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+/* Ticket-style perforated divider */
+.ticket-perforated {
+  position: relative;
+  border-top: 1px dashed rgba(212, 162, 76, 0.35);
+}
+.ticket-perforated::before,
+.ticket-perforated::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--ebony);
+  border: 1px solid rgba(212, 162, 76, 0.22);
+}
+.ticket-perforated::before {
+  left: -30px;
+}
+.ticket-perforated::after {
+  right: -30px;
+}
+
+/* Custom subtle scrollbars */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessibility focus ring (WCAG AA visible gold) */
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

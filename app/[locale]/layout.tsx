@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SUPPORTED_LOCALES, type SupportedLocale } from "@/lib/constants";
-import { PublicHeader, PublicFooter } from "@/components/public";
+import {
+  PublicHeader,
+  PublicFooter,
+  MobileBookBar,
+  SmoothScrollProvider,
+} from "@/components/public";
 import { PrivacyTracker } from "@/components/analytics/privacy-tracker";
 import { CookieConsent } from "@/components/analytics/cookie-consent";
 import { generateBarbershopSchema } from "@/lib/seo/schema";
@@ -60,11 +65,11 @@ export default async function LocaleLayout({
   ]);
 
   return (
-    <div lang={locale} className="flex min-h-screen flex-col bg-[var(--background)]">
-      {/* WCAG 2.1 AA Skip Link for Keyboard & Screen Reader Users */}
+    <div lang={locale} className="flex min-h-screen flex-col bg-[var(--ebony)] text-[var(--ivory)]">
+      {/* WCAG 2.1 AA Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#191714] focus:shadow-lg focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-sm gold-gradient-bg focus:px-4 focus:py-2 focus:font-semibold focus:text-[#120D09] focus:shadow-lg focus:outline-none"
       >
         {typedLocale === "si" ? "ප්‍රධාන අන්තර්ගතයට යන්න" : "Skip to main content"}
       </a>
@@ -77,9 +82,10 @@ export default async function LocaleLayout({
 
       <PublicHeader locale={typedLocale} />
       <main id="main-content" className="flex-1">
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </main>
       <PublicFooter locale={typedLocale} businessHours={businessHours} />
+      <MobileBookBar locale={typedLocale} />
 
       {/* Zero-PII Telemetry & Consent Banner */}
       <PrivacyTracker locale={typedLocale} />

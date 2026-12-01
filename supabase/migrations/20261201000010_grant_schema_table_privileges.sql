@@ -87,3 +87,4 @@ GRANT SELECT, INSERT ON
 TO authenticated;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.customer_reference_photos TO authenticated;
+

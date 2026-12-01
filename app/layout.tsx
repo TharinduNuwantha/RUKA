@@ -1,6 +1,40 @@
 import type { Metadata } from "next";
+import {
+  Cormorant_Garamond,
+  Manrope,
+  Noto_Sans_Sinhala,
+  Noto_Serif_Sinhala,
+} from "next/font/google";
 import { SALON_SEO_CONFIG } from "@/lib/seo/config";
 import "./globals.css";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const notoSerifSinhala = Noto_Serif_Sinhala({
+  subsets: ["sinhala", "latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-noto-serif-si",
+  display: "swap",
+});
+
+const notoSansSinhala = Noto_Sans_Sinhala({
+  subsets: ["sinhala", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-sans-si",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SALON_SEO_CONFIG.baseUrl),
@@ -53,8 +87,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body suppressHydrationWarning className="antialiased min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${manrope.variable} ${notoSerifSinhala.variable} ${notoSansSinhala.variable}`}
+    >
+      <body
+        suppressHydrationWarning
+        className="antialiased min-h-screen bg-[var(--ebony)] text-[var(--ivory)] selection:bg-[var(--gold)]/30 selection:text-[var(--ivory)]"
+      >
         {children}
       </body>
     </html>

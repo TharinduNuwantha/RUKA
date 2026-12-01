@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ruka-gold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A9772F"/>
+      <stop offset="50%" stop-color="#D4A24C"/>
+      <stop offset="100%" stop-color="#E9C77B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0E0B09"/>
+  <path d="M32 6C22 12 12 20 12 32V50L32 58L52 50V32C52 20 42 12 32 6Z" stroke="url(#ruka-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M23 19H35.5C40.5 19 44 22.2 44 27C44 30.8 41.6 33.6 37.8 34.6L44.5 47H38.5L32.4 35.4H28V47H23V19ZM28 23.5V31H35C37.6 31 39.2 29.4 39.2 27.2C39.2 25 37.6 23.5 35 23.5H28Z" fill="url(#ruka-gold)"/>
+  <rect x="23" y="25" width="2.4" height="1.6" fill="#0E0B09"/>
+  <rect x="23" y="29" width="2.4" height="1.6" fill="#0E0B09"/>
+  <rect x="23" y="33" width="2.4" height="1.6" fill="#0E0B09"/>
+</svg>
