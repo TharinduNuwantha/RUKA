@@ -40,7 +40,7 @@ describe("Staff Profiles, Skills & Operating Schedules (Task 8)", () => {
       expect(kasun).toBeDefined();
       expect(kasun!.serviceIds.length).toBeGreaterThan(0);
       // Classic haircut is assigned to Kasun
-      expect(kasun!.serviceIds).toContain("s1000000-0000-0000-0000-000000000001");
+      expect(kasun!.serviceIds).toContain("11000000-0000-4000-8000-000000000001");
     });
   });
 

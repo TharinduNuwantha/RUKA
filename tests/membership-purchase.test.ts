@@ -21,7 +21,7 @@ import * as authGuards from "@/server/auth/guards";
 import type { Payment } from "@/types/database";
 
 describe("Membership Purchase, Activation and Member Portal (Task 18)", () => {
-  const TEST_PLAN_ID = "p1000000-0000-0000-0000-000000000001"; // Essential Plan (1690 LKR)
+  const TEST_PLAN_ID = "a1000000-0000-4000-8000-000000000001"; // Essential Plan (1690 LKR)
 
   beforeEach(async () => {
     vi.restoreAllMocks();
@@ -44,14 +44,14 @@ describe("Membership Purchase, Activation and Member Portal (Task 18)", () => {
     // Set sample entitlements: 2 Haircuts, 1 Beard Trim, 15% add-on discount
     await setPlanEntitlements(TEST_PLAN_ID, [
       {
-        service_id: "s1000000-0000-0000-0000-000000000001", // Signature Haircut
+        service_id: "11000000-0000-4000-8000-000000000001", // Signature Haircut
         credit_quantity: 2,
         discount_percentage: 0,
         title_en: "2 Signature Haircuts",
         title_si: "කොණ්ඩ කැපීම් 2ක්",
       },
       {
-        service_id: "s1000000-0000-0000-0000-000000000002", // Beard Sculpting
+        service_id: "11000000-0000-4000-8000-000000000002", // Beard Sculpting
         credit_quantity: 1,
         discount_percentage: 0,
         title_en: "1 Beard Sculpting",
@@ -309,7 +309,7 @@ describe("Membership Purchase, Activation and Member Portal (Task 18)", () => {
 
       // Check entitlement balances (2 Haircuts remaining, 1 Beard Trim remaining, 15% discount)
       const haircutEnt = portalData?.entitlements.find(
-        (e) => e.serviceId === "s1000000-0000-0000-0000-000000000001"
+        (e) => e.serviceId === "11000000-0000-4000-8000-000000000001"
       );
       expect(haircutEnt?.totalGranted).toBe(2);
       expect(haircutEnt?.remaining).toBe(2);

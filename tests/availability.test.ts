@@ -14,9 +14,9 @@ describe("Availability Engine & Slot Calculation (Task 11)", () => {
   const MONDAY_DATE = "2026-12-07";
 
   const KASUN_ID = "b1000000-0000-0000-0000-000000000001";
-  const CLASSIC_HAIRCUT_ID = "s1000000-0000-0000-0000-000000000001"; // 30 min, LKR 1,500, 5 min buffer
-  const BEARD_TRIM_ID = "s1000000-0000-0000-0000-000000000004"; // 20 min, LKR 600, 5 min buffer
-  const SKIN_FADE_ID = "s1000000-0000-0000-0000-000000000002"; // Kasun/Dinuka skill, Nuwan does not have
+  const CLASSIC_HAIRCUT_ID = "11000000-0000-4000-8000-000000000001"; // 30 min, LKR 1,500, 5 min buffer
+  const BEARD_TRIM_ID = "11000000-0000-4000-8000-000000000004"; // 20 min, LKR 600, 5 min buffer
+  const SKIN_FADE_ID = "11000000-0000-4000-8000-000000000002"; // Kasun/Dinuka skill, Nuwan does not have
 
   describe("Timezone & Date Utilities (Asia/Colombo)", () => {
     it("correctly identifies day of week for Colombo dates", () => {
@@ -139,7 +139,7 @@ describe("Availability Engine & Slot Calculation (Task 11)", () => {
 
   describe("Skill Filtering", () => {
     it("rejects barber when barber does not possess all requested skills", async () => {
-      // Nuwan does not possess s1000000-0000-0000-0000-000000000002 (Skin fade)
+      // Nuwan does not possess 11000000-0000-4000-8000-000000000002 (Skin fade)
       const NUWAN_ID = "b1000000-0000-0000-0000-000000000003";
 
       const result = await getAvailableSlots({

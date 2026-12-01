@@ -11,7 +11,7 @@ import { colomboTimeToUtcDate } from "@/lib/datetime";
 
 describe("Transactional Booking Core & Concurrency Protection (Task 11)", () => {
   const KASUN_ID = "b1000000-0000-0000-0000-000000000001";
-  const CLASSIC_HAIRCUT_ID = "s1000000-0000-0000-0000-000000000001"; // 30 mins, LKR 1,500
+  const CLASSIC_HAIRCUT_ID = "11000000-0000-4000-8000-000000000001"; // 30 mins, LKR 1,500
   const FUTURE_DATE = "2026-12-01"; // Tuesday
 
   beforeEach(() => {

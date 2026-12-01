@@ -132,11 +132,11 @@ describe("PayHere One-Time Checkout Adapter & Payment Intents (Task 16)", () => 
   describe("Server Payment Intent Creation & Trusted Amount Isolation", () => {
     it("calculates payment amount strictly from trusted database plan record", async () => {
       // Publish the Essential plan so it is eligible
-      await togglePlanPublished("p1000000-0000-0000-0000-000000000001", true);
+      await togglePlanPublished("a1000000-0000-4000-8000-000000000001", true);
 
       const result = await createPaymentIntent({
         purpose: "membership_purchase",
-        plan_id: "p1000000-0000-0000-0000-000000000001",
+        plan_id: "a1000000-0000-4000-8000-000000000001",
         customer_name: "Kasun Perera",
         customer_email: "kasun@example.com",
         customer_phone: "0771234567",
@@ -160,7 +160,7 @@ describe("PayHere One-Time Checkout Adapter & Payment Intents (Task 16)", () => 
       await expect(
         createPaymentIntent({
           purpose: "membership_purchase",
-          plan_id: "p1000000-0000-0000-0000-000000000002",
+          plan_id: "a1000000-0000-4000-8000-000000000002",
           customer_name: "Guest User",
           customer_phone: "0771234567",
         })
@@ -170,7 +170,7 @@ describe("PayHere One-Time Checkout Adapter & Payment Intents (Task 16)", () => 
     it("allows admin override to generate intent for draft packages during staging/testing", async () => {
       const result = await createPaymentIntent({
         purpose: "membership_purchase",
-        plan_id: "p1000000-0000-0000-0000-000000000002",
+        plan_id: "a1000000-0000-4000-8000-000000000002",
         customer_name: "Staff Tester",
         customer_phone: "0771234567",
         is_admin_override: true,
@@ -184,7 +184,7 @@ describe("PayHere One-Time Checkout Adapter & Payment Intents (Task 16)", () => 
       await expect(
         createPaymentIntent({
           purpose: "membership_purchase",
-          plan_id: "p1000000-0000-0000-0000-000000000001",
+          plan_id: "a1000000-0000-4000-8000-000000000001",
           customer_name: "Kasun",
           customer_phone: "123", // invalid
         })
@@ -194,10 +194,10 @@ describe("PayHere One-Time Checkout Adapter & Payment Intents (Task 16)", () => 
 
   describe("Authoritative Intent Status & Auto-Expiry", () => {
     it("retrieves payment intent by order ID from server database", async () => {
-      await togglePlanPublished("p1000000-0000-0000-0000-000000000001", true);
+      await togglePlanPublished("a1000000-0000-4000-8000-000000000001", true);
       const created = await createPaymentIntent({
         purpose: "membership_purchase",
-        plan_id: "p1000000-0000-0000-0000-000000000001",
+        plan_id: "a1000000-0000-4000-8000-000000000001",
         customer_name: "Nuwan Pradeep",
         customer_phone: "+94772345678",
       });
@@ -210,10 +210,10 @@ describe("PayHere One-Time Checkout Adapter & Payment Intents (Task 16)", () => 
     });
 
     it("auto-expires pending intent past expires_at timestamp", async () => {
-      await togglePlanPublished("p1000000-0000-0000-0000-000000000001", true);
+      await togglePlanPublished("a1000000-0000-4000-8000-000000000001", true);
       const created = await createPaymentIntent({
         purpose: "membership_purchase",
-        plan_id: "p1000000-0000-0000-0000-000000000001",
+        plan_id: "a1000000-0000-4000-8000-000000000001",
         customer_name: "Nuwan Pradeep",
         customer_phone: "+94772345678",
       });

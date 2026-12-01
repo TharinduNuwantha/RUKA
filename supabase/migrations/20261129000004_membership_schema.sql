@@ -233,7 +233,7 @@ INSERT INTO public.membership_plans (
   id, code, name_en, name_si, description_en, description_si, price_lkr, currency, cycle_days, is_active, is_published, display_order, terms_en, terms_si
 ) VALUES
 (
-  'p1000000-0000-0000-0000-000000000001',
+  'a1000000-0000-4000-8000-000000000001',
   'essential',
   'RUKA Essential',
   'රුකා එසෙන්ෂල්',
@@ -249,7 +249,7 @@ INSERT INTO public.membership_plans (
   'ක්‍රියාත්මක කළ දින සිට දින 30ක් වලංගු වේ. භාවිත නොකළ වාර අවසානයේදී කල් ඉකුත් වේ. වෙනත් අයෙකුට පැවරිය නොහැක.'
 ),
 (
-  'p1000000-0000-0000-0000-000000000002',
+  'a1000000-0000-4000-8000-000000000002',
   'regular',
   'RUKA Regular',
   'රුකා රෙගියුලර්',
@@ -265,7 +265,7 @@ INSERT INTO public.membership_plans (
   'ක්‍රියාත්මක කළ දින සිට දින 30ක් වලංගු වේ. අමතර සේවාවන් සඳහා 5%ක වට්ටමක් හිමිවේ. වෙනත් අයෙකුට පැවරිය නොහැක.'
 ),
 (
-  'p1000000-0000-0000-0000-000000000003',
+  'a1000000-0000-4000-8000-000000000003',
   'signature',
   'RUKA Signature',
   'රුකා සිග්නේචර්',
@@ -288,8 +288,8 @@ INSERT INTO public.membership_entitlements (
   plan_id, service_id, category_id, title_en, title_si, credit_quantity, discount_percentage, is_discount_eligible, preferred_barber_access, early_booking_access
 ) VALUES
 (
-  'p1000000-0000-0000-0000-000000000001',
-  's1000000-0000-0000-0000-000000000001', -- Classic Men's Haircut
+  'a1000000-0000-4000-8000-000000000001',
+  (SELECT id FROM public.services WHERE code = 'classic_haircut' LIMIT 1), -- Classic Men's Haircut
   NULL,
   '1 Classic Men''s Haircut',
   'ක්ලැසික් කොණ්ඩ කැපීම 1ක්',
@@ -300,9 +300,9 @@ INSERT INTO public.membership_entitlements (
   false
 ),
 (
-  'p1000000-0000-0000-0000-000000000001',
+  'a1000000-0000-4000-8000-000000000001',
   NULL,
-  'c1000000-0000-0000-0000-000000000004', -- Hair Wash Category
+  (SELECT id FROM public.service_categories WHERE code = 'hair_wash' LIMIT 1), -- Hair Wash Category
   '1 Refreshing Hair Wash',
   'හිසකෙස් සේදීම 1ක්',
   1,
@@ -313,8 +313,8 @@ INSERT INTO public.membership_entitlements (
 ),
 -- Regular: 2 Classic Haircuts, 1 Beard Trim, 5% add-on discount, early booking access
 (
-  'p1000000-0000-0000-0000-000000000002',
-  's1000000-0000-0000-0000-000000000001', -- Classic Men's Haircut
+  'a1000000-0000-4000-8000-000000000002',
+  (SELECT id FROM public.services WHERE code = 'classic_haircut' LIMIT 1), -- Classic Men's Haircut
   NULL,
   '2 Classic Men''s Haircuts',
   'ක්ලැසික් කොණ්ඩ කැපීම් 2ක්',
@@ -325,8 +325,8 @@ INSERT INTO public.membership_entitlements (
   false
 ),
 (
-  'p1000000-0000-0000-0000-000000000002',
-  's1000000-0000-0000-0000-000000000004', -- Beard Trim & Shape
+  'a1000000-0000-4000-8000-000000000002',
+  (SELECT id FROM public.services WHERE code = 'beard_trim' LIMIT 1), -- Beard Trim & Shape
   NULL,
   '1 Beard Trim & Shape',
   'රැවුල හැඩගැන්වීම 1ක්',
@@ -337,7 +337,7 @@ INSERT INTO public.membership_entitlements (
   false
 ),
 (
-  'p1000000-0000-0000-0000-000000000002',
+  'a1000000-0000-4000-8000-000000000002',
   NULL,
   NULL,
   '5% Off Eligible Add-ons & Early Booking',
@@ -350,8 +350,8 @@ INSERT INTO public.membership_entitlements (
 ),
 -- Signature: 2 Classic Haircuts, 2 Beard Trims, 1 Head Massage, 1 Hair Wash, 10% add-on discount, preferred barber, early booking
 (
-  'p1000000-0000-0000-0000-000000000003',
-  's1000000-0000-0000-0000-000000000001', -- Classic Men's Haircut
+  'a1000000-0000-4000-8000-000000000003',
+  (SELECT id FROM public.services WHERE code = 'classic_haircut' LIMIT 1), -- Classic Men's Haircut
   NULL,
   '2 Classic Men''s Haircuts',
   'ක්ලැසික් කොණ්ඩ කැපීම් 2ක්',
@@ -362,8 +362,8 @@ INSERT INTO public.membership_entitlements (
   false
 ),
 (
-  'p1000000-0000-0000-0000-000000000003',
-  's1000000-0000-0000-0000-000000000004', -- Beard Trim & Shape
+  'a1000000-0000-4000-8000-000000000003',
+  (SELECT id FROM public.services WHERE code = 'beard_trim' LIMIT 1), -- Beard Trim & Shape
   NULL,
   '2 Beard Trims & Shaping',
   'රැවුල හැඩගැන්වීම් 2ක්',
@@ -374,8 +374,8 @@ INSERT INTO public.membership_entitlements (
   false
 ),
 (
-  'p1000000-0000-0000-0000-000000000003',
-  's1000000-0000-0000-0000-000000000007', -- Herbal Oil Head Massage
+  'a1000000-0000-4000-8000-000000000003',
+  (SELECT id FROM public.services WHERE code = 'head_massage' LIMIT 1), -- Herbal Oil Head Massage
   NULL,
   '1 Herbal Oil Head Massage',
   'තෙල් හිස සම්බාහනය 1ක්',
@@ -386,9 +386,9 @@ INSERT INTO public.membership_entitlements (
   false
 ),
 (
-  'p1000000-0000-0000-0000-000000000003',
+  'a1000000-0000-4000-8000-000000000003',
   NULL,
-  'c1000000-0000-0000-0000-000000000004', -- Hair Wash Category
+  (SELECT id FROM public.service_categories WHERE code = 'hair_wash' LIMIT 1), -- Hair Wash Category
   '1 Refreshing Hair Wash',
   'හිසකෙස් සේදීම 1ක්',
   1,
@@ -398,7 +398,7 @@ INSERT INTO public.membership_entitlements (
   false
 ),
 (
-  'p1000000-0000-0000-0000-000000000003',
+  'a1000000-0000-4000-8000-000000000003',
   NULL,
   NULL,
   '10% Off Add-ons, Preferred Barber & Early Access',

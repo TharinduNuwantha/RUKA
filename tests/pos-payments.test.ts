@@ -276,7 +276,7 @@ describe("Offline Payments, Deposits, POS and Refund Records (Task 20)", () => {
 
   describe("5. Offline Membership Payment Activation", () => {
     it("activates pending membership when offline POS payment covers the plan price", async () => {
-      const planId = "p1000000-0000-0000-0000-000000000001";
+      const planId = "a1000000-0000-4000-8000-000000000001";
       await togglePlanPublished(planId, true);
       const plan = await getMembershipPlanById(planId);
 

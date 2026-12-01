@@ -11,8 +11,8 @@ import { colomboTimeToUtcDate } from "@/lib/datetime";
 
 describe("Guest Booking Journey (Task 12)", () => {
   const KASUN_ID = "b1000000-0000-0000-0000-000000000001";
-  const CLASSIC_HAIRCUT_ID = "s1000000-0000-0000-0000-000000000001"; // 30 mins, LKR 1500
-  const BEARD_TRIM_ID = "s1000000-0000-0000-0000-000000000004"; // 20 mins, LKR 600
+  const CLASSIC_HAIRCUT_ID = "11000000-0000-4000-8000-000000000001"; // 30 mins, LKR 1500
+  const BEARD_TRIM_ID = "11000000-0000-4000-8000-000000000004"; // 20 mins, LKR 600
   const FUTURE_DATE = "2026-12-01"; // Tuesday
 
   beforeEach(() => {

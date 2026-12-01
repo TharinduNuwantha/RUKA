@@ -58,11 +58,11 @@ describe("PayHere Callback Verification, Idempotency and Reconciliation (Task 17
     });
 
     // Ensure test plan is published
-    await togglePlanPublished("p1000000-0000-0000-0000-000000000001", true);
+    await togglePlanPublished("a1000000-0000-4000-8000-000000000001", true);
 
     const intentResult = await createPaymentIntent({
       purpose: "membership_purchase",
-      plan_id: "p1000000-0000-0000-0000-000000000001",
+      plan_id: "a1000000-0000-4000-8000-000000000001",
       customer_name: "Kamal Silva",
       customer_email: "kamal@example.com",
       customer_phone: "0771234567",

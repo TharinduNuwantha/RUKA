@@ -113,7 +113,7 @@ export const BASELINE_CATEGORIES: ServiceCategory[] = [
 // Fallback baseline services for uninitialized / offline environments
 export const BASELINE_SERVICES: Service[] = [
   {
-    id: "s1000000-0000-0000-0000-000000000001",
+    id: "11000000-0000-4000-8000-000000000001",
     category_id: "c1000000-0000-0000-0000-000000000001",
     code: "classic_haircut",
     name_en: "Classic Men's Haircut",
@@ -130,7 +130,7 @@ export const BASELINE_SERVICES: Service[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "s1000000-0000-0000-0000-000000000002",
+    id: "11000000-0000-4000-8000-000000000002",
     category_id: "c1000000-0000-0000-0000-000000000001",
     code: "skin_fade",
     name_en: "Skin Fade / Taper Fade",
@@ -147,7 +147,7 @@ export const BASELINE_SERVICES: Service[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "s1000000-0000-0000-0000-000000000003",
+    id: "11000000-0000-4000-8000-000000000003",
     category_id: "c1000000-0000-0000-0000-000000000001",
     code: "scissor_cut",
     name_en: "Scissor Cut & Styling",
@@ -164,7 +164,7 @@ export const BASELINE_SERVICES: Service[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "s1000000-0000-0000-0000-000000000004",
+    id: "11000000-0000-4000-8000-000000000004",
     category_id: "c1000000-0000-0000-0000-000000000002",
     code: "beard_trim",
     name_en: "Beard Trim & Shape",
@@ -181,7 +181,7 @@ export const BASELINE_SERVICES: Service[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "s1000000-0000-0000-0000-000000000005",
+    id: "11000000-0000-4000-8000-000000000005",
     category_id: "c1000000-0000-0000-0000-000000000002",
     code: "clean_shave",
     name_en: "Traditional Clean Shave",
@@ -198,7 +198,7 @@ export const BASELINE_SERVICES: Service[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "s1000000-0000-0000-0000-000000000007",
+    id: "11000000-0000-4000-8000-000000000007",
     category_id: "c1000000-0000-0000-0000-000000000003",
     code: "head_massage",
     name_en: "Herbal Oil Head Massage",
@@ -215,7 +215,7 @@ export const BASELINE_SERVICES: Service[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "s1000000-0000-0000-0000-000000000013",
+    id: "11000000-0000-4000-8000-000000000013",
     category_id: "c1000000-0000-0000-0000-000000000006",
     code: "custom_color",
     name_en: "Custom Fashion Color / Highlights",
@@ -232,7 +232,7 @@ export const BASELINE_SERVICES: Service[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "s1000000-0000-0000-0000-000000000015",
+    id: "11000000-0000-4000-8000-000000000015",
     category_id: "c1000000-0000-0000-0000-000000000007",
     code: "keratin_smooth",
     name_en: "Keratin Smooth Therapy",
@@ -249,7 +249,7 @@ export const BASELINE_SERVICES: Service[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "s1000000-0000-0000-0000-000000000016",
+    id: "11000000-0000-4000-8000-000000000016",
     category_id: "c1000000-0000-0000-0000-000000000008",
     code: "junior_cut",
     name_en: "Junior Haircut (Under 12)",

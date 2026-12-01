@@ -67,7 +67,7 @@ const MOCK_BOOKING: BookingWithDetails = {
     {
       id: "bi-001",
       booking_id: "b0000000-0000-0000-0000-000000000001",
-      service_id: "s1000000-0000-0000-0000-000000000001",
+      service_id: "11000000-0000-4000-8000-000000000001",
       service_name_en: "Classic Haircut",
       service_name_si: "සාම්ප්‍රදායික කොණ්ඩ කැපීම",
       service_price_lkr: 1500,

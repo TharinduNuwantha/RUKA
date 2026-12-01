@@ -37,7 +37,7 @@ describe("Membership Plans & Entitlements Administration (Task 15)", () => {
 
     it("makes a plan visible to the public only after explicit publication", async () => {
       // Admin publishes the Essential plan
-      await togglePlanPublished("p1000000-0000-0000-0000-000000000001", true);
+      await togglePlanPublished("a1000000-0000-4000-8000-000000000001", true);
 
       const publicPlans = await getPublicMembershipPlans();
       expect(publicPlans.length).toBe(1);
@@ -50,11 +50,11 @@ describe("Membership Plans & Entitlements Administration (Task 15)", () => {
     });
 
     it("immediately hides plan from public when unpublished", async () => {
-      await togglePlanPublished("p1000000-0000-0000-0000-000000000001", true);
+      await togglePlanPublished("a1000000-0000-4000-8000-000000000001", true);
       let publicPlans = await getPublicMembershipPlans();
       expect(publicPlans.length).toBe(1);
 
-      await togglePlanPublished("p1000000-0000-0000-0000-000000000001", false);
+      await togglePlanPublished("a1000000-0000-4000-8000-000000000001", false);
       publicPlans = await getPublicMembershipPlans();
       expect(publicPlans.length).toBe(0);
     });
@@ -71,7 +71,7 @@ describe("Membership Plans & Entitlements Administration (Task 15)", () => {
       expect(codes).toContain("signature");
 
       // Verify single plan lookup by ID
-      const singlePlan = await getMembershipPlanById("p1000000-0000-0000-0000-000000000001");
+      const singlePlan = await getMembershipPlanById("a1000000-0000-4000-8000-000000000001");
       expect(singlePlan).not.toBeNull();
       expect(singlePlan?.code).toBe("essential");
 
@@ -160,7 +160,7 @@ describe("Membership Plans & Entitlements Administration (Task 15)", () => {
   describe("Entitlement Validation & Privilege Rules", () => {
     it("prohibits unlimited entitlements (credit_quantity < 0)", async () => {
       await expect(
-        setPlanEntitlements("p1000000-0000-0000-0000-000000000001", [
+        setPlanEntitlements("a1000000-0000-4000-8000-000000000001", [
           {
             title_en: "Unlimited Haircuts",
             title_si: "අසීමිත කොණ්ඩ කැපීම්",
@@ -172,7 +172,7 @@ describe("Membership Plans & Entitlements Administration (Task 15)", () => {
 
     it("rejects discount percentages greater than 100", async () => {
       await expect(
-        setPlanEntitlements("p1000000-0000-0000-0000-000000000001", [
+        setPlanEntitlements("a1000000-0000-4000-8000-000000000001", [
           {
             title_en: "Excessive Discount",
             title_si: "අධික වට්ටම",
@@ -185,7 +185,7 @@ describe("Membership Plans & Entitlements Administration (Task 15)", () => {
 
     it("updates entitlements and correctly stores privilege flags", async () => {
       const entitlements = await setPlanEntitlements(
-        "p1000000-0000-0000-0000-000000000003",
+        "a1000000-0000-4000-8000-000000000003",
         [
           {
             title_en: "2 Precision Haircuts",

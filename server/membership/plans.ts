@@ -68,7 +68,7 @@ export interface PlanSnapshot {
 // Fallback baseline fixtures (Proposed Draft Packages until owner confirms price and margin)
 export const BASELINE_MEMBERSHIP_PLANS: MembershipPlan[] = [
   {
-    id: "p1000000-0000-0000-0000-000000000001",
+    id: "a1000000-0000-4000-8000-000000000001",
     code: "essential",
     name_en: "RUKA Essential",
     name_si: "රුකා එසෙන්ෂල්",
@@ -86,7 +86,7 @@ export const BASELINE_MEMBERSHIP_PLANS: MembershipPlan[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "p1000000-0000-0000-0000-000000000002",
+    id: "a1000000-0000-4000-8000-000000000002",
     code: "regular",
     name_en: "RUKA Regular",
     name_si: "රුකා රෙගියුලර්",
@@ -104,7 +104,7 @@ export const BASELINE_MEMBERSHIP_PLANS: MembershipPlan[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: "p1000000-0000-0000-0000-000000000003",
+    id: "a1000000-0000-4000-8000-000000000003",
     code: "signature",
     name_en: "RUKA Signature",
     name_si: "රුකා සිග්නේචර්",
@@ -127,8 +127,8 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   // Essential
   {
     id: "e1000000-0000-0000-0000-000000000001",
-    plan_id: "p1000000-0000-0000-0000-000000000001",
-    service_id: "s1000000-0000-0000-0000-000000000001",
+    plan_id: "a1000000-0000-4000-8000-000000000001",
+    service_id: "11000000-0000-4000-8000-000000000001",
     category_id: null,
     title_en: "1 Classic Men's Haircut",
     title_si: "ක්ලැසික් කොණ්ඩ කැපීම 1ක්",
@@ -141,7 +141,7 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   },
   {
     id: "e1000000-0000-0000-0000-000000000002",
-    plan_id: "p1000000-0000-0000-0000-000000000001",
+    plan_id: "a1000000-0000-4000-8000-000000000001",
     service_id: null,
     category_id: "c1000000-0000-0000-0000-000000000004",
     title_en: "1 Refreshing Hair Wash",
@@ -156,8 +156,8 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   // Regular
   {
     id: "e1000000-0000-0000-0000-000000000003",
-    plan_id: "p1000000-0000-0000-0000-000000000002",
-    service_id: "s1000000-0000-0000-0000-000000000001",
+    plan_id: "a1000000-0000-4000-8000-000000000002",
+    service_id: "11000000-0000-4000-8000-000000000001",
     category_id: null,
     title_en: "2 Classic Men's Haircuts",
     title_si: "ක්ලැසික් කොණ්ඩ කැපීම් 2ක්",
@@ -170,8 +170,8 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   },
   {
     id: "e1000000-0000-0000-0000-000000000004",
-    plan_id: "p1000000-0000-0000-0000-000000000002",
-    service_id: "s1000000-0000-0000-0000-000000000004",
+    plan_id: "a1000000-0000-4000-8000-000000000002",
+    service_id: "11000000-0000-4000-8000-000000000004",
     category_id: null,
     title_en: "1 Beard Trim & Shape",
     title_si: "රැවුල හැඩගැන්වීම 1ක්",
@@ -184,7 +184,7 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   },
   {
     id: "e1000000-0000-0000-0000-000000000005",
-    plan_id: "p1000000-0000-0000-0000-000000000002",
+    plan_id: "a1000000-0000-4000-8000-000000000002",
     service_id: null,
     category_id: null,
     title_en: "5% Off Eligible Add-ons & Early Booking",
@@ -199,8 +199,8 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   // Signature
   {
     id: "e1000000-0000-0000-0000-000000000006",
-    plan_id: "p1000000-0000-0000-0000-000000000003",
-    service_id: "s1000000-0000-0000-0000-000000000001",
+    plan_id: "a1000000-0000-4000-8000-000000000003",
+    service_id: "11000000-0000-4000-8000-000000000001",
     category_id: null,
     title_en: "2 Classic Men's Haircuts",
     title_si: "ක්ලැසික් කොණ්ඩ කැපීම් 2ක්",
@@ -213,8 +213,8 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   },
   {
     id: "e1000000-0000-0000-0000-000000000007",
-    plan_id: "p1000000-0000-0000-0000-000000000003",
-    service_id: "s1000000-0000-0000-0000-000000000004",
+    plan_id: "a1000000-0000-4000-8000-000000000003",
+    service_id: "11000000-0000-4000-8000-000000000004",
     category_id: null,
     title_en: "2 Beard Trims & Shaping",
     title_si: "රැවුල හැඩගැන්වීම් 2ක්",
@@ -227,8 +227,8 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   },
   {
     id: "e1000000-0000-0000-0000-000000000008",
-    plan_id: "p1000000-0000-0000-0000-000000000003",
-    service_id: "s1000000-0000-0000-0000-000000000007",
+    plan_id: "a1000000-0000-4000-8000-000000000003",
+    service_id: "11000000-0000-4000-8000-000000000007",
     category_id: null,
     title_en: "1 Herbal Oil Head Massage",
     title_si: "තෙල් හිස සම්බාහනය 1ක්",
@@ -241,7 +241,7 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   },
   {
     id: "e1000000-0000-0000-0000-000000000009",
-    plan_id: "p1000000-0000-0000-0000-000000000003",
+    plan_id: "a1000000-0000-4000-8000-000000000003",
     service_id: null,
     category_id: "c1000000-0000-0000-0000-000000000004",
     title_en: "1 Refreshing Hair Wash",
@@ -255,7 +255,7 @@ export const BASELINE_ENTITLEMENTS: MembershipEntitlement[] = [
   },
   {
     id: "e1000000-0000-0000-0000-000000000010",
-    plan_id: "p1000000-0000-0000-0000-000000000003",
+    plan_id: "a1000000-0000-4000-8000-000000000003",
     service_id: null,
     category_id: null,
     title_en: "10% Off Add-ons, Preferred Barber & Early Access",

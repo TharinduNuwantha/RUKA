@@ -24,9 +24,9 @@ import * as authGuards from "@/server/auth/guards";
 import type { Service } from "@/types/database";
 
 describe("Membership Credit Ledger and Booking Redemption (Task 19)", () => {
-  const TEST_PLAN_ID = "p1000000-0000-0000-0000-000000000001";
-  const HAIRCUT_SERVICE_ID = "s1000000-0000-0000-0000-000000000001";
-  const MASSAGE_SERVICE_ID = "s1000000-0000-0000-0000-000000000003";
+  const TEST_PLAN_ID = "a1000000-0000-4000-8000-000000000001";
+  const HAIRCUT_SERVICE_ID = "11000000-0000-4000-8000-000000000001";
+  const MASSAGE_SERVICE_ID = "11000000-0000-4000-8000-000000000003";
 
   const mockHaircut: Service = {
     id: HAIRCUT_SERVICE_ID,

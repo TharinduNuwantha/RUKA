@@ -106,8 +106,8 @@ describe("CMS, Gallery, Promotions and Reviews (Task 23)", () => {
   });
 
   it("3. Validates promotion active dates and service eligibility server-side", async () => {
-    const SERVICE_A = "s1000000-0000-0000-0000-000000000001";
-    const SERVICE_B = "s1000000-0000-0000-0000-000000000002";
+    const SERVICE_A = "11000000-0000-4000-8000-000000000001";
+    const SERVICE_B = "11000000-0000-4000-8000-000000000002";
 
     await upsertPromotion({
       code: "AVURUDU15",
