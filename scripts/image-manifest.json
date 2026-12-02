@@ -1,4 +1,238 @@
 {
-  "generatedAt": null,
-  "images": {}
+  "generatedAt": "2026-12-02T08:14:00.636Z",
+  "images": {
+    "hero-interior-main": {
+      "id": "hero-interior-main",
+      "section": "hero",
+      "publicId": "ruka-barber/hero/hero-interior-main",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199245/ruka-barber/hero/hero-interior-main.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "16:9"
+    },
+    "hero-tea-ritual": {
+      "id": "hero-tea-ritual",
+      "section": "hero",
+      "publicId": "ruka-barber/hero/hero-tea-ritual",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199248/ruka-barber/hero/hero-tea-ritual.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    },
+    "hero-shears-poster": {
+      "id": "hero-shears-poster",
+      "section": "hero",
+      "publicId": "ruka-barber/hero/hero-shears-poster",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199251/ruka-barber/hero/hero-shears-poster.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "1:1"
+    },
+    "service-haircuts": {
+      "id": "service-haircuts",
+      "section": "services",
+      "categoryCode": "haircuts",
+      "publicId": "ruka-barber/services/service-haircuts",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199254/ruka-barber/services/service-haircuts.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    },
+    "service-beard": {
+      "id": "service-beard",
+      "section": "services",
+      "categoryCode": "beard",
+      "publicId": "ruka-barber/services/service-beard",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199256/ruka-barber/services/service-beard.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    },
+    "service-head-massage": {
+      "id": "service-head-massage",
+      "section": "services",
+      "categoryCode": "head_massage",
+      "publicId": "ruka-barber/services/service-head-massage",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199259/ruka-barber/services/service-head-massage.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "4:3"
+    },
+    "service-hair-wash": {
+      "id": "service-hair-wash",
+      "section": "services",
+      "categoryCode": "hair_wash",
+      "publicId": "ruka-barber/services/service-hair-wash",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199262/ruka-barber/services/service-hair-wash.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    },
+    "service-facial-skincare": {
+      "id": "service-facial-skincare",
+      "section": "services",
+      "categoryCode": "facial_skincare",
+      "publicId": "ruka-barber/services/service-facial-skincare",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199265/ruka-barber/services/service-facial-skincare.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    },
+    "service-hair-coloring": {
+      "id": "service-hair-coloring",
+      "section": "services",
+      "categoryCode": "hair_coloring",
+      "publicId": "ruka-barber/services/service-hair-coloring",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199268/ruka-barber/services/service-hair-coloring.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "4:3"
+    },
+    "service-treatments": {
+      "id": "service-treatments",
+      "section": "services",
+      "categoryCode": "treatments",
+      "publicId": "ruka-barber/services/service-treatments",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199271/ruka-barber/services/service-treatments.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    },
+    "service-kids-haircuts": {
+      "id": "service-kids-haircuts",
+      "section": "services",
+      "categoryCode": "kids_haircuts",
+      "publicId": "ruka-barber/services/service-kids-haircuts",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199273/ruka-barber/services/service-kids-haircuts.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "4:3"
+    },
+    "barber-kasun": {
+      "id": "barber-kasun",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/barber-kasun",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199276/ruka-barber/gallery/barber-kasun.png",
+      "width": 1122,
+      "height": 1402,
+      "aspectRatio": "4:5"
+    },
+    "barber-dinuka": {
+      "id": "barber-dinuka",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/barber-dinuka",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199279/ruka-barber/gallery/barber-dinuka.png",
+      "width": 1122,
+      "height": 1402,
+      "aspectRatio": "4:5"
+    },
+    "barber-nuwan": {
+      "id": "barber-nuwan",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/barber-nuwan",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199281/ruka-barber/gallery/barber-nuwan.png",
+      "width": 1122,
+      "height": 1402,
+      "aspectRatio": "4:5"
+    },
+    "barber-default": {
+      "id": "barber-default",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/barber-default",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199284/ruka-barber/gallery/barber-default.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "4:5"
+    },
+    "gallery-skin-fade": {
+      "id": "gallery-skin-fade",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/gallery-skin-fade",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199287/ruka-barber/gallery/gallery-skin-fade.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "3:4"
+    },
+    "gallery-taper-fade": {
+      "id": "gallery-taper-fade",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/gallery-taper-fade",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199290/ruka-barber/gallery/gallery-taper-fade.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "3:4"
+    },
+    "gallery-classic-side-part": {
+      "id": "gallery-classic-side-part",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/gallery-classic-side-part",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199292/ruka-barber/gallery/gallery-classic-side-part.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "3:4"
+    },
+    "gallery-textured-crop": {
+      "id": "gallery-textured-crop",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/gallery-textured-crop",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199295/ruka-barber/gallery/gallery-textured-crop.png",
+      "width": 1254,
+      "height": 1254,
+      "aspectRatio": "3:4"
+    },
+    "gallery-straight-razor-shave": {
+      "id": "gallery-straight-razor-shave",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/gallery-straight-razor-shave",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199298/ruka-barber/gallery/gallery-straight-razor-shave.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "3:4"
+    },
+    "gallery-grey-blend": {
+      "id": "gallery-grey-blend",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/gallery-grey-blend",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199300/ruka-barber/gallery/gallery-grey-blend.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "3:4"
+    },
+    "gallery-junior-haircut": {
+      "id": "gallery-junior-haircut",
+      "section": "gallery",
+      "publicId": "ruka-barber/gallery/gallery-junior-haircut",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199303/ruka-barber/gallery/gallery-junior-haircut.png",
+      "width": 1086,
+      "height": 1448,
+      "aspectRatio": "3:4"
+    },
+    "about-hands-shears": {
+      "id": "about-hands-shears",
+      "section": "about",
+      "publicId": "ruka-barber/about/about-hands-shears",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199305/ruka-barber/about/about-hands-shears.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    },
+    "about-razor-detail": {
+      "id": "about-razor-detail",
+      "section": "about",
+      "publicId": "ruka-barber/about/about-razor-detail",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199308/ruka-barber/about/about-razor-detail.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    },
+    "about-colombo-sanctuary": {
+      "id": "about-colombo-sanctuary",
+      "section": "about",
+      "publicId": "ruka-barber/about/about-colombo-sanctuary",
+      "secureUrl": "https://res.cloudinary.com/lfpnxjq1/image/upload/v1796199310/ruka-barber/about/about-colombo-sanctuary.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3"
+    }
+  }
 }

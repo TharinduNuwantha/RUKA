@@ -100,19 +100,20 @@ const CATEGORY_TO_IMAGE_ID: Record<string, string> = {
 
 export function getBarberStandInImage(fullName?: string | null, nickname?: string | null): ManifestImageEntry | null {
   const key = `${nickname ?? ""} ${fullName ?? ""}`.toLowerCase();
-  if (key.includes("kasun")) return manifest.images?.["barber-kasun"] ?? null;
-  if (key.includes("dinuka")) return manifest.images?.["barber-dinuka"] ?? null;
-  if (key.includes("nuwan")) return manifest.images?.["barber-nuwan"] ?? null;
-  return manifest.images?.["barber-default"] ?? manifest.images?.["barber-kasun"] ?? null;
+  if (key.includes("kasun")) return getManifestImage("barber-kasun");
+  if (key.includes("dinuka")) return getManifestImage("barber-dinuka");
+  if (key.includes("nuwan")) return getManifestImage("barber-nuwan");
+  return getManifestImage("barber-default") ?? getManifestImage("barber-kasun");
 }
 
 export function getCategoryImage(categoryCode?: string | null): ManifestImageEntry | null {
   if (categoryCode) {
     const normalized = categoryCode.toLowerCase().trim();
     const mappedId = CATEGORY_TO_IMAGE_ID[normalized];
-    if (mappedId && manifest.images?.[mappedId]) {
-      return manifest.images[mappedId];
+    if (mappedId) {
+      const img = getManifestImage(mappedId);
+      if (img) return img;
     }
   }
-  return manifest.images?.["service-haircuts"] ?? manifest.images?.["hero-interior-main"] ?? null;
+  return getManifestImage("service-haircuts") ?? getManifestImage("hero-interior-main");
 }
